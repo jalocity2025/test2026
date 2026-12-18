@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>محاكي Microsoft PowerPoint 2007</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#5b5b5b;
+ font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Traditional Arabic",Arial,sans-serif;color:#111}
+button{font-family:inherit;cursor:pointer;color:#111}
+#app{display:grid;height:100dvh;background:#f3e9dc;direction:rtl;grid-template-columns:minmax(0,1fr);grid-template-rows:40px 38px 82px minmax(0,1fr) 24px auto;grid-template-areas:"title" "tabs" "ribbon" "work" "status" "guide"}
+#titlebar{grid-area:title}#tabs{grid-area:tabs}#ribbon{grid-area:ribbon}#work{grid-area:work}#statusbar{grid-area:status}#guide{grid-area:guide}
+#titlebar{height:40px;display:flex;flex-direction:row;align-items:center;gap:5px;padding:0 6px;direction:rtl;flex-wrap:nowrap;overflow:hidden;
+ background:linear-gradient(#f9c784,#f39c3c);border-bottom:1px solid #b96a12}
+#officeBtn{width:32px;height:32px;border-radius:50%;border:2px solid #fff;flex:0 0 32px;
+ background:radial-gradient(circle at 35% 30%,#ffd9a0,#e8760a 70%);color:#fff;font-weight:900;font-size:17px;line-height:1}
+#titleText{min-width:0;font-size:12.5px;font-weight:800;color:#3d1e00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.tbtn{height:30px;border:1px solid #a85d0c;background:#fff7ec;border-radius:6px;font-size:13.5px;font-weight:800;padding:0 9px;white-space:nowrap}
+.tbtn:active{background:#ffe1b8}
+#tabs{height:38px;display:flex;flex-direction:row;justify-content:flex-start;align-items:flex-end;gap:2px;padding:0 4px;overflow-x:auto;scrollbar-width:none;direction:rtl;
+ background:linear-gradient(#fdeeda,#f7d9ae);border-bottom:1px solid #c98a3a}
+#tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent;border-bottom:none;background:transparent;font-size:14px;font-weight:800;
+ padding:7px 6px 6px;border-radius:8px 8px 0 0;white-space:nowrap;color:#4a2a00}
+.tab.on{background:#fff8ee;border-color:#c98a3a;color:#111;box-shadow:0 -2px 5px rgba(0,0,0,.12)}
+#ribbon{height:82px;background:#fff8ee;border-bottom:2px solid #c98a3a;display:flex;flex-direction:row;justify-content:flex-start;align-items:stretch;direction:rtl;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 4px;gap:2px}
+#ribbon::-webkit-scrollbar{display:none}
+.rgroup{display:flex;flex-direction:row;align-items:stretch;gap:2px;padding:0 5px;border-inline-end:1px solid #e3c491}
+.rgroup:last-child{border-inline-end:none}
+.rbtn{min-width:54px;max-width:76px;border:1px solid transparent;background:transparent;border-radius:7px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 3px}
+.rbtn .ic{font-size:25px;line-height:1.05}
+.rbtn .lb{font-size:12.5px;font-weight:800;line-height:1.15;text-align:center}
+.rbtn:active,.rbtn.sel{background:#ffe3ba;border-color:#d98a1f}
+.rcol{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.sbtn{height:34px;min-width:44px;border:1px solid #d9b47c;background:#fff;border-radius:6px;font-size:15px;font-weight:900;padding:0 7px}
+.sbtn:active,.sbtn.sel{background:#ffe3ba}
+.swatch{width:30px;height:30px;border-radius:6px;border:2px solid #888;padding:0}
+select.rsel{height:34px;font-size:14px;font-weight:800;border:1px solid #d9b47c;border-radius:6px;background:#fff;max-width:120px}
+#work{display:grid;direction:rtl;min-height:0;min-width:0;background:#767676;overflow:hidden;grid-template-columns:60px minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"pane stage"}
+#pane{grid-area:pane;background:#fdf6ea;border-inline-end:2px solid #c98a3a;display:flex;flex-direction:column;align-items:center;padding:6px 3px;gap:8px;overflow-y:auto;overflow-x:hidden;min-height:0;z-index:5}
+#pane .ph{font-size:12px;font-weight:900;color:#4a2a00;text-align:center;line-height:1.2}
+.thumb{width:50px;text-align:center;background:none;border:none;padding:0;outline:none}
+.thumb .box{width:50px;height:38px;background:#fff;border:2px solid #999;border-radius:3px;position:relative;overflow:hidden;margin:0 auto}
+.thumb.on .box{border-color:#e8760a;box-shadow:inset 0 0 0 2px #ffd9a0}
+.thumb .num{font-size:13px;font-weight:900;margin-top:1px}
+.thumb .tt{position:absolute;top:3px;right:3px;left:3px;font-size:8.5px;font-weight:800;line-height:1.25;color:#222;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb .dots{position:absolute;bottom:3px;right:0;left:0;font-size:10px;letter-spacing:1px}
+#stageWrap{grid-area:stage;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-width:0;min-height:0;padding:4px;overflow:hidden}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;touch-action:none}
+#slideScaler{position:relative;flex:0 0 auto}
+#slide{position:absolute;top:0;right:0;width:800px;height:600px;background:#fff;transform-origin:top right;
+ box-shadow:0 6px 24px rgba(0,0,0,.55);overflow:hidden}
+#notes{height:34px;margin-top:5px;background:#fff;border:1px solid #999;border-radius:4px;display:flex;align-items:center;padding:0 10px}
+#notesText{flex:1;font-size:16px;font-weight:700;outline:none;min-height:24px;line-height:1.3}
+#statusbar{height:24px;white-space:nowrap;overflow:hidden;background:linear-gradient(#f7d9ae,#f3c98a);border-top:1px solid #c98a3a;
+ display:flex;align-items:center;gap:10px;padding:0 10px;font-size:13.5px;font-weight:800;color:#3d1e00}
+#statusbar .sp{flex:1}
+#zoomCtl{position:static;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;direction:rtl;padding:5px 4px 2px;flex:0 0 auto}
+.zbtn{width:56px;height:50px;flex:0 0 auto;border:3px solid #a85d0c;background:#fff7ec;border-radius:12px;font-weight:900;font-size:30px;line-height:1;color:#111;box-shadow:0 3px 9px rgba(0,0,0,.4);touch-action:manipulation}
+.zbtn:active{background:#ffe1b8}
+#zFit{width:auto;height:50px;font-size:16px;padding:0 16px}
+#zVal{background:#222;color:#fff;border-radius:8px;text-align:center;font-size:14px;font-weight:900;padding:7px 8px;direction:ltr;min-width:54px}
+.ph{position:absolute;border:2px dashed #b9b9b9;color:#333;text-align:center;outline:none;touch-action:none;
+ display:flex;align-items:center;justify-content:center;padding:10px 18px;line-height:1.35;cursor:text;overflow:hidden}
+.ph.sel{border:3px solid #e8760a;background:rgba(255,244,224,.65)}
+.ph.dragging{border:4px solid #e8760a;background:rgba(255,244,224,.9);z-index:20;cursor:grabbing}
+.ph.dragging .inner{user-select:none;-webkit-user-select:none}
+.ph:focus-within{border:2px solid #e8760a;background:rgba(255,244,224,.65)}
+.ph .inner{width:100%;outline:none;caret-color:#c25e00}
+.ph.empty .inner:before{content:attr(data-ph);color:#444}
+#phTitle{top:140px;right:60px;left:60px;height:180px;font-size:62px;font-weight:900}
+#phSub{top:350px;right:100px;left:100px;height:120px;font-size:40px;font-weight:700}
+#phTitle2{top:26px;right:44px;left:44px;height:104px;font-size:48px;font-weight:900}
+#phContent{top:140px;right:44px;left:44px;height:150px;font-size:36px;font-weight:700;align-items:flex-start;text-align:right}
+#phContent .inner{text-align:right;min-height:56px}
+#contentIcons{position:absolute;top:310px;right:0;left:0;display:flex;justify-content:center;gap:24px;z-index:3}
+.cicon{background:none;border:none;text-align:center;padding:4px}
+.cicon .ic{font-size:52px;line-height:1;display:block}
+.cicon .lb{font-size:19px;font-weight:800;color:#333}
+.el{position:absolute;border:3px solid transparent;border-radius:6px;cursor:pointer;background:transparent}
+.el.sel{border-color:#e8760a}
+.el .cap{position:absolute;bottom:-2px;right:0;left:0;text-align:center;font-size:19px;font-weight:900;color:#111;
+ text-shadow:0 1px 0 #fff,0 -1px 0 #fff}
+.el svg{width:100%;height:100%;display:block}
+.el .bigic{font-size:74px;text-align:center;line-height:1.15}
+.el video{width:100%;height:100%;background:#000;border-radius:4px}
+.el canvas{width:100%;height:100%;background:#123;border-radius:4px;display:block}
+.el .playbar{position:absolute;bottom:2px;right:4px;left:4px;display:flex;gap:6px;justify-content:center}
+.el .playbar button{font-size:19px;font-weight:900;border:2px solid #333;background:#fff;border-radius:7px;padding:1px 14px}
+.el table{width:100%;height:100%;border-collapse:collapse;background:#fff;font-size:22px;font-weight:800}
+.el td,.el th{border:2px solid #7a4a12;padding:4px;text-align:center}
+.el th{background:#f39c3c;color:#fff}
+.txtel{position:absolute;border:2px dashed #b9b9b9;font-size:30px;font-weight:800;padding:8px 14px;outline:none;min-width:200px;background:rgba(255,255,255,.75);caret-color:#c25e00;touch-action:none}
+.txtel.sel{border-color:#e8760a}
+.txtel.dragging{border:4px solid #e8760a;background:rgba(255,244,224,.95);z-index:20;cursor:grabbing;user-select:none;-webkit-user-select:none}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kWipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes kFly{from{transform:translateY(160px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kBlinds{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes kSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes kGrow{from{transform:scale(1)}50%{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes kChecker{to{opacity:0;transform:scale(.6) rotate(8deg)}}
+@keyframes kPush{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes kPathLine{from{transform:translate(0,0)}to{transform:translate(-270px,0)}}
+@keyframes kPathCurve{from{transform:translate(0,0)}45%{transform:translate(-140px,-110px)}to{transform:translate(-270px,10px)}}
+/* ===== الفصل الرابع: الوسائط المتعددة ===== */
+#titlebar{height:40px;flex-wrap:nowrap}
+.tbtn{height:34px;font-size:14px;padding:0 7px;flex:0 0 auto}
+#btnCh4{background:#146c1e;color:#fff;border-color:#0d4d15}
+#ch4{position:fixed;inset:0;z-index:85;background:#fff8ee;display:none;flex-direction:column}
+#ch4.open{display:flex}
+#ch4Head{flex:0 0 auto;background:linear-gradient(#f9c784,#f39c3c);border-bottom:2px solid #b96a12;
+ display:flex;align-items:center;gap:8px;padding:8px;flex-wrap:wrap}
+#ch4Head h2{margin:0;font-size:21px;color:#3d1e00;flex:1;min-width:180px}
+#ch4Back{height:52px;font-size:18px;font-weight:900;border:none;border-radius:10px;background:#e8760a;color:#fff;padding:0 16px}
+#ch4Tabs{flex:0 0 auto;display:flex;gap:8px;padding:8px;background:#fdeeda;border-bottom:2px solid #c98a3a}
+.ch4tab{flex:1;height:56px;font-size:19px;font-weight:900;border:2px solid #b96a12;border-radius:11px;background:#fff;color:#111}
+.ch4tab.on{background:#e8760a;color:#fff;border-color:#b95e00}
+#ch4Body{flex:1;overflow-y:auto;padding:12px;min-height:0}
+.ch4wrap{max-width:820px;margin:0 auto}
+.ch4wrap h3{font-size:22px;color:#7a3d00;margin:20px 0 8px}
+.ch4wrap h3:first-child{margin-top:2px}
+.ch4wrap p,.ch4wrap li{font-size:18.5px;font-weight:700;line-height:1.65;color:#111}
+.ch4wrap ul{margin:6px 0;padding-right:24px}
+.ch4table{width:100%;border-collapse:collapse;background:#fff;margin:8px 0 4px}
+.ch4table caption{font-size:20px;font-weight:900;color:#fff;background:#146c1e;padding:9px;border-radius:9px 9px 0 0;text-align:right}
+.ch4table th{background:#f7d9ae;color:#3d1e00;font-size:17.5px;font-weight:900;border:2px solid #c98a3a;padding:8px 6px}
+.ch4table td{border:2px solid #d9b47c;font-size:17.5px;font-weight:700;padding:9px 6px;text-align:center;color:#111}
+.ch4table td.ext{font-weight:900;font-size:20px;direction:ltr}
+.ch4table td.ex{direction:ltr;font-weight:800}
+.ch4note{font-size:16.5px;font-weight:800;color:#333;margin:4px 0 10px}
+#ch4Quiz{display:none}
+#qMeta{font-size:17px;font-weight:900;color:#7a3d00;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#qText{font-size:23px;font-weight:900;line-height:1.55;margin:14px 0;color:#111}
+.qopt{display:flex;width:100%;align-items:center;gap:10px;text-align:right;background:#fff;border:3px solid #d9b47c;
+ border-radius:12px;padding:13px 14px;margin-bottom:10px;font-size:20px;font-weight:800;min-height:64px;color:#111}
+.qopt .ql{flex:0 0 38px;height:38px;border-radius:50%;background:#f39c3c;color:#3d1e00;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+.qopt.correct{background:#1e8a2e;border-color:#146c1e;color:#fff}
+.qopt.correct .ql{background:#fff;color:#146c1e}
+.qopt.wrong{background:#c00000;border-color:#8f0000;color:#fff}
+.qopt.wrong .ql{background:#fff;color:#8f0000}
+.qopt:disabled{opacity:1;cursor:default}
+#qFeed{font-size:20px;font-weight:900;line-height:1.5;min-height:34px;margin:8px 0;color:#111}
+#qNext,#qRestart{width:100%;height:58px;font-size:20px;font-weight:900;border:none;border-radius:11px;background:#e8760a;color:#fff;margin-top:6px}
+#qNext:disabled{background:#c9c9c9;color:#555}
+#qResult{font-size:24px;font-weight:900;line-height:1.6;text-align:center;color:#111;margin:26px 0 14px}
+#guide{background:#fffdf6;border-top:3px solid #e8760a;display:flex;flex-direction:column;direction:rtl;align-items:stretch;gap:5px;padding:6px 10px;max-height:18dvh;overflow:hidden}
+#stepTxt{width:100%;flex:0 1 auto;font-size:20px;font-weight:800;line-height:1.35;color:#000;min-width:0;max-height:56px;overflow-y:auto}
+#stepTxt .n{color:#9a4d00;font-size:15px;font-weight:900;display:inline;line-height:1.3;margin-inline-end:6px}
+#btnNext{flex:0 0 auto;height:48px;min-width:160px;align-self:flex-end;font-size:19px;font-weight:900;border:none;border-radius:10px;
+ background:#e8760a;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#btnNext:disabled{background:#c9c9c9;color:#555;box-shadow:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
+.overlay.open{display:flex}
+.dialog{background:#fff8ee;border:2px solid #b96a12;border-radius:12px;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:14px}
+.dialog h2{margin:0 0 10px;font-size:21px;color:#7a3d00}
+.dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dbtn{flex:1;height:50px;font-size:17px;font-weight:900;border-radius:9px;border:2px solid #b96a12;background:#fff;padding:0 10px}
+.dbtn.primary{background:#e8760a;color:#fff;border-color:#e8760a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gitem{border:2px solid #d9b47c;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;font-size:15px;font-weight:900}
+.gitem .ic{font-size:46px;display:block;line-height:1.15}
+.gitem svg{width:74px;height:56px}
+.gitem:active{border-color:#e8760a;background:#ffeeda}
+.menu{position:fixed;z-index:70;background:#fffdf6;border:2px solid #b96a12;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+ min-width:240px;padding:5px;display:none}
+.menu.open{display:block}
+.menu button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:none;font-size:17px;font-weight:800;
+ padding:11px 10px;border-radius:7px;text-align:right}
+.menu button:active{background:#ffe3ba}
+.menu .ic{font-size:22px}
+#clipPane{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:#fff8ee;z-index:65;
+ border-right:3px solid #b96a12;box-shadow:6px 0 20px rgba(0,0,0,.3);padding:12px;display:none;overflow-y:auto}
+#clipPane.open{display:block}
+#clipPane h2{font-size:20px;margin:2px 0 10px;color:#7a3d00}
+#clipSearch{width:100%;height:48px;font-size:17px;font-weight:700;border:2px solid #b96a12;border-radius:8px;padding:0 10px;margin-bottom:10px}
+input[type=text].fin{width:100%;height:50px;font-size:18px;font-weight:800;border:2px solid #b96a12;border-radius:8px;padding:0 10px}
+.recBtns{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.recBtns button{width:76px;height:64px;font-size:30px;border-radius:12px;border:2px solid #b96a12;background:#fff}
+.recBtns button.on{background:#ffd9a0}
+#recInfo{font-size:17px;font-weight:800;text-align:center;line-height:1.5}
+#desktop{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:linear-gradient(#3a7bd5,#1d4e89)}
+#desktop.open{display:flex}
+#deskIcons{flex:1;padding:18px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.dicon{background:none;border:none;color:#fff;text-align:center;width:110px;font-size:14.5px;font-weight:800;text-shadow:0 1px 3px #000}
+.dicon .ic{font-size:50px;display:block}
+#taskbar{height:52px;background:linear-gradient(#2f6fb8,#174a7c);display:flex;align-items:center;gap:10px;padding:0 8px}
+#startBtn{height:42px;border:none;border-radius:8px;background:linear-gradient(#7ac74f,#3f8f1f);color:#fff;font-size:18px;font-weight:900;padding:0 20px}
+#startMenu{position:absolute;bottom:56px;right:8px;width:min(330px,92vw);background:#fffdf6;border:2px solid #174a7c;
+ border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:8px;display:none}
+#startMenu.open{display:block}
+#startMenu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:none;font-size:17.5px;
+ font-weight:800;padding:12px 10px;border-radius:8px;text-align:right}
+#startMenu button:active{background:#dbeafe}
+#startMenu .hd{font-size:14px;font-weight:900;color:#666;padding:6px 10px 2px}
+#show{position:fixed;inset:0;background:#000;z-index:90;display:none;align-items:center;justify-content:center}
+#show.open{display:flex}
+#showScaler{position:relative}
+#showSlide{position:absolute;top:0;right:0;width:800px;height:600px;background:#fff;transform-origin:top right;overflow:hidden}
+#showBar{position:fixed;bottom:14px;right:0;left:0;display:flex;justify-content:center;gap:12px;z-index:95}
+#showBar button{height:54px;min-width:110px;font-size:18px;font-weight:900;border-radius:11px;border:2px solid #fff;background:rgba(0,0,0,.65);color:#fff}
+#toast{position:fixed;bottom:100px;right:50%;transform:translateX(50%);background:#222;color:#fff;font-size:16.5px;font-weight:800;
+ padding:11px 18px;border-radius:10px;z-index:120;display:none;max-width:92vw;text-align:center;line-height:1.4}
+#exPane{position:fixed;top:0;right:0;bottom:0;width:min(370px,94vw);background:#fff8ee;z-index:75;
+ border-left:3px solid #b96a12;box-shadow:-6px 0 20px rgba(0,0,0,.3);padding:12px;display:none;overflow-y:auto}
+#exPane.open{display:block}
+#exPane h2{font-size:22px;margin:2px 0 4px;color:#7a3d00}
+#exPane .hint{font-size:15px;font-weight:800;margin:0 0 10px;color:#333}
+.exitem{display:flex;width:100%;align-items:center;gap:10px;text-align:right;background:#fff;border:2px solid #d9b47c;
+ border-radius:11px;padding:11px 12px;margin-bottom:8px;font-size:18px;font-weight:900;min-height:56px}
+.exitem:active{background:#ffeeda;border-color:#e8760a}
+.exitem .num{flex:0 0 34px;height:34px;border-radius:50%;background:#e8760a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.exitem .mark{margin-right:auto;font-size:22px;color:#1e8a2e;font-weight:900}
+.exitem.on{border-color:#e8760a;background:#ffeeda}
+#btnExercises{background:#e8760a;color:#fff;border-color:#b95e00}
+@media (max-width:560px){#titleText{font-size:11.5px}.tbtn{font-size:13px;padding:0 6px}#notes{display:none}}
+@media (max-height:500px){
+ #titlebar{height:32px}#tabs{height:32px}.tab{font-size:14px;padding:5px 8px 4px}
+ #ribbon{height:58px}.rbtn .ic{font-size:19px}.rbtn .lb{font-size:11.5px}.rbtn{min-width:50px}
+ #statusbar{height:22px;font-size:12.5px}#notes{display:none}#guide{flex-direction:row;align-items:center;padding:4px 8px}#stepTxt{flex:1;max-height:52px}#btnNext{height:48px;align-self:center}
+ #stepTxt{font-size:20px;line-height:1.35}#stepTxt .n{font-size:15px}
+ #zoomCtl{padding:3px 4px 1px}.zbtn{width:50px;height:44px}#zFit{width:auto;height:44px}#zVal{padding:6px 8px}
+ #work{grid-template-columns:58px minmax(0,1fr)}
+}
+/* ===== وضع الكتابة: الشريحة ومربع النص فوق لوحة المفاتيح ===== */
+#app.typing{grid-template-rows:0 0 0 minmax(0,1fr) 0 0}
+#app.typing #titlebar,#app.typing #tabs,#app.typing #ribbon,#app.typing #statusbar,
+#app.typing #guide,#app.typing #pane,#app.typing #zoomCtl{display:none}
+#app.typing #work{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage"}
+#app.typing #stageWrap{padding:2px}
+#app.typing:not(.typing-notes) #notes{display:none}
+#app.typing.typing-notes #notes{display:flex;height:64px;margin-top:4px}
+#app.typing.typing-notes #notesText{font-size:22px}
+#app.typing .ph:focus-within{border:4px solid #e8760a}
+#app.typing .txtel:focus{border:4px solid #e8760a}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="titlebar">
+  <button id="officeBtn" title="زر Office" aria-label="زر Office">◉</button>
+  <div id="titleText">عرض تقديمي1 - Microsoft PowerPoint</div>
+  <button class="tbtn" id="btnExercises">☰ التمارين</button>
+  <button class="tbtn" id="btnCh4">الفصل الرابع</button>
+  <button class="tbtn" id="btnFree">تدريب حر</button>
+ </div>
+ <div id="tabs" role="tablist"></div>
+ <div id="ribbon"></div>
+ <div id="work">
+  <div id="pane"><div class="ph">الشرائح</div><div id="thumbs"></div></div>
+  <div id="stageWrap">
+   <div id="stage"><div id="slideScaler"><div id="slide"></div></div></div>
+   <div id="zoomCtl" aria-label="تكبير وتصغير الشريحة">
+    <button class="zbtn" id="zIn" aria-label="تكبير الشريحة">+</button>
+    <div id="zVal">100%</div>
+    <button class="zbtn" id="zOut" aria-label="تصغير الشريحة">−</button>
+    <button class="zbtn" id="zFit" aria-label="ملاءمة الشريحة">ملاءمة</button>
+   </div>
+   <div id="notes"><div id="notesText" contenteditable="true" spellcheck="false"></div></div>
+  </div>
+ </div>
+ <div id="statusbar"><span id="stSlide">شريحة 1 من 1</span><span id="stLayout"></span><span class="sp"></span><span id="stEx"></span></div>
+ <div id="guide">
+  <div id="stepTxt"></div>
+  <button id="btnNext">التالي ◀</button>
+ </div>
+</div>
+<div id="ch4" role="dialog" aria-label="الفصل الرابع: مقدمة عن الوسائط المتعددة">
+ <div id="ch4Head"><h2>الفصل الرابع: مقدمة عن الوسائط المتعددة</h2>
+  <button id="ch4Back">عودة إلى البرنامج</button></div>
+ <div id="ch4Tabs">
+  <button class="ch4tab on" id="ch4TabSum">ملخصات وجداول</button>
+  <button class="ch4tab" id="ch4TabQuiz">أسئلة اختيار متعدد</button>
+ </div>
+ <div id="ch4Body"><div class="ch4wrap">
+  <div id="ch4Summary">
+   <h3>دروس الفصل الرابع</h3>
+   <p>1.4 مفهوم الوسائط المتعددة — 2.4 لماذا الاهتمام بالوسائط المتعددة — 3.4 عناصر الوسائط المتعددة — 4.4 أجهزة إنتاج الوسائط المتعددة — 5.4 أنواع ملفات الوسائط المتعددة — 6.4 تطبيقات الوسائط المتعددة — 7.4 تمارين.</p>
+   <h3>المفهوم ولماذا الاهتمام بها؟</h3>
+   <p>الوسيط (media) وعاء افتراضي لتمثيل أي نوع من المعلومات، نصية أم رسومية أم صوتية أم صور متحركة. والوسائط المتعددة تقنية يمكن من خلالها بناء نظم معلوماتية يتم فيها المزج بين البيانات النصية والسمعية والمرئية.</p>
+   <p>يتذكر الإنسان 20% من المعلومات التي يتلقاها بواسطة السمع فقط، و40% بواسطة السمع والنظر، ويزداد معدل التذكر إلى 70% عندما يتلقى المعلومات عن طريق السماع والمشاهدة والممارسة معاً. والصورة كوسيط معلوماتي أيسر فهماً وأسرع استيعاباً مقارنة بالمعلومات النصية.</p>
+   <h3>عناصر الوسائط المتعددة</h3>
+   <ul>
+    <li><b>النص:</b> نصوص مكتوبة بإحدى اللغات البشرية أو الرموز النصية، ويُتحكم في شكل الحروف بحجمها وألوانها وأنواع الخطوط (نسخ، رقعة، ديواني...).</li>
+    <li><b>الصور والرسوم الثابتة:</b> جميع أنواع الصور والرسوم الثابتة التي تظهر على شاشة الحاسوب؛ تُجهَّز ببرامج الرسم مثل الرسام (Paint) الملحق بنظام ويندوز، أو بالماسح الضوئي أو آلات التصوير.</li>
+    <li><b>الصور والرسوم المتحركة:</b> مقاطع تُنتج كسلسلة من الصور أو الرسوم الثابتة المنفصلة التي تُعرض بصورة تزامنية فتبدو وكأنها رسوم متحركة.</li>
+    <li><b>الصوت:</b> تُعدّ ملفاته بجهاز تسجيل الأصوات مثل برنامج المُسجّل (Sound Recorder) الملحق بنظام ويندوز، بالتقاط الصوت بلاقط الصوت (microphone).</li>
+    <li><b>الفيديو:</b> مشاهد طبيعية سُجّلت بكاميرات تصوير خاصة، وتُعرض كأفلام ببرنامج عارض الوسائط (media player) الملحق بنظام ويندوز، وتُحرَّر ببرمجيات خاصة مثل منتج الأفلام (Movie Maker): قص بعض المشاهد أو إضافة المؤثرات الفنية عليها.</li>
+   </ul>
+   <h3>جداول الامتدادات كما في الكتاب (ص50–51)</h3>
+   <table class="ch4table" data-ext-table="video"><caption>عينات ملفات الفيديو</caption>
+    <tr><th>الامتداد المميز</th><th>برنامج التشغيل</th><th>مثال</th></tr>
+    <tr><td class="ext">WMV</td><td>البرنامج الشهير (Windows Media Player)</td><td class="ex">Nasheed_watani.wmv</td></tr>
+    <tr><td class="ext">RM</td><td>البرنامج الشهير (Real Player)</td><td class="ex">oasis.rm</td></tr>
+    <tr><td class="ext">MPEG</td><td>البرنامج الشهير (Windows Media Player)</td><td class="ex">Omar_almokhtar.mpeg</td></tr>
+   </table>
+   <table class="ch4table" data-ext-table="audio"><caption>عينات ملفات الصوت</caption>
+    <tr><th>الامتداد المميز</th><th>برنامج التشغيل</th><th>مثال</th></tr>
+    <tr><td class="ext">MP3</td><td>البرنامج الشهير (Windows Media Player)</td><td class="ex">Nasheed.mp3</td></tr>
+    <tr><td class="ext">WMA</td><td>البرنامج الشهير (Real Player)</td><td class="ex">Alfateha.wma</td></tr>
+    <tr><td class="ext">RA</td><td>البرنامج الشهير (Real Player)</td><td class="ex">Albakara.ra</td></tr>
+   </table>
+   <table class="ch4table" data-ext-table="static"><caption>عينات ملفات الصور الثابتة</caption>
+    <tr><th>الامتداد المميز</th><th>برنامج التشغيل</th><th>مثال</th></tr>
+    <tr><td class="ext">BMP</td><td>يمكن مشاهدة هذه الصور عبر أي متصفح للإنترنت مثل مايكروسوفت إكسبلورر أو موزيلا فايرفوكس، كما يمكن تحريرها بواسطة أي برنامج رسوم مثل برنامج الرسام (Paint)</td><td class="ex">Libya.bmp</td></tr>
+    <tr><td class="ext">JPEG</td><td>يمكن مشاهدة هذه الصور عبر أي متصفح للإنترنت مثل مايكروسوفت إكسبلورر أو موزيلا فايرفوكس، كما يمكن تحريرها بواسطة أي برنامج رسوم مثل برنامج الرسام (Paint)</td><td class="ex">flag.jpeg</td></tr>
+   </table>
+   <table class="ch4table" data-ext-table="animated"><caption>عينات ملفات الصور المتحركة</caption>
+    <tr><th>الامتداد المميز</th><th>برنامج التشغيل</th><th>مثال</th></tr>
+    <tr><td class="ext">GIF</td><td>يمكن مشاهدة هذه الصور عبر أي متصفح للإنترنت مثل مايكروسوفت إكسبلورر أو موزيلا فايرفوكس، كما يمكن تحريرها بواسطة أي برنامج رسوم مثل برنامج الرسام (Paint). <b>ملاحظة:</b> من الممكن إعداد صور متحركة (Animation) بالنسق (GIF)</td><td class="ex">home.gif</td></tr>
+   </table>
+   <p class="ch4note">الجداول منقولة من كتاب المنهج ص50–51 كما هي، وجدول الصور المتحركة مأخوذ من ملاحظة نسق GIF في جدول الصور بالكتاب.</p>
+   <h3>البرامج المشغّلة والمستخدمة في الإنتاج والتجهيز</h3>
+   <ul>
+    <li><b>الرسام (Paint):</b> تجهيز الرسوم وتحرير الصور، ملحق بنظام ويندوز.</li>
+    <li><b>المُسجّل (Sound Recorder):</b> إعداد ملفات الصوت، ملحق بنظام ويندوز.</li>
+    <li><b>عارض الوسائط (media player / Windows Media Player):</b> عرض مشاهد الفيديو كأفلام، وتشغيل ملفات WMV وMPEG وMP3 كما في الجداول.</li>
+    <li><b>Real Player:</b> تشغيل ملفات RM وWMA وRA كما في جداول الكتاب.</li>
+    <li><b>منتج الأفلام (Movie Maker):</b> معالجة ملفات الفيديو: قص بعض المشاهد وإضافة المؤثرات الفنية عليها.</li>
+    <li><b>متصفح الإنترنت</b> (مايكروسوفت إكسبلورر أو موزيلا فايرفوكس): مشاهدة صور BMP وGIF وJPEG.</li>
+   </ul>
+   <h3>أجهزة إنتاج الوسائط المتعددة (العتاد)</h3>
+   <ul>
+    <li><b>شاشة العرض:</b> أداة عرض يمكن من خلالها مشاهدة الوسائط النصية والرسومية وأفلام الفيديو، وصارت ذات إظهار فائق الدقة.</li>
+    <li><b>قرص التخزين الليزري:</b> لتخزين الوسائط المتعددة التي تستهلك أحجاماً كبيرة من الذاكرة، خاصة ملفات الصور والفيديو؛ أحد المكونات الرئيسية لإنتاج وتخزين الوسائط المتعددة.</li>
+    <li><b>الماسح الضوئي:</b> ينقل الصور والرسوم من صيغتها الورقية إلى صيغة رقمية يمكن تخزينها وعرضها بواسطة الحاسوب.</li>
+    <li><b>بطاقة الصوت:</b> بطاقة إلكترونية تُثبَّت داخل الحاسوب، مهمتها الأساسية إصدار الأصوات المختلفة التي تتخلل ملفات الصوت بأنواعها.</li>
+    <li><b>لاقط الصوت:</b> طرفية يمكن من خلالها إدخال الصوت إلى الحاسوب تمهيداً لتسجيله وتخزينه كملفات صوتية بالبرامج المخصصة.</li>
+    <li><b>السماعات:</b> طرفية لسماع الأصوات الصادرة عن الحاسوب عبر البرامج المخصصة؛ بعضها يوضع على سطح المكتب وأخرى تُثبَّت على الأذنين.</li>
+    <li><b>كاميرا التصوير الرقمي:</b> طرفية لإنتاج الصور الرقمية الثابتة وصور الفيديو؛ تُلتقط الصور وتُخزَّن في ذاكرة الكاميرا ثم تُوصل بالحاسوب لنقلها إلى ذاكرته.</li>
+   </ul>
+   <h3>استخدامات الوسائط المتعددة</h3>
+   <p>تعددت استخداماتها وشملت: التعليم، الترفيه، عقد المؤتمرات عن بُعد، التدريب الافتراضي، الصحافة الإلكترونية، رياض الأطفال.</p>
+   <ul>
+    <li><b>في التعليم:</b> دعم العملية التعليمية باستغلال جميع الحواس البصرية والسمعية لاستيعاب المحتوى؛ تكامل الملفات الصوتية والفيديو يمنح المتعلم فرصاً أكبر في الاستيعاب والاستمتاع بالتعلم، ويعزز الاستقلالية والاعتماد على النفس، ويتيح لبطيئي التعلم تكرار الاستماع والمشاهدة متى يشاؤون.</li>
+    <li><b>في التدريب الافتراضي:</b> تجهيز نماذج تشبيهية يتعامل معها المتدرب وكأنها نماذج طبيعية، مثل تدريب الطيارين على حالات سقوط الطائرة والأعطال، وتدريب الأطباء والجراحين على عمليات جراحية افتراضية؛ يوفّر التكاليف ويجنّب أخطاء التدريب الحقيقي وضحاياه.</li>
+    <li><b>في الاجتماعات والمؤتمرات عن بُعد:</b> وسيلة لتأمين الاتصال لعقد اجتماع بين عدة أشخاص يتواجدون في أماكن جغرافية متباعدة، يتناقشون ويتبادلون الأفكار في جو تفاعلي عبر قنوات الاتصال المعتمدة على أجهزة الوسائط السمعية والبصرية، تعويضاً عن اللقاء المباشر وتوفيراً لتكاليف السفر.</li>
+    <li><b>في الترفيه:</b> ألعاب الحاسوب بمؤثراتها الفنية، والألعاب التعليمية تنمّي الذكاء للأطفال والكبار.</li>
+    <li><b>في الصحافة الإلكترونية:</b> تدعيم القصص الإخبارية بوصلات تشعبية وقصاصات صوتية وأفلام فيديو تتعلق بالأخبار المنشورة.</li>
+    <li><b>في رياض الأطفال:</b> محتوى تعليمي تتداخل فيه الصوت والأناشيد التعليمية والرسوم المتحركة فيجعل التعلم كممارسة الألعاب.</li>
+   </ul>
+  </div>
+  <div id="ch4Quiz">
+   <div id="qMeta"><span id="qCount"></span><span id="qCat"></span><span id="qScore"></span></div>
+   <div id="qText"></div>
+   <div id="qOpts"></div>
+   <div id="qFeed"></div>
+   <button id="qNext" disabled>السؤال التالي ◀</button>
+   <div id="qResult" style="display:none"></div>
+   <button id="qRestart" style="display:none">إعادة الأسئلة</button>
+  </div>
+ </div></div>
+</div>
+<div id="exPane">
+ <h2>التمارين</h2>
+ <p class="hint">اختر تمريناً ونفّذه مباشرة على الشريحة.</p>
+ <div id="exList"></div>
+ <div style="display:flex;margin-top:6px"><button class="dbtn" id="exClose">إغلاق</button></div>
+</div>
+<div class="menu" id="menu"></div>
+<div id="clipPane">
+ <h2>قصاصات فنية</h2>
+ <input id="clipSearch" type="text" placeholder="ابحث عن:">
+ <div class="grid" id="clipGrid" style="grid-template-columns:repeat(2,1fr)"></div>
+ <div style="display:flex;margin-top:12px"><button class="dbtn" id="clipClose">إغلاق</button></div>
+</div>
+<div class="overlay" id="dlg"><div class="dialog" id="dlgBox"></div></div>
+<div id="desktop">
+ <div id="deskIcons">
+  <button class="dicon" id="deskPpt"><span class="ic">📙</span>Microsoft Office PowerPoint 2007</button>
+  <button class="dicon" data-desk="سلة المحذوفات"><span class="ic">🗑️</span>سلة المحذوفات</button>
+  <button class="dicon" data-desk="جهاز الكمبيوتر"><span class="ic">💻</span>جهاز الكمبيوتر</button>
+ </div>
+ <div id="startMenu"></div>
+ <div id="taskbar"><button id="startBtn">ابدأ</button><span style="color:#fff;font-weight:800;font-size:15px">شريط المهام</span></div>
+</div>
+<div id="show"><div id="showScaler"><div id="showSlide"></div></div>
+ <div id="showBar"><button id="showPrev">▶ السابق</button><button id="showNext">التالي ◀</button><button id="showExit">✕ خروج</button></div>
+</div>
+<div id="toast"></div>
+<input type="file" id="filePick" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden">
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let toastT=null;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",3400);}
+
+/* ===== الرسوم الجاهزة (SVG داخلي) ===== */
+function svgPic(kind){
+ const sky='<rect width="200" height="150" fill="#bfe3ff"/><circle cx="168" cy="30" r="17" fill="#ffd23e"/>';
+ if(kind==="koala")return '<svg viewBox="0 0 200 150">'+sky+'<rect y="112" width="200" height="38" fill="#7ac74f"/><rect x="92" y="55" width="14" height="62" fill="#8a5a2b"/><circle cx="70" cy="52" r="26" fill="#9aa3ab"/><circle cx="130" cy="52" r="26" fill="#9aa3ab"/><circle cx="100" cy="66" r="34" fill="#c3ccd3"/><ellipse cx="100" cy="72" rx="11" ry="15" fill="#444"/><circle cx="86" cy="56" r="5" fill="#111"/><circle cx="114" cy="56" r="5" fill="#111"/></svg>';
+ if(kind==="lion")return '<svg viewBox="0 0 200 150">'+sky+'<rect y="112" width="200" height="38" fill="#e8c96a"/><circle cx="100" cy="72" r="46" fill="#c97b1e"/><circle cx="100" cy="72" r="32" fill="#f2c14e"/><circle cx="88" cy="64" r="5" fill="#111"/><circle cx="112" cy="64" r="5" fill="#111"/><path d="M88 88 Q100 98 112 88" stroke="#111" stroke-width="4" fill="none"/></svg>';
+ if(kind==="sea")return '<svg viewBox="0 0 200 150">'+sky+'<rect y="80" width="200" height="70" fill="#2e86c9"/><path d="M0 92 Q25 80 50 92 T100 92 T150 92 T200 92" stroke="#fff" stroke-width="5" fill="none"/><path d="M60 78 L140 78 L124 100 L76 100 Z" fill="#a85d0c"/><rect x="97" y="34" width="5" height="46" fill="#6b3d08"/><path d="M104 36 L104 76 L136 76 Z" fill="#fff"/></svg>';
+ if(kind==="flower")return '<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#eaf7e0"/><rect x="97" y="78" width="6" height="62" fill="#2e8b3a"/><g fill="#e84a7a"><circle cx="100" cy="34" r="17"/><circle cx="74" cy="52" r="17"/><circle cx="126" cy="52" r="17"/><circle cx="82" cy="76" r="17"/><circle cx="118" cy="76" r="17"/></g><circle cx="100" cy="56" r="15" fill="#ffd23e"/></svg>';
+ return '<svg viewBox="0 0 200 150">'+sky+'<rect y="105" width="200" height="45" fill="#7ac74f"/><path d="M20 105 L75 40 L120 105 Z" fill="#5b8a72"/><path d="M80 105 L140 30 L195 105 Z" fill="#3f6d57"/></svg>';
+}
+const PICS=[["koala","الكوالا"],["lion","الأسد"],["sea","البحر"],["flower","زهرة الأقحوان"],["mount","الجبال"]];
+const CLIPS=[["💻","كمبيوتر"],["📚","كتاب"],["☀️","شمس"],["⭐","نجمة"],["❤️","قلب"],["🚗","سيارة"],["🌳","شجرة"],["🐘","فيل"],["✈️","طائرة"],["🏫","مدرسة"]];
+const THEMES=[
+ {name:"أبيض",bg:"#ffffff",title:"#111111",accent:"#e8760a"},
+ {name:"برتقالي",bg:"#fff2df",title:"#7a3d00",accent:"#e8760a"},
+ {name:"أزرق",bg:"#e3f0ff",title:"#0b3d75",accent:"#2e86c9"},
+ {name:"أخضر",bg:"#e9f7e2",title:"#175c22",accent:"#2e8b3a"},
+ {name:"وردي",bg:"#ffe9f1",title:"#7a1440",accent:"#e84a7a"}];
+
+/* ===== الحالة ===== */
+let uid=1;
+function newSlide(layout){return{layout:layout,title:"",subtitle:"",content:"",notes:"",elements:[],
+ trans:{type:"none",sound:"بلا صوت",speed:"متوسط"},titleStyle:{},contentStyle:{},textAnim:{},pos:{}};}
+let S=null;
+function freshState(){return{slides:[newSlide("title")],cur:0,theme:0,free:false,flags:{},exercise:0,doneEx:[false,false,false,false,false,false,false,false,false,false],exRun:{}};}
+function save(){try{localStorage.setItem("ppt2007v2",JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem("ppt2007v2");if(r){S=JSON.parse(r);
+ if(!Array.isArray(S.doneEx)||S.doneEx.length!==10)S.doneEx=[false,false,false,false,false,false,false,false,false,false];
+ if(typeof S.exercise!=="number")S.exercise=0;if(!S.exRun)S.exRun={};if(!S.flags)S.flags={};
+ S.slides=S.slides.slice(0,3);S.slides.forEach(s=>{if(!s.textAnim)s.textAnim={};if(!s.pos||typeof s.pos!=="object")s.pos={};});
+ S.cur=Math.min(S.cur||0,S.slides.length-1);return;}}catch(e){}S=freshState();}
+load();
+let tab="home",selEl=null,selText=null,undoStack=[],zoom=1,fitScale=0.4,clipboardEl=null,panX=0,panY=0,suppressTextClickUntil=0;
+const cur=()=>S.slides[S.cur];
+const flag=k=>{S.flags[k]=true;save();refreshGuide();};
+function pushUndo(){undoStack.push(JSON.stringify({slides:S.slides,cur:S.cur}));if(undoStack.length>20)undoStack.shift();}
+
+/* ===== التمارين الثابتة العشرة ===== */
+function slide2(){return S.slides[1]||null;}
+function elsOn(slide,type){return slide?slide.elements.filter(e=>e.type===type):[];}
+function hasOn2(type){return elsOn(slide2(),type).length>0;}
+function textAnimOf(slide){return slide?(slide.textAnim||{}):{};}
+function anyAnim(a){return !!(a&&(a.enter||a.emph||a.exit||a.path));}
+function animKindsDone(){const s=slide2();const done={enter:false,emph:false,exit:false,path:false};
+ if(!s)return done;const all=[textAnimOf(s)].concat(s.elements.map(e=>e.anim||{}));
+ all.forEach(a=>{["enter","emph","exit","path"].forEach(k=>{if(a[k])done[k]=true;});});return done;}
+function ensureSlide1(fill){
+ if(!S.slides[0])S.slides[0]=newSlide("title");
+ S.slides[0].layout="title";
+ if(fill){if(!S.slides[0].title.trim())S.slides[0].title="الحياة البرية";
+  if(!S.slides[0].subtitle.trim())S.slides[0].subtitle="إعداد طالب الصف الثالث الأدبي";}
+}
+function ensureSlide2(){
+ ensureSlide1(true);
+ if(!S.slides[1])S.slides[1]=newSlide("content");
+ const s=S.slides[1];s.layout="content";
+ if(!s.title.trim())s.title="حيوانات برية";
+ if(!s.content.trim())s.content="الكوالا يعيش في أستراليا";
+ return s;
+}
+function removeType2(type){const s=slide2();if(s)s.elements=s.elements.filter(e=>e.type!==type);}
+function preparedPic(){
+ const s=ensureSlide2();const pics=elsOn(s,"pic");
+ if(pics.length){const keep=pics[0];s.elements=s.elements.filter(e=>e.type!=="pic"||e.id===keep.id);return keep;}
+ const e={id:uid++,type:"pic",kind:"koala",label:"الكوالا",x:60,y:320,w:230,h:165,z:5};
+ s.elements.push(e);return e;
+}
+const EXERCISES=[
+ {name:"إضافة نص",tab:"home",
+  setup(){ensureSlide1(false);S.slides[0].title="";S.slides[0].subtitle="";S.cur=0;},
+  text(){return !S.slides[0].title.trim()
+    ?"اكتب العنوان الرئيسي"
+    :"اكتب العنوان الفرعي";},
+  chk:()=>!!(S.slides[0].title.trim()&&S.slides[0].subtitle.trim())},
+ {name:"إضافة شريحة جديدة",tab:"home",
+  setup(){ensureSlide1(true);S.slides=S.slides.slice(0,1);S.cur=0;},
+  text:()=>"من الصفحة الرئيسية: أضف شريحة جديدة",
+  chk:()=>S.slides.length>=2&&slide2().layout==="content"},
+ {name:"إضافة صورة مخزنة في الحاسوب",tab:"insert",
+  setup(){ensureSlide2();removeType2("pic");S.cur=1;},
+  text:()=>"من تبويب إدراج: أضف صورة",
+  chk:()=>hasOn2("pic")},
+ {name:"نسخ ولصق الصورة",tab:"home",
+  setup(){preparedPic();S.cur=1;clipboardEl=null;},
+  text(){return S.exRun.copied
+    ?"الصق الصورة ثم اسحب النسخة"
+    :"حدّد الصورة ثم انسخها";},
+  chk:()=>elsOn(slide2(),"pic").length>=2&&!!S.exRun.pasted},
+ {name:"إضافة قصاصة فنية",tab:"insert",
+  setup(){ensureSlide2();removeType2("clip");S.cur=1;},
+  text:()=>"من تبويب إدراج: أضف قصاصة فنية",
+  chk:()=>hasOn2("clip")},
+ {name:"إضافة صوت",tab:"insert",
+  setup(){ensureSlide2();removeType2("sound");S.cur=1;},
+  text:()=>"من تبويب إدراج: أضف صوتاً",
+  chk:()=>hasOn2("sound")},
+ {name:"إضافة فيديو",tab:"insert",
+  setup(){ensureSlide2();removeType2("movie");S.cur=1;},
+  text:()=>"من تبويب إدراج: أضف فيديو",
+  chk:()=>hasOn2("movie")},
+ {name:"إضافة مراحل انتقالية بين الشرائح",tab:"anim",
+  setup(){ensureSlide2();preparedPic();S.slides[0].trans={type:"none",sound:"بلا صوت",speed:"متوسط"};
+    slide2().trans={type:"none",sound:"بلا صوت",speed:"متوسط"};S.cur=1;},
+  text:()=>"اختر حركة انتقالية بين الشرائح",
+  chk:()=>!!slide2()&&slide2().trans.type!=="none"},
+ {name:"إضافة حركات للنصوص والصور",tab:"anim",
+  setup(){const s=ensureSlide2();preparedPic();s.textAnim={};
+    s.elements.forEach(e=>{e.anim={};});S.cur=1;},
+  text(){const d=animKindsDone();
+    if(!d.enter)return "الدخول: حدّد النص واخترها من حركات";
+    if(!d.emph)return "التوكيد: حدّد الصورة واختر برم";
+    if(!d.exit)return "الإنهاء: اختر رقعة الداما للصورة";
+    if(!d.path)return "مسارات الحركة: اختر خطاً مستقيماً";
+    return "طُبّقت الحركات الأربعة";},
+  chk:()=>{const d=animKindsDone();return d.enter&&d.emph&&d.exit&&d.path;}},
+ {name:"عرض الشرائح — العرض التقديمي",tab:"show",
+  setup(){const s=ensureSlide2();const pic=preparedPic();S.cur=0;
+    if(s.trans.type==="none")s.trans.type="wipe";
+    if(!anyAnim(pic.anim))pic.anim={enter:"fade",start:"click"};
+    if(!anyAnim(s.textAnim))s.textAnim={enter:"fade",start:"click"};},
+  text:()=>"اعرض الشرائح من البداية ثم اخرج",
+  chk:()=>!!(S.exRun.started&&(S.exRun.showedLast||S.exRun.showed2)&&S.exRun.exited)}
+];
+function hasEl(type,kind){return S.slides.some(s=>s.elements.some(e=>e.type===type&&(!kind||e.kind===kind)));}
+function renderExercises(){
+ $("#exList").innerHTML=EXERCISES.map((ex,i)=>
+  '<button class="exitem'+(i===S.exercise&&!S.free?" on":"")+'" data-exercise="'+i+'">'
+  +'<span class="num">'+(i+1)+'</span><span>'+ex.name+'</span>'
+  +(S.doneEx[i]?'<span class="mark">✓</span>':'')+'</button>').join("");
+ $$("[data-exercise]").forEach(b=>b.onclick=()=>enterExercise(+b.dataset.exercise));
+}
+function openExercises(){renderExercises();$("#exPane").classList.add("open");}
+function closeExercises(){$("#exPane").classList.remove("open");}
+function enterExercise(i){
+ S.exercise=Math.max(0,Math.min(EXERCISES.length-1,i));
+ S.free=false;S.exRun={};selEl=null;selText=null;
+ closeExercises();closeDlg();
+ $("#clipPane").classList.remove("open");$("#show").classList.remove("open");$("#menu").classList.remove("open");
+ const ex=EXERCISES[S.exercise];ex.setup();
+ tab=ex.tab;save();
+ $("#btnFree").textContent="تدريب حر";
+ 
+/* ===== الفصل الرابع: أسئلة اختيار متعدد ===== */
+const CH4_Q=[
+{cat:"المفهوم والعناصر",q:"الوسيط المعلوماتي هو عبارة عن ......",opts:["الشخص الذي يعمل على ترويج بضاعة الوسائط المتعددة للزبائن","وظيفة تابعة لإدارة المعلومات بالمؤسسات","جهاز يعمل على تحويل المعلومات من صيغتها النصية إلى أصوات وفيديو","وعاء لتمثيل أي نوع من المعلومات سواء نصية، أم رسومية، أم صوتية، أم صور متحركة"],a:3},
+{cat:"المفهوم والعناصر",q:"الوسائط المتعددة هي......",opts:["مجموعة من التقنيات التي تستخدم في تخزين كم هائل من البيانات بذاكرة الحاسوب","تقنية يمكن من خلالها بناء نظم معلوماتية يتم فيها المزج بين البيانات النصية والسمعية والمرئية","شبكة معلوماتية لتأمين الاتصالات بين موظفي مؤسسة ذات فروع متعددة","أحد مكونات وحدة المعالجة المركزية للحاسوب"],a:1},
+{cat:"المفهوم والعناصر",q:"برزت الوسائط المتعددة ........",opts:["منذ قديم الزمان حيث استغلها قدماء المصريين","منذ ظهور الحواسيب أول مرة","منذ خمسة أعوام فقط","بعد تطور أجهزة الحاسوب وملحقاتها"],a:3},
+{cat:"المفهوم والعناصر",q:"كم تبلغ نسبة تذكر المعلومات التي يتلقاها الإنسان بواسطة السمع فقط؟",opts:["20%","40%","70%","90%"],a:0},
+{cat:"المفهوم والعناصر",q:"كم تبلغ نسبة تذكر المعلومات التي يتلقاها الإنسان بواسطة السمع والنظر؟",opts:["20%","40%","70%","90%"],a:1},
+{cat:"المفهوم والعناصر",q:"إلى كم يزداد معدل تذكر المعلومات عندما يتلقى الإنسان المعلومات عن طريق السماع والمشاهدة والممارسة معاً؟",opts:["20%","40%","70%","100%"],a:2},
+{cat:"المفهوم والعناصر",q:"أي مما يلي يُعد من عناصر الوسائط المتعددة؟",opts:["النص","لوحة المفاتيح","الطابعة","القرص الصلب"],a:0},
+{cat:"المفهوم والعناصر",q:"الصورة كوسيط معلوماتي ...... مقارنة بالمعلومات النصية",opts:["أيسر فهماً وأسرع استيعاباً","أقل قدرة على وصف الظواهر المعقدة","لا تصلح كوسيلة لتعلم الصغار","لم تلازم الحواسيب منذ ظهورها"],a:0},
+{cat:"امتدادات الملفات",q:"ملف بامتداد WMV هو ملف......",opts:["صورة ثابتة","صوت","فيديو","نص"],a:2},
+{cat:"امتدادات الملفات",q:"ملف بامتداد RM هو ملف......",opts:["فيديو","صورة متحركة","صوت","جدول"],a:0},
+{cat:"امتدادات الملفات",q:"ملف بامتداد MPEG هو ملف......",opts:["صوت","فيديو","صورة ثابتة","عرض تقديمي"],a:1},
+{cat:"امتدادات الملفات",q:"ملف بامتداد MP3 هو ملف......",opts:["فيديو","صورة","صوت","نص"],a:2},
+{cat:"امتدادات الملفات",q:"ملف بامتداد RA هو ملف......",opts:["صورة ثابتة","صوت","فيديو","صورة متحركة"],a:1},
+{cat:"امتدادات الملفات",q:"ملف بامتداد WMA هو ملف......",opts:["فيديو","صورة","نص","صوت"],a:3},
+{cat:"امتدادات الملفات",q:"ملف بامتداد BMP هو ملف......",opts:["صورة","صوت","فيديو","جدول"],a:0},
+{cat:"امتدادات الملفات",q:"ملف بامتداد JPEG هو ملف......",opts:["صوت","صورة","فيديو","نص"],a:1},
+{cat:"امتدادات الملفات",q:"من الممكن إعداد صور متحركة (Animation) بالنسق......",opts:["BMP","JPEG","GIF","WMV"],a:2},
+{cat:"امتدادات الملفات",q:"أي مثال مما يلي لملف فيديو كما في جدول الكتاب؟",opts:["Nasheed.mp3","Libya.bmp","home.gif","Omar_almokhtar.mpeg"],a:3},
+{cat:"امتدادات الملفات",q:"أي مثال مما يلي لملف صوت كما في جدول الكتاب؟",opts:["Alfateha.wma","flag.jpeg","oasis.rm","Libya.bmp"],a:0},
+{cat:"امتدادات الملفات",q:"أي مثال مما يلي لملف صورة كما في جدول الكتاب؟",opts:["Albakara.ra","flag.jpeg","Nasheed_watani.wmv","Nasheed.mp3"],a:1},
+{cat:"البرامج",q:"يمكن إنتاج الرسوم باستخدام العديد من الوسائل التالية باستثناء......",opts:["برنامج الرسام (Paint) الملحق بنظام ويندوز","برنامج مشغل الوسائط (Media player) الملحق بنظام ويندوز","الماسح الضوئي","آلات التصوير"],a:1},
+{cat:"البرامج",q:"يمكن إنتاج ملفات الصوت في نظام ويندوز بواسطة......",opts:["برنامج المُسجّل (Sound Recorder)","برنامج ميكروسوفت وورد (Microsoft word)","برنامج ريل بلاير (Real Player)","برنامج ميكروسوفت إكسل (Excel)"],a:0},
+{cat:"البرامج",q:"عرض مشاهد الفيديو عبر نظام ويندوز بواسطة......",opts:["برنامج المُسجّل (Sound Recorder)","برنامج ميكروسوفت وورد (Microsoft word)","برنامج ميديا بلاير (Media player)","برنامج ميكروسوفت إكسل (Excel)"],a:2},
+{cat:"البرامج",q:"يمكن إجراء مجموعة من أعمال التحرير والإخراج على أفلام الفيديو في نظام ويندوز وذلك بواسطة......",opts:["برنامج منتج الأفلام (Movie Maker)","برنامج ميديا بلاير (Media player)","برنامج الرسام (Paint)","برنامج المُسجّل (Sound Recorder)"],a:0},
+{cat:"البرامج",q:"يمكن عرض ملفات الوسائط المتعددة ذات الامتداد (WMV) باستخدام......",opts:["برنامج منتج الأفلام (Movie Maker)","برنامج ميديا بلاير (Media player)","برنامج الرسام (Paint)","برنامج المُسجّل (Sound Recorder)"],a:1},
+{cat:"البرامج",q:"ملف oasis.rm يُشغَّل ببرنامج......",opts:["Windows Media Player","Real Player","متصفح الإنترنت","Movie Maker"],a:1},
+{cat:"البرامج",q:"يمكن تحرير صور BMP وGIF وJPEG بواسطة......",opts:["برنامج رسوم مثل برنامج الرسام (Paint)","برنامج المُسجّل (Sound Recorder)","منتج الأفلام (Movie Maker)","بطاقة الصوت"],a:0},
+{cat:"الأجهزة والعتاد",q:"الماسح الضوئي جهاز يعمل على......",opts:["إصدار الأصوات المختلفة","نقل الصور والرسوم من صيغتها الورقية إلى صيغة رقمية","إدخال الصوت إلى الحاسوب","تخزين الوسائط المتعددة"],a:1},
+{cat:"الأجهزة والعتاد",q:"بطاقة الصوت مهمتها الأساسية......",opts:["إدخال الصوت إلى الحاسوب","نقل الصور الورقية إلى صيغة رقمية","إصدار الأصوات المختلفة التي تتخلل ملفات الصوت بأنواعها","عرض أفلام الفيديو"],a:2},
+{cat:"الأجهزة والعتاد",q:"لاقط الصوت هو إحدى طرفيات الحاسوب التي يمكن من خلالها......",opts:["سماع الأصوات الصادرة عن الحاسوب","إدخال الصوت إلى الحاسوب تمهيداً لتسجيله وتخزينه كملفات صوتية","إنتاج الصور الرقمية الثابتة","تخزين ملفات الفيديو الكبيرة"],a:1},
+{cat:"الأجهزة والعتاد",q:"ما وظيفة قرص التخزين الليزري؟",opts:["إصدار الأصوات المختلفة","تخزين الوسائط المتعددة","إدخال الصوت إلى الحاسوب","نقل الصور من صيغتها الورقية إلى صيغة رقمية"],a:1},
+{cat:"الأجهزة والعتاد",q:"أي جهاز يُستخدم لإنتاج الصور الرقمية الثابتة وصور الفيديو؟",opts:["الماسح الضوئي","بطاقة الصوت","كاميرا التصوير الرقمي","السماعات"],a:2},
+{cat:"الأجهزة والعتاد",q:"السماعات إحدى طرفيات الحاسوب المستخدمة لـ......",opts:["إدخال الصوت إلى الحاسوب","سماع الأصوات الصادرة عن الحاسوب عبر البرامج المخصصة","نقل الصور الورقية إلى صيغة رقمية","إنتاج صور الفيديو"],a:1},
+{cat:"الأجهزة والعتاد",q:"شاشة العرض أداة يمكن من خلالها مشاهدة......",opts:["الوسائط النصية والرسومية وكذلك أفلام الفيديو","الأصوات فقط","الصور الورقية قبل رقمنتها","ملفات الصوت المخزنة على القرص الليزري"],a:0},
+{cat:"الاستخدامات",q:"استخدام الوسائط المتعددة ضمن أساليب التعليم......",opts:["يمنح المتعلم فرصاً أكبر في الاستيعاب والاستمتاع بالتعلم","يسهل في استيعاب الدروس من قبل المتعلمين لكن بصورة بطيئة لتعدد الوسائط المستخدمة","ساهم في نفور المتعلمين لتفضيلهم الطرق التقليدية","لا يصلح في المراحل الأولى من التعليم"],a:0},
+{cat:"الاستخدامات",q:"تساهم بعض ألعاب الحاسوب التي تعتمد على استخدام الوسائط المتعددة في تعزيز أحد أهم ما لدى الأطفال وهي......",opts:["السمع","الانتباه","الذكاء","البصر"],a:2},
+{cat:"الاستخدامات",q:"نظام عقد المؤتمرات عن بُعد يعني......",opts:["وسيلة لعقد المؤتمرات في البلدان ذات الأقاليم المتباعدة جغرافياً","نوع من المؤتمرات خاص بعقد الاجتماعات الخاصة بالأمم المتحدة","وسيلة لتأمين الاتصال لعقد اجتماع بين عدة أشخاص يتواجدون في أماكن جغرافية متباعدة","نظام خاص بعقد الاجتماعات بين رواد الفضاء"],a:2},
+{cat:"الاستخدامات",q:"عند اعتماد ...... في مجال الطيران يمكن تفادي العديد من المشاكل والتحديات، مثل خفض تكاليف مستلزمات التدريب من وقود ومستهلكات طيران، وتفادي توابع أخطاء تدريب الطيارين والضحايا.",opts:["عقد المؤتمرات عن بُعد بين الطيارين","التدريب الافتراضي القائم على الوسائط المتعددة","تقنية البريد الإلكتروني","التدريب التقليدي"],a:1},
+{cat:"الاستخدامات",q:"ما فائدة الوسائط المتعددة في التعليم بالنسبة لبطيئي التعلم؟",opts:["تكرار الاستماع والمشاهدة للمحتوى التعليمي متى يشاؤون","إجبارهم على حفظ الدرس","منعهم من إعادة الاستماع للدرس","تقليل وقت التعلم فقط"],a:0},
+{cat:"الاستخدامات",q:"في الصحافة الإلكترونية ساهمت الوسائط المتعددة في تدعيم القصص الإخبارية وإلحاقها بـ......",opts:["وصلات تشعبية وقصاصات صوتية وأفلام فيديو تتعلق بالأخبار المنشورة","نصوص ورقية فقط","صور ثابتة دون أي وصلات","بث إذاعي فقط"],a:0}
+];
+window.CH4_Q=CH4_Q;
+let ch4Quiz=null;
+function shuffledIdx(n){const a=Array.from({length:n},(_,i)=>i);
+ for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startCh4Quiz(){
+ ch4Quiz={order:shuffledIdx(CH4_Q.length),pos:0,score:0,answered:false,optOrder:[]};
+ $("#qResult").style.display="none";$("#qRestart").style.display="none";$("#qNext").style.display="";
+ renderCh4Q();
+}
+function renderCh4Q(){
+ const item=CH4_Q[ch4Quiz.order[ch4Quiz.pos]];
+ ch4Quiz.answered=false;ch4Quiz.optOrder=shuffledIdx(item.opts.length);
+ $("#qCount").textContent="سؤال "+(ch4Quiz.pos+1)+" من "+CH4_Q.length;
+ $("#qCat").textContent=item.cat;
+ $("#qScore").textContent="النتيجة حتى الآن: "+ch4Quiz.score;
+ $("#qText").textContent=item.q;
+ $("#qFeed").textContent="";
+ const next=$("#qNext");next.disabled=true;
+ next.textContent=ch4Quiz.pos<CH4_Q.length-1?"السؤال التالي ◀":"عرض النتيجة ✓";
+ const letters=["أ","ب","ج","د"];
+ $("#qOpts").innerHTML=ch4Quiz.optOrder.map((oi,k)=>
+  '<button class="qopt" data-qopt="'+oi+'"><span class="ql">'+letters[k]+'</span><span>'+esc(item.opts[oi])+'</span></button>').join("");
+ $$("#qOpts [data-qopt]").forEach(b=>b.onclick=()=>answerCh4Q(+b.dataset.qopt,b));
+}
+function answerCh4Q(oi,btn){
+ if(!ch4Quiz||ch4Quiz.answered)return;ch4Quiz.answered=true;
+ const item=CH4_Q[ch4Quiz.order[ch4Quiz.pos]];
+ const right=oi===item.a;
+ if(right)ch4Quiz.score++;
+ $$("#qOpts [data-qopt]").forEach(b=>{b.disabled=true;
+  if(+b.dataset.qopt===item.a)b.classList.add("correct");});
+ if(!right)btn.classList.add("wrong");
+ $("#qFeed").textContent=right?"✓ إجابة صحيحة، أحسنت.":"✗ إجابة خاطئة. الإجابة الصحيحة مظللة بالأخضر: "+item.opts[item.a];
+ $("#qScore").textContent="النتيجة حتى الآن: "+ch4Quiz.score;
+ $("#qNext").disabled=false;
+}
+$("#qNext").onclick=()=>{
+ if(!ch4Quiz||!ch4Quiz.answered)return;
+ if(ch4Quiz.pos<CH4_Q.length-1){ch4Quiz.pos++;renderCh4Q();$("#ch4Body").scrollTop=0;return;}
+ $("#qCount").textContent="انتهت الأسئلة";$("#qCat").textContent="";$("#qText").textContent="";
+ $("#qOpts").innerHTML="";$("#qFeed").textContent="";$("#qNext").style.display="none";
+ const r=$("#qResult");r.style.display="";
+ r.textContent="نتيجتك: "+ch4Quiz.score+" من "+CH4_Q.length
+  +(ch4Quiz.score===CH4_Q.length?" — ممتاز، أجبت عن كل الأسئلة صحيحة. ✓"
+    :ch4Quiz.score>=CH4_Q.length*0.7?" — جيد جداً، راجع الملخصات والجداول ثم أعد الأسئلة."
+    :" — راجع الملخصات والجداول في هذا القسم ثم أعد الأسئلة.");
+ $("#qRestart").style.display="";
+};
+$("#qRestart").onclick=()=>{startCh4Quiz();$("#ch4Body").scrollTop=0;};
+function showCh4Tab(quiz){
+ $("#ch4TabSum").classList.toggle("on",!quiz);$("#ch4TabQuiz").classList.toggle("on",quiz);
+ $("#ch4Summary").style.display=quiz?"none":"";$("#ch4Quiz").style.display=quiz?"block":"none";
+ if(quiz&&!ch4Quiz)startCh4Quiz();
+ $("#ch4Body").scrollTop=0;
+}
+$("#btnCh4").onclick=()=>{closeExercises();$("#menu").classList.remove("open");
+ $("#ch4").classList.add("open");showCh4Tab(false);};
+$("#ch4Back").onclick=()=>$("#ch4").classList.remove("open");
+$("#ch4TabSum").onclick=()=>showCh4Tab(false);
+$("#ch4TabQuiz").onclick=()=>showCh4Tab(true);
+
+renderTabs();renderRibbon();renderSlide();refreshGuide();
+}
+
+/* ===== رسم الشريحة ===== */
+function theme(){return THEMES[S.theme]||THEMES[0];}
+function elHTML(e,forShow){
+ let inner="";
+ if(e.type==="pic")inner=e.src?'<img src="'+e.src+'" style="width:100%;height:100%;object-fit:cover;border-radius:4px">':svgPic(e.kind);
+ else if(e.type==="clip")inner='<div class="bigic">'+e.icon+'</div>';
+ else if(e.type==="sound")inner='<div class="bigic">🔊</div><div class="cap">'+esc(e.label)+'</div>';
+ else if(e.type==="movie"){
+   if(e.src)inner='<video src="'+e.src+'" controls playsinline></video>';
+   else inner='<canvas width="320" height="200" data-movie="'+e.id+'"></canvas><div class="playbar"><button data-play="'+e.id+'">▶ تشغيل</button></div><div class="cap">'+esc(e.label)+'</div>';
+ }
+ else if(e.type==="table")inner='<table><tr><th>الحيوان</th><th>المسكن</th></tr><tr><td>الكوالا</td><td>أستراليا</td></tr><tr><td>الأسد</td><td>الغابة</td></tr></table>';
+ else if(e.type==="chart")inner='<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fff"/><rect x="25" y="70" width="34" height="60" fill="#e8760a"/><rect x="82" y="40" width="34" height="90" fill="#2e86c9"/><rect x="139" y="90" width="34" height="40" fill="#2e8b3a"/><line x1="15" y1="130" x2="190" y2="130" stroke="#333" stroke-width="3"/></svg>';
+ else if(e.type==="smart")inner='<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fff"/><circle cx="100" cy="42" r="26" fill="#e8760a"/><circle cx="52" cy="108" r="26" fill="#2e86c9"/><circle cx="148" cy="108" r="26" fill="#2e8b3a"/><text x="100" y="50" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">فكرة</text></svg>';
+ const st='right:'+e.x+'px;top:'+e.y+'px;width:'+e.w+'px;height:'+e.h+'px;z-index:'+(e.z||5);
+ if(e.type==="text")return '<div class="txtel'+(selEl===e.id&&!forShow?" sel":"")+'" data-el="'+e.id+'" contenteditable="'+(!forShow)+'" spellcheck="false" style="'+st+'">'+esc(e.label)+'</div>';
+ return '<div class="el'+(selEl===e.id&&!forShow?" sel":"")+'" data-el="'+e.id+'" style="'+st+'">'+inner+'</div>';
+}
+function phGeom(s,field){
+ if(field==="subtitle")return{x:100,y:350,w:600,h:120};
+ if(field==="content")return{x:44,y:140,w:712,h:150};
+ return s.layout==="title"?{x:60,y:140,w:680,h:180}:{x:44,y:26,w:712,h:104};
+}
+function phBox(s,field){
+ const d=phGeom(s,field),p=(s.pos&&s.pos[field])||{};
+ const num=(v,fb)=>{v=+v;return isFinite(v)?v:fb;};
+ const w=Math.max(80,Math.min(800,num(p.w,d.w))),h=Math.max(40,Math.min(600,num(p.h,d.h)));
+ return{x:Math.max(0,Math.min(800-w,num(p.x,d.x))),y:Math.max(0,Math.min(600-h,num(p.y,d.y))),w:w,h:h};
+}
+function phPosStyle(s,field){
+ if(!s.pos||!s.pos[field])return "";
+ const g=phBox(s,field);
+ return "right:"+g.x+"px;left:auto;top:"+g.y+"px;width:"+g.w+"px;height:"+g.h+"px;";
+}
+function slideHTML(s,forShow){
+ const th=theme();let h='<div style="position:absolute;inset:0;background:'+th.bg+'"></div>';
+ h+='<div style="position:absolute;top:0;right:0;left:0;height:16px;background:'+th.accent+'"></div>';
+ const ed=forShow?"false":"true";
+ if(s.layout==="title"){
+  h+='<div class="ph'+(s.title?"":" empty")+'" id="phTitle" style="color:'+th.title+';'+phPosStyle(s,"title")+'"><div class="inner" data-field="title" data-ph="انقر لإضافة عنوان" contenteditable="'+ed+'" spellcheck="false">'+esc(s.title)+'</div></div>';
+  h+='<div class="ph'+(s.subtitle?"":" empty")+'" id="phSub" style="'+phPosStyle(s,"subtitle")+'"><div class="inner" data-field="subtitle" data-ph="انقر لإضافة عنوان فرعي" contenteditable="'+ed+'" spellcheck="false">'+esc(s.subtitle)+'</div></div>';
+ }else if(s.layout==="content"){
+  h+='<div class="ph'+(s.title?"":" empty")+'" id="phTitle2" style="color:'+th.title+';'+phPosStyle(s,"title")+'"><div class="inner" data-field="title" data-ph="انقر لإضافة عنوان" contenteditable="'+ed+'" spellcheck="false">'+esc(s.title)+'</div></div>';
+  h+='<div class="ph'+(s.content?"":" empty")+'" id="phContent" style="'+phPosStyle(s,"content")+'"><div class="inner" data-field="content" data-ph="انقر لإضافة نص" contenteditable="'+ed+'" spellcheck="false">'+esc(s.content)+'</div></div>';
+  if(!forShow)h+='<div id="contentIcons">'
+   +'<button class="cicon" data-cicon="table"><span class="ic">▦</span><span class="lb">جدول</span></button>'
+   +'<button class="cicon" data-cicon="chart"><span class="ic">📊</span><span class="lb">مخطط</span></button>'
+   +'<button class="cicon" data-cicon="clip"><span class="ic">🖼️</span><span class="lb">قصاصة فنية</span></button>'
+   +'<button class="cicon" data-cicon="pic"><span class="ic">🏞️</span><span class="lb">صورة</span></button>'
+   +'<button class="cicon" data-cicon="smart"><span class="ic">🔷</span><span class="lb">SmartArt</span></button>'
+   +'<button class="cicon" data-cicon="movie"><span class="ic">🎬</span><span class="lb">قصاصة وسائط</span></button></div>';
+ }else{
+  h+='<div class="ph'+(s.title?"":" empty")+'" id="phTitle2" style="color:'+th.title+';'+phPosStyle(s,"title")+'"><div class="inner" data-field="title" data-ph="انقر لإضافة عنوان" contenteditable="'+ed+'" spellcheck="false">'+esc(s.title)+'</div></div>';
+ }
+ h+=s.elements.map(e=>elHTML(e,forShow)).join("");
+ return h;
+}
+function renderSlide(){
+ const s=cur();$("#slide").innerHTML=slideHTML(s,false);
+ applyTextStyles();bindSlide();renderThumbs();
+ $("#stSlide").textContent="شريحة "+(S.cur+1)+" من "+S.slides.length;
+ $("#stLayout").textContent=s.layout==="title"?"عنوان وعنوان فرعي":s.layout==="content"?"عنوان ومحتوى":"فارغة";
+ const nt=$("#notesText");
+ if(document.activeElement!==nt){nt.textContent=s.notes||"";nt.classList.toggle("ph-empty",!s.notes);
+  if(!s.notes)nt.textContent="انقر لإضافة ملاحظات";}
+ fitSlide();
+}
+function applyTextStyles(){
+ const s=cur();
+ [["title","#phTitle"],["title","#phTitle2"],["content","#phContent"],["subtitle","#phSub"]].forEach(([f,sel])=>{
+  const el=$(sel+" .inner");if(!el)return;const st=f==="content"?s.contentStyle:s.titleStyle;
+  if(st.bold)el.style.fontWeight="900";if(st.size)el.style.fontSize=st.size+"px";if(st.color)el.style.color=st.color;});
+}
+function renderThumbs(){
+ $("#thumbs").innerHTML=S.slides.map((s,i)=>{
+  const dots=s.elements.map(e=>({pic:"🏞️",clip:"🖼️",movie:"🎬",sound:"🔊",text:"✏️",table:"▦",chart:"📊",smart:"🔷"}[e.type]||"•")).join("");
+  return '<button class="thumb'+(i===S.cur?" on":"")+'" data-thumb="'+i+'"><div class="box" style="background:'+theme().bg+'">'
+   +'<div class="tt">'+esc(s.title||"شريحة "+(i+1))+'</div><div class="dots">'+dots+'</div></div>'
+   +'<div class="num">'+(i+1)+'</div></button>';}).join("");
+ $$("[data-thumb]").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.thumb;selEl=null;save();renderSlide();});
+}
+function fitSlide(){
+ const stage=$("#stage");if(!stage)return;
+ const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;
+ const ww=Math.max(w-8,80),hh=Math.max(h-8,60);
+ const typing=$("#app").classList.contains("typing");
+ /* في وضع الكتابة تُقاس الشريحة كاملة داخل ما فوق لوحة المفاتيح
+    حتى يظهر مربع النص ومؤشر الكتابة، ويبقى تكبير المستخدم محفوظاً لما بعدها */
+ fitScale=Math.min(ww/800,hh/600)*(typing?1:zoom);
+ const sw=800*fitScale,sh=600*fitScale;
+ const maxX=Math.max(0,(sw-w)/2),maxY=Math.max(0,(sh-h)/2);
+ panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
+ if(zoom<=1||typing){panX=0;panY=0;}
+ const sc=$("#slideScaler");sc.style.width=sw+"px";sc.style.height=sh+"px";
+ sc.style.transform="translate("+panX+"px,"+panY+"px)";
+ $("#slide").style.transform="scale("+fitScale+")";
+ $("#zVal").textContent=Math.round(zoom*100)+"%";
+}
+
+/* ===== الشريط العلوي ===== */
+const TABS=[["home","الصفحة الرئيسية"],["insert","إدراج"],["design","تصميم"],["anim","حركات"],["show","عرض الشرائح"],["review","مراجعة"],["view","عرض"]];
+function rb(act,ic,lb,sel){return '<button class="rbtn'+(sel?" sel":"")+'" data-act="'+act+'"><span class="ic">'+ic+'</span><span class="lb">'+lb+'</span></button>';}
+function renderTabs(){
+ $("#tabs").innerHTML=TABS.map(([k,n])=>'<button class="tab'+(tab===k?" on":"")+'" data-tab="'+k+'">'+n+'</button>').join("");
+ $$("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();renderTabs();renderRibbon();});
+}
+function renderRibbon(){
+ const s=cur();let h="";
+ if(tab==="home"){
+  h='<div class="rgroup">'+rb("copy","📋","نسخ")+rb("paste","📥","لصق")+'</div>'
+  +'<div class="rgroup">'+rb("newSlide","🗔","شريحة جديدة")+rb("layout","▤","تخطيط")+rb("delSlide","🗑️","حذف")+rb("undo","↩️","تراجع")+'</div>'
+  +'<div class="rgroup"><div class="rcol"><div style="display:flex;gap:3px">'
+  +'<button class="sbtn" data-act="bold">B عريض</button><button class="sbtn" data-act="fontUp">A+</button><button class="sbtn" data-act="fontDown">A−</button></div>'
+  +'<div style="display:flex;gap:4px;align-items:center"><span style="font-size:13px;font-weight:900">لون الخط</span>'
+  +["#111111","#c00000","#0b3d75","#175c22"].map(c=>'<button class="swatch" data-color="'+c+'" style="background:'+c+'" aria-label="لون"></button>').join("")
+  +'</div></div></div>'
+  +'<div class="rgroup">'+rb("delEl","✂️","حذف العنصر")+rb("bigger","⤢","تكبير العنصر")+rb("smaller","⤡","تصغير العنصر")+'</div>';
+ }else if(tab==="insert"){
+  h='<div class="rgroup">'+rb("insPic","🏞️","صورة")+rb("insClip","🖼️","قصاصة فنية")+rb("insText","✏️","مربع نص")+'</div>'
+  +'<div class="rgroup">'+rb("insSound","🔊","صوت ▾")+rb("insMovie","🎬","فيلم")+'</div>'
+  +'<div class="rgroup">'+rb("insTable","▦","جدول")+rb("insChart","📊","مخطط")+rb("insSmart","🔷","SmartArt")+'</div>';
+ }else if(tab==="design"){
+  h='<div class="rgroup">'+THEMES.map((t,i)=>'<button class="rbtn'+(S.theme===i?" sel":"")+'" data-theme="'+i+'"><span class="ic" style="background:'+t.bg+';border:2px solid '+t.accent+';border-radius:5px;padding:0 7px;color:'+t.title+'">أ</span><span class="lb">'+t.name+'</span></button>').join("")+'</div>'
+  +'<div class="rgroup">'+rb("bgNote","🎨","ألوان الخلفية")+'</div>';
+ }else if(tab==="anim"){
+  const tr=s.trans.type;
+  h='<div class="rgroup">'+rb("preview","▶️","معاينة")
+   +rb("trans:none","🚫","بدون",tr==="none")+rb("trans:wipe","⬇️","مسح إلى أسفل",tr==="wipe")
+   +rb("trans:fade","🌫️","تلاشي",tr==="fade")+rb("trans:push","⬅️","دفع",tr==="push")+'</div>'
+   +'<div class="rgroup"><div class="rcol">'
+   +'<label style="font-size:12.5px;font-weight:900">صوت الانتقال <select class="rsel" id="transSound">'
+   +["بلا صوت","تصفيق","جرس","طبول"].map(x=>'<option'+(s.trans.sound===x?" selected":"")+'>'+x+'</option>').join("")+'</select></label>'
+   +'<label style="font-size:12.5px;font-weight:900">سرعة الانتقال <select class="rsel" id="transSpeed">'
+   +["بطيء","متوسط","سريع"].map(x=>'<option'+(s.trans.speed===x?" selected":"")+'>'+x+'</option>').join("")+'</select></label>'
+   +'</div>'+rb("transAll","✔️","تطبيق على الكل")+'</div>'
+   +'<div class="rgroup">'+rb("anim:fade","✨","تضاؤل")+rb("anim:wipe","🧹","مسح")+rb("anim:fly","🕊️","تحرك للداخل")
+   +rb("customAnim","🎞️","حركة مخصصة…")+'</div>';
+ }else if(tab==="show"){
+  h='<div class="rgroup">'+rb("showStart","▶️","من البداية")+rb("showCur","⏩","من الشريحة الحالية")+'</div>'
+   +'<div class="rgroup">'+rb("showNote","⚙️","إعداد العرض")+'</div>';
+ }else if(tab==="review"){
+  h='<div class="rgroup">'+rb("spell","✔️","تدقيق إملائي")+rb("comment","💬","تعليق جديد")+'</div>';
+ }else{
+  h='<div class="rgroup">'+rb("viewNormal","🗔","عادي")+rb("viewSorter","▦","فارز الشرائح")+rb("showStart","▶️","عرض الشرائح")+'</div>'
+   +'<div class="rgroup">'+rb("zoomIn","🔍","تكبير")+rb("zoomOut","🔎","تصغير")+rb("zoomFit","⛶","ملاءمة")+'</div>';
+ }
+ $("#ribbon").innerHTML=h;
+ $$("#ribbon [data-act]").forEach(b=>b.onclick=ev=>doAct(b.dataset.act,ev.currentTarget));
+ $$("#ribbon [data-theme]").forEach(b=>b.onclick=()=>{S.theme=+b.dataset.theme;save();renderSlide();renderRibbon();toast("طُبّقت سمة «"+theme().name+"» على العرض");});
+ $$("#ribbon [data-color]").forEach(b=>b.onclick=()=>setTextStyle("color",b.dataset.color));
+ const ts=$("#transSound"),tp=$("#transSpeed");
+ if(ts)ts.onchange=()=>{cur().trans.sound=ts.value;save();};
+ if(tp)tp.onchange=()=>{cur().trans.speed=tp.value;save();};
+}
+function setTextStyle(k,v){
+ const s=cur();const st=(selText==="content")?s.contentStyle:s.titleStyle;
+ if(k==="size")st.size=Math.max(18,Math.min(90,(st.size||(selText==="content"?30:44))+v));
+ else st[k]=v;
+ save();applyTextStyles();toast("طُبّق على النص المحدد. حدّد نصاً أولاً بضغطة داخل مربعه إن لم يتغير شيء.");
+}
+function selectedEl(){return cur().elements.find(e=>e.id===selEl)||null;}
+function needEl(){const e=selectedEl();if(!e){toast("حدّد عنصراً في الشريحة أولاً بضغطة عليه (صورة أو قصاصة).");return null;}return e;}
+
+function copySelected(){
+ const e=selectedEl();if(!e)return toast("حدّد الصورة أولاً بضغطة عليها، ثم اضغط «نسخ».");
+ clipboardEl=JSON.parse(JSON.stringify(e));delete clipboardEl.id;
+ S.exRun.copied=true;save();refreshGuide();
+ toast("نُسخت الصورة. الآن اضغط «لصق».");
+}
+function pasteClipboard(){
+ if(!clipboardEl)return toast("انسخ الصورة أولاً: حدّدها ثم اضغط «نسخ».");
+ pushUndo();
+ const e=JSON.parse(JSON.stringify(clipboardEl));
+ e.id=uid++;e.x=Math.max(0,e.x-55);e.y=Math.min(600-e.h,e.y+45);e.z=(e.z||5)+1;
+ cur().elements.push(e);selEl=e.id;S.exRun.pasted=true;save();renderSlide();refreshGuide();
+ toast("لُصقت نسخة ثانية من الصورة. اسحبها لمكان آخر في الشريحة.");
+}
+function needAnimTarget(){
+ const e=selectedEl();if(e)return e;
+ if(selText){const s=cur();if(!s.textAnim)s.textAnim={};
+   return{id:"__text",label:"النص",anim:s.textAnim,isText:true,field:selText};}
+ toast("حدّد النص أو الصورة أولاً بضغطة عليهما، ثم طبّق الحركة.");return null;
+}
+function textNode(root,field){
+ if(field==="subtitle")return root.querySelector("#phSub");
+ if(field==="content")return root.querySelector("#phContent");
+ return root.querySelector("#phTitle2")||root.querySelector("#phTitle");
+}
+function animateTarget(e,a){
+ const n=e.isText?textNode($("#slide"),e.field||"content"):$('#slide [data-el="'+e.id+'"]');
+ if(!n)return;
+ n.style.animation="none";void n.offsetWidth;n.style.animation=a.name+" "+a.dur+"ms ease both";
+}
+function doAct(act,btn){
+ const s=cur();
+ if(act==="copy")return copySelected();
+ if(act==="paste")return pasteClipboard();
+ if(act==="newSlide")return addSlide();
+ if(act==="delSlide")return deleteSlide();
+ if(act==="undo"){const prev=undoStack.pop();if(!prev)return toast("لا شيء للتراجع عنه.");
+   const pv=JSON.parse(prev);S.slides=pv.slides||pv;S.cur=Math.min(pv.cur||0,S.slides.length-1);selEl=null;save();renderSlide();refreshGuide();return toast("تم التراجع، عادت الشريحة كما كانت.");}
+ if(act==="layout")return openMenu(btn,[
+   ["🗔","عنوان وعنوان فرعي",()=>setLayout("title")],
+   ["▤","عنوان ومحتوى",()=>setLayout("content")],
+   ["⬜","فارغة",()=>setLayout("blank")]]);
+ if(act==="bold")return setTextStyle("bold",!( (selText==="content"?s.contentStyle:s.titleStyle).bold));
+ if(act==="fontUp")return setTextStyle("size",4);
+ if(act==="fontDown")return setTextStyle("size",-4);
+ if(act==="delEl"){const e=needEl();if(!e)return;pushUndo();s.elements=s.elements.filter(x=>x.id!==e.id);selEl=null;save();renderSlide();return toast("حُذف العنصر. «تراجع» يعيده.");}
+ if(act==="bigger"||act==="smaller"){const e=needEl();if(!e)return;const f=act==="bigger"?1.18:0.85;
+   e.w=Math.round(Math.max(70,Math.min(680,e.w*f)));e.h=Math.round(Math.max(55,Math.min(430,e.h*f)));save();renderSlide();return;}
+ if(act==="insPic")return dlgPicture();
+ if(act==="insClip")return openClipPane();
+ if(act==="insText"){pushUndo();const e={id:uid++,type:"text",label:"اكتب هنا",x:250,y:430,w:300,h:60,z:9};
+   s.elements.push(e);selEl=e.id;save();renderSlide();const n=$('[data-el="'+e.id+'"]');if(n){n.focus();document.execCommand&&document.execCommand("selectAll",false,null);}return;}
+ if(act==="insSound")return openMenu(btn,[
+   ["🎵","صوت من ملف…",()=>dlgSoundFile()],
+   ["🎙️","تسجيل صوت…",()=>dlgRecord()],
+   ["🗂️","صوت من Clip Organizer…",()=>dlgClipSound()],
+   ["💿","تشغيل مقطع الصوت من القرص المضغوط…",()=>toast("هذا الخيار خارج مقرر الفصل الخامس؛ جرّب «صوت من ملف» أو «تسجيل صوت».")]]);
+ if(act==="insMovie")return dlgMovie();
+ if(act==="insTable")return addEl({type:"table",label:"جدول",w:340,h:170});
+ if(act==="insChart")return addEl({type:"chart",label:"مخطط",w:300,h:225});
+ if(act==="insSmart")return addEl({type:"smart",label:"SmartArt",w:300,h:225});
+ if(act==="bgNote")return toast("اختر سمة من اليسار لتتغير ألوان الخلفية والعنوان معاً.");
+ if(act.startsWith("trans:")){s.trans.type=act.slice(6);save();renderRibbon();
+   if(s.trans.type!=="none"){flag("transition");previewTransition();}return;}
+ if(act==="transAll"){S.slides.forEach(x=>x.trans=JSON.parse(JSON.stringify(s.trans)));save();
+   if(s.trans.type!=="none")flag("transition");return toast("طُبّقت الحركة الانتقالية على كل الشرائح.");}
+ if(act==="preview")return previewTransition();
+ if(act.startsWith("anim:")){const e=needAnimTarget();if(!e)return;e.anim=e.anim||{};e.anim.enter=act.slice(5);e.anim.start="click";
+   save();flag("anim");animateTarget(e,enterAnim(e.anim.enter));refreshGuide();return toast("طُبّق مؤثر التحريك. شاهده كاملاً في عرض الشرائح.");}
+ if(act==="customAnim")return dlgCustomAnim();
+ if(act==="showStart")return startShow(0);
+ if(act==="showCur")return startShow(S.cur);
+ if(act==="showNote")return toast("العرض يبدأ من البداية أو من الشريحة الحالية، والتنقل بالنقر أو بزر التالي، والخروج بزر خروج.");
+ if(act==="spell"){const empty=S.slides.some(x=>!x.title.trim());
+   return toast(empty?"التدقيق: توجد شريحة بلا عنوان. اكتب عنواناً لكل شريحة.":"التدقيق الإملائي: لا أخطاء ظاهرة، وكل شريحة لها عنوان.");}
+ if(act==="comment"){pushUndo();const e={id:uid++,type:"text",label:"تعليق: ",x:60,y:60,w:260,h:60,z:9};
+   s.elements.push(e);selEl=e.id;save();renderSlide();return toast("أُضيف تعليق في الشريحة، اكتب فيه.");}
+ if(act==="viewNormal")return toast("أنت في العرض العادي: الشريحة كبيرة والمصغرات على اليمين.");
+ if(act==="viewSorter")return dlgSorter();
+ if(act==="zoomIn"){zoom=Math.min(2.2,zoom*1.2);return fitSlide();}
+ if(act==="zoomOut"){zoom=Math.max(0.5,zoom/1.2);return fitSlide();}
+ if(act==="zoomFit"){zoom=1;panX=0;panY=0;return fitSlide();}
+}
+function setLayout(l){cur().layout=l;save();renderSlide();toast("تغيّر تخطيط الشريحة.");}
+function addSlide(){
+ if(S.slides.length>=3)return toast("الحد الأقصى ثلاث شرائح");
+ pushUndo();S.slides.push(newSlide("content"));S.cur=S.slides.length-1;selEl=null;selText=null;save();renderSlide();refreshGuide();
+ toast(S.slides.length===3?"ظهرت الشريحة الثالثة: عنوان ومحتوى.":"ظهرت الشريحة الثانية: عنوان ومحتوى.");
+}
+function deleteSlide(){
+ if(S.slides.length<=1)return toast("لا يمكن حذف الشريحة الوحيدة الباقية.");
+ pushUndo();const was=S.cur;S.slides.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);selEl=null;
+ if(was===1||S.slides.length===1)S.flags.deleted=true;
+ save();renderSlide();refreshGuide();toast("حُذفت الشريحة. اضغط «تراجع» في الصفحة الرئيسية لتعيدها.");
+}
+const SLOTS=[[60,320],[330,320],[570,320],[60,470],[330,470],[570,470]];
+function addEl(part){
+ const s=cur();pushUndo();
+ const n=s.elements.filter(e=>e.type!=="sound").length;
+ const slot=SLOTS[Math.min(n,SLOTS.length-1)];
+ const e=Object.assign({id:uid++,x:slot[0],y:slot[1],w:200,h:130,z:5},part);
+ if(e.type==="sound"){const k=s.elements.filter(x=>x.type==="sound").length;e.x=640-k*105;e.y=470;e.w=95;e.h=105;}
+ s.elements.push(e);selEl=e.id;save();renderSlide();refreshGuide();return e;
+}
+function enterAnim(name){return{name:{fade:"kFade",wipe:"kWipe",fly:"kFly",blinds:"kBlinds"}[name]||"kFade",dur:900};}
+function animateEl(id,a){
+ const n=$('#slide [data-el="'+id+'"]');if(!n)return;
+ n.style.animation="none";void n.offsetWidth;n.style.animation=a.name+" "+a.dur+"ms ease both";
+}
+function previewTransition(){
+ const sl=$("#slide");const t=cur().trans.type;
+ const map={wipe:"kWipe",fade:"kFade",push:"kPush"};
+ if(!map[t])return toast("اختر حركة انتقالية أولاً مثل «مسح إلى أسفل».");
+ sl.style.animation="none";void sl.offsetWidth;
+ sl.style.animation=map[t]+" "+(cur().trans.speed==="بطيء"?1600:cur().trans.speed==="سريع"?500:1000)+"ms ease both";
+ if(cur().trans.sound!=="بلا صوت")playTone(cur().trans.sound==="جرس"?880:cur().trans.sound==="طبول"?140:520,0.35);
+}
+
+/* ===== القوائم والنوافذ ===== */
+function openMenu(btn,items){
+ const m=$("#menu");const r=btn.getBoundingClientRect();
+ m.innerHTML=items.map((it,i)=>'<button data-mi="'+i+'"><span class="ic">'+it[0]+'</span>'+it[1]+'</button>').join("");
+ m.style.top=Math.min(window.innerHeight-items.length*52-16,r.bottom+4)+"px";
+ m.style.right=Math.max(6,window.innerWidth-r.right)+"px";
+ m.classList.add("open");
+ $$("#menu [data-mi]").forEach(b=>b.onclick=()=>{m.classList.remove("open");items[+b.dataset.mi][2]();});
+}
+document.addEventListener("click",e=>{if(!e.target.closest("#menu")&&!e.target.closest("[data-act]")&&!e.target.closest("#officeBtn"))$("#menu").classList.remove("open");});
+function openDlg(html){$("#dlgBox").innerHTML=html;$("#dlg").classList.add("open");}
+function closeDlg(){$("#dlg").classList.remove("open");}
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeDlg();});
+function dlgBtns(extra){return '<div class="row">'+(extra||"")+'<button class="dbtn" onclick="closeDlg()">إلغاء الأمر</button></div>';}
+
+function pickFile(accept,cb){
+ const f=$("#filePick");f.accept=accept;f.value="";
+ f.onchange=()=>{const file=f.files[0];if(!file)return;cb(file);};
+ f.click();
+}
+function dlgPicture(){
+ openDlg('<h2>إدراج صورة من ملف</h2><p style="font-size:16px;font-weight:700;margin:0 0 10px">مكتبة الصور — اضغط صورة لإدراجها في الشريحة:</p>'
+  +'<div class="grid">'+PICS.map(p=>'<button class="gitem" data-pic="'+p[0]+'">'+svgPic(p[0])+'<br>'+p[1]+'</button>').join("")+'</div>'
+  +dlgBtns('<button class="dbtn" id="picFile">من جهازي</button>'));
+ $$("[data-pic]").forEach(b=>b.onclick=()=>{closeDlg();
+   addEl({type:"pic",kind:b.dataset.pic,label:PICS.find(p=>p[0]===b.dataset.pic)[1],w:230,h:165});
+   toast("أُدرجت الصورة. اضغطها لتحديدها، واسحبها لتحريكها.");});
+ $("#picFile").onclick=()=>pickFile("image/*",file=>{const r=new FileReader();
+   r.onload=()=>{closeDlg();addEl({type:"pic",kind:"file",src:r.result,label:file.name,w:230,h:165});toast("أُدرجت صورتك في الشريحة.");};
+   r.readAsDataURL(file);});
+}
+function openClipPane(){
+ $("#clipPane").classList.add("open");renderClips("");
+ setTimeout(()=>$("#clipSearch").focus(),60);
+}
+function renderClips(q){
+ const list=CLIPS.filter(c=>!q||c[1].includes(q));
+ $("#clipGrid").innerHTML=list.length?list.map(c=>'<button class="gitem" data-clip="'+c[1]+'" data-icon="'+c[0]+'"><span class="ic">'+c[0]+'</span>'+c[1]+'</button>').join("")
+  :'<p style="font-size:16px;font-weight:800">لا نتائج. جرّب: كمبيوتر، كتاب، شمس، نجمة.</p>';
+ $$("[data-clip]").forEach(b=>b.onclick=()=>{$("#clipPane").classList.remove("open");
+   addEl({type:"clip",icon:b.dataset.icon,label:b.dataset.clip,w:170,h:150});
+   toast("أُدرجت القصاصة الفنية «"+b.dataset.clip+"».");});
+}
+$("#clipSearch").addEventListener("input",e=>renderClips(e.target.value.trim()));
+$("#clipClose").onclick=()=>$("#clipPane").classList.remove("open");
+
+function dlgMovie(){
+ openDlg('<h2>إدراج فيلم</h2><p style="font-size:16px;font-weight:700;margin:0 0 10px">قصاصات الوسائط — اضغط فيلماً لإدراجه:</p>'
+  +'<div class="grid"><button class="gitem" data-movie="الحيوانات البرية"><span class="ic">🦁</span>الحيوانات البرية</button>'
+  +'<button class="gitem" data-movie="رحلة في البحر"><span class="ic">⛵</span>رحلة في البحر</button>'
+  +'<button class="gitem" data-movie="الفضاء"><span class="ic">🚀</span>الفضاء</button></div>'
+  +dlgBtns('<button class="dbtn" id="movFile">من جهازي</button>'));
+ $$("[data-movie]").forEach(b=>b.onclick=()=>{const label=b.dataset.movie;closeDlg();dlgAutoPlay("الفيلم",auto=>{
+   const e=addEl({type:"movie",label:label,auto:auto,w:300,h:205});
+   toast(auto?"أُدرج الفيلم وسيعمل تلقائياً في العرض. اضغط «تشغيل» لمشاهدته الآن.":"أُدرج الفيلم وسيعمل عند النقر بالماوس. اضغط «تشغيل» لمشاهدته الآن.");
+   startMovieCanvas(e.id);});});
+ $("#movFile").onclick=()=>pickFile("video/*",file=>{const url=URL.createObjectURL(file);closeDlg();
+   dlgAutoPlay("الفيلم",auto=>{addEl({type:"movie",label:file.name,src:url,auto:auto,w:300,h:205});toast("أُدرج فيلمك في الشريحة.");});});
+}
+function dlgAutoPlay(what,cb){
+ openDlg('<h2>تشغيل '+what+'</h2><p style="font-size:17px;font-weight:800">كيف تريد أن يبدأ '+what+' عند عرض الشرائح؟</p>'
+  +'<div class="row"><button class="dbtn primary" id="apAuto">تلقائياً</button><button class="dbtn" id="apClick">عند النقر بالماوس</button></div>');
+ $("#apAuto").onclick=()=>{closeDlg();cb(true);};
+ $("#apClick").onclick=()=>{closeDlg();cb(false);};
+}
+const movieTimers={};
+function startMovieCanvas(id){
+ const cv=document.querySelector('canvas[data-movie="'+id+'"]');if(!cv||!cv.getContext)return;
+ if(movieTimers[id]){clearInterval(movieTimers[id]);delete movieTimers[id];
+   const b=document.querySelector('[data-play="'+id+'"]');if(b)b.textContent="▶ تشغيل";return;}
+ const ctx=cv.getContext("2d");if(!ctx)return;let t=0;
+ const b=document.querySelector('[data-play="'+id+'"]');if(b)b.textContent="⏸ إيقاف";
+ movieTimers[id]=setInterval(()=>{t+=0.06;
+  ctx.fillStyle="#8ec9ee";ctx.fillRect(0,0,320,200);
+  ctx.fillStyle="#ffd23e";ctx.beginPath();ctx.arc(278,36,22,0,7);ctx.fill();
+  ctx.fillStyle="#7ac74f";ctx.fillRect(0,150,320,50);
+  const x=30+((t*46)%280);
+  ctx.font="52px serif";ctx.fillText("🦁",x,148);
+  ctx.font="34px serif";ctx.fillText("🌳",18,150);ctx.fillText("🌳",262,150);
+  ctx.fillStyle="#123";ctx.font="bold 17px sans-serif";ctx.fillText("فيلم: الحيوانات البرية",78,26);
+ },50);
+}
+
+/* ===== الصوت ===== */
+let AC=null,currentAudio=null;
+function audioCtx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function playTone(freq,dur,type){
+ const ac=audioCtx();if(!ac)return;
+ const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=freq;
+ g.gain.setValueAtTime(0.22,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+ o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+}
+function playMelody(notes){notes.forEach((n,i)=>setTimeout(()=>playTone(n,0.38,"triangle"),i*300));}
+const READY_MUSIC_SECONDS=2.5;
+const SOUND_FILES=[["موسيقى جاهزة",[523,659,784,880,784,659,587,659]],["نشيد يا بلادي",[523,659,784,659,880,784]],["أغنية المدرسة",[392,523,659,523,587,523]],["صوت العصافير",[1568,1319,1568,1760,1568]]];
+const CLIP_SOUNDS=[["هاتف",[1047,1047,1047]],["تصفيق",[300,300,300,300]],["جرس المدرسة",[880,880,880]],["طبول",[140,140,200,140]]];
+function dlgSoundFile(){
+ openDlg('<h2>إدراج صوت من ملف</h2><p style="font-size:16px;font-weight:700;margin:0 0 10px">اضغط «موسيقى جاهزة» (نحو ثلاث ثوانٍ) أو أي ملف صوتي جاهز لإدراجه:</p>'
+  +'<div class="grid">'+SOUND_FILES.map((s,i)=>'<button class="gitem" data-snd="'+i+'"><span class="ic">🎵</span>'+s[0]+'</button>').join("")+'</div>'
+  +dlgBtns('<button class="dbtn" id="sndFile">من جهازي</button>')
+  +'<p style="font-size:16px;font-weight:800;color:#111;margin:10px 0 0">من جهازي: يفتح ملفات هاتفك لتختار ملفاً صوتياً مخزناً.</p>');
+ $$("[data-snd]").forEach(b=>b.onclick=()=>{const s=SOUND_FILES[+b.dataset.snd];closeDlg();
+   dlgAutoPlay("الصوت",auto=>{addEl({type:"sound",kind:"file",label:s[0],notes:s[1],auto:auto});
+     toast("ظهرت أيقونة مكبر الصوت في الشريحة. اضغطها لتسمع «"+s[0]+"».");});});
+ $("#sndFile").onclick=()=>pickFile("audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.amr",file=>{const url=URL.createObjectURL(file);closeDlg();
+   dlgAutoPlay("الصوت",auto=>{addEl({type:"sound",kind:"file",label:file.name,src:url,auto:auto});toast("أُدرج ملف الصوت. اضغط مكبر الصوت لتشغيله.");});});
+}
+function dlgClipSound(){
+ openDlg('<h2>صوت من Clip Organizer</h2><p style="font-size:16px;font-weight:700;margin:0 0 10px">قصاصات صوتية جاهزة — اضغط واحدة لإدراجها:</p>'
+  +'<div class="grid">'+CLIP_SOUNDS.map((s,i)=>'<button class="gitem" data-csnd="'+i+'"><span class="ic">🔔</span>'+s[0]+'</button>').join("")+'</div>'
+  +dlgBtns(""));
+ $$("[data-csnd]").forEach(b=>b.onclick=()=>{const s=CLIP_SOUNDS[+b.dataset.csnd];closeDlg();
+   dlgAutoPlay("الصوت",auto=>{addEl({type:"sound",kind:"clip",label:s[0],notes:s[1],auto:auto});
+     toast("أُدرجت القصاصة الصوتية «"+s[0]+"». اضغط مكبر الصوت لتسمعها.");});});
+}
+function playSoundEl(e){
+ if(e.src){if(currentAudio){currentAudio.pause();currentAudio=null;}
+   currentAudio=new Audio(e.src);currentAudio.play().catch(()=>toast("تعذّر تشغيل الملف الصوتي."));return;}
+ if(e.notes)playMelody(e.notes);else playTone(660,0.4);
+}
+let recState=null;
+function dlgRecord(){
+ openDlg('<h2>تسجيل صوت</h2>'
+  +'<label style="font-size:16px;font-weight:900">الاسم</label>'
+  +'<input class="fin" id="recName" type="text" value="ليبيا بلادي">'
+  +'<div class="recBtns"><button id="recStart" title="بدء التسجيل">⏺️</button>'
+  +'<button id="recStop" title="إيقاف التسجيل">⏹️</button><button id="recPlay" title="تشغيل">▶️</button></div>'
+  +'<div id="recInfo">إجمالي طول الصوت: 0 ثانية<br>اضغط زر التسجيل الأحمر وتكلم في الميكروفون.</div>'
+  +'<div class="row"><button class="dbtn primary" id="recOk">موافق</button><button class="dbtn" id="recCancel">إلغاء الأمر</button></div>');
+ recState={blobUrl:null,notes:null,secs:0,timer:null,mr:null,stream:null,chunks:[]};
+ const info=m=>{$("#recInfo").innerHTML=m;};
+ $("#recStart").onclick=async()=>{
+   recState.secs=0;$("#recStart").classList.add("on");
+   recState.timer=setInterval(()=>{recState.secs++;info("جارٍ التسجيل… إجمالي طول الصوت: "+recState.secs+" ثانية");},1000);
+   try{
+     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no-mic");
+     recState.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+     recState.chunks=[];recState.mr=new MediaRecorder(recState.stream);
+     recState.mr.ondataavailable=ev=>recState.chunks.push(ev.data);
+     recState.mr.onstop=()=>{recState.blobUrl=URL.createObjectURL(new Blob(recState.chunks,{type:recState.mr.mimeType||"audio/webm"}));};
+     recState.mr.start();info("جارٍ التسجيل بصوتك الحقيقي… تكلم الآن ثم اضغط إيقاف.");
+   }catch(err){
+     recState.notes=[659,784,880,784,659];
+     info("المتصفح لم يسمح بالميكروفون هنا، فسنكمل الدرس بتسجيل تجريبي حتى لا تتعطل. على حاسوب المدرسة سيعمل صوتك الحقيقي.");
+   }
+ };
+ $("#recStop").onclick=()=>{
+   if(recState.timer)clearInterval(recState.timer);
+   $("#recStart").classList.remove("on");
+   if(recState.mr&&recState.mr.state!=="inactive")recState.mr.stop();
+   if(recState.stream)recState.stream.getTracks().forEach(t=>t.stop());
+   if(!recState.secs)recState.secs=3;
+   info("توقف التسجيل. إجمالي طول الصوت: "+recState.secs+" ثانية. اضغط تشغيل للاستماع، أو موافق للإدراج.");
+ };
+ $("#recPlay").onclick=()=>{
+   if(recState.blobUrl){new Audio(recState.blobUrl).play().catch(()=>{});}
+   else if(recState.notes)playMelody(recState.notes);
+   else info("سجّل أولاً بزر التسجيل، ثم استمع بزر التشغيل.");
+ };
+ $("#recCancel").onclick=()=>{if(recState.timer)clearInterval(recState.timer);closeDlg();};
+ $("#recOk").onclick=()=>{
+   const name=($("#recName").value||"صوت مسجل").trim();
+   if(recState.timer)clearInterval(recState.timer);
+   const part={type:"sound",kind:"record",label:name};
+   if(recState.blobUrl)part.src=recState.blobUrl;else part.notes=recState.notes||[659,784,880];
+   closeDlg();addEl(part);
+   toast("أُدرج الصوت المسجل «"+name+"». اضغط مكبر الصوت في الشريحة لتسمعه.");
+ };
+}
+
+/* ===== حركة مخصصة وفارز الشرائح ===== */
+function dlgCustomAnim(){
+ const e=needAnimTarget();if(!e)return;
+ openDlg('<h2>حركة مخصصة</h2>'
+  +'<p style="font-size:16.5px;font-weight:800;margin:0 0 8px">العنصر المحدد: '+esc(e.label||e.type)+'</p>'
+  +'<label style="font-size:15px;font-weight:900">البدء <select class="rsel" id="caStart" style="max-width:170px">'
+  +'<option value="click">عند النقر</option><option value="with">مع السابق</option><option value="after">بعد السابق</option></select></label>'
+  +'<h3 style="margin:14px 0 6px;font-size:17px">إضافة تأثير</h3>'
+  +'<p style="margin:4px 0;font-weight:900">دخول:</p><div class="row" style="margin-top:4px">'
+  +'<button class="dbtn" data-ca="enter:blinds">ستائر</button><button class="dbtn" data-ca="enter:fade">تضاؤل</button><button class="dbtn" data-ca="enter:fly">تحرك للداخل</button></div>'
+  +'<p style="margin:10px 0 4px;font-weight:900">توكيد:</p><div class="row" style="margin-top:4px">'
+  +'<button class="dbtn" data-ca="emph:spin">برم</button><button class="dbtn" data-ca="emph:grow">تكبير وتقليص</button></div>'
+  +'<p style="margin:10px 0 4px;font-weight:900">إنهاء (خروج):</p><div class="row" style="margin-top:4px">'
+  +'<button class="dbtn" data-ca="exit:checker">رقعة الداما</button><button class="dbtn" data-ca="exit:fade">تضاؤل للخارج</button></div>'
+  +'<p style="margin:10px 0 4px;font-weight:900">مسارات الحركة:</p><div class="row" style="margin-top:4px">'
+  +'<button class="dbtn" data-ca="path:line">خط مستقيم</button><button class="dbtn" data-ca="path:curve">منحنى</button></div>'
+  +'<div class="row"><button class="dbtn" id="caRemove">إزالة المؤثرات</button><button class="dbtn primary" onclick="closeDlg()">إغلاق</button></div>');
+ $$("[data-ca]").forEach(b=>b.onclick=()=>{
+   const[kind,name]=b.dataset.ca.split(":");
+   e.anim=e.anim||{};e.anim[kind]=name;e.anim.start=$("#caStart").value;save();
+   if(kind==="enter"){flag("custom");animateTarget(e,enterAnim(name));refreshGuide();}
+   if(kind==="emph"){flag("emph");animateTarget(e,{name:name==="spin"?"kSpin":"kGrow",dur:1100});refreshGuide();}
+   if(kind==="exit"){flag("exit");animateTarget(e,{name:name==="fade"?"kFade":"kChecker",dur:1000});refreshGuide();
+     setTimeout(()=>{const n=e.isText?textNode($("#slide"),e.field||"content"):$('#slide [data-el="'+e.id+'"]');if(n)n.style.animation="";},1150);}
+   if(kind==="path"){flag("path");animateTarget(e,{name:name==="curve"?"kPathCurve":"kPathLine",dur:1500});refreshGuide();}
+   toast({enter:"طُبّق تأثير الدخول.",emph:"طُبّق تأثير التوكيد.",exit:"طُبّق تأثير الإنهاء (الخروج).",path:"طُبّق مسار الحركة، انتقل العنصر إلى موضع آخر."}[kind]+" شاهده كاملاً في عرض الشرائح من البداية.");
+ });
+ $("#caRemove").onclick=()=>{e.anim={};if(e.isText)cur().textAnim=e.anim;save();refreshGuide();toast("أُزيلت مؤثرات العنصر المحدد.");};
+}
+function dlgSorter(){
+ openDlg('<h2>فارز الشرائح</h2><div class="grid" style="grid-template-columns:repeat(2,1fr)">'
+  +S.slides.map((s,i)=>'<button class="gitem" data-sort="'+i+'"><span class="ic">🗔</span>شريحة '+(i+1)+'<br>'+esc(s.title||"بلا عنوان")+'</button>').join("")
+  +'</div>'+dlgBtns(""));
+ $$("[data-sort]").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.sort;closeDlg();renderSlide();});
+}
+
+/* ===== تفاعل الشريحة: كتابة، تحديد، سحب ===== */
+function focusTextAt(node,x,y){
+ node.focus();
+ try{
+  let range=null;
+  if(document.caretRangeFromPoint)range=document.caretRangeFromPoint(x,y);
+  else if(document.caretPositionFromPoint){const pos=document.caretPositionFromPoint(x,y);
+   if(pos){range=document.createRange();range.setStart(pos.offsetNode,pos.offset);range.collapse(true);}}
+  if(range&&node.contains(range.startContainer)){
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);return;}
+ }catch(e){}
+ try{const r=document.createRange();r.selectNodeContents(node);r.collapse(false);
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);}catch(e){}
+}
+/* ضغطة بلا حركة = كتابة، وضغط وسحب أكثر من 8px = تحريك المربع كالصورة.
+   تُمنع الكتابة أثناء السحب، ولا تفتح لوحة المفاتيح عند الإفلات بعده. */
+function startTextDrag(ev,focusNode,visualNode,box,apply,onTap){
+ if(ev.button!==undefined&&ev.button>0)return;
+ ev.preventDefault();
+ const sx=ev.clientX,sy=ev.clientY,scale=fitScale||1;let dragging=false;
+ const mv=me=>{
+  const dxs=me.clientX-sx,dys=me.clientY-sy;
+  if(!dragging&&Math.hypot(dxs,dys)>8){
+   dragging=true;suppressTextClickUntil=Date.now()+400;
+   if(document.activeElement===focusNode)focusNode.blur();
+   visualNode.classList.add("dragging","sel");
+  }
+  if(dragging){
+   me.preventDefault();suppressTextClickUntil=Date.now()+400;
+   const nx=Math.round(Math.max(0,Math.min(800-box.w,box.x-dxs/scale)));
+   const ny=Math.round(Math.max(0,Math.min(600-box.h,box.y+dys/scale)));
+   apply(nx,ny);
+  }
+ };
+ const done=(ue,tap)=>{
+  document.removeEventListener("pointermove",mv);
+  document.removeEventListener("pointerup",up);
+  document.removeEventListener("pointercancel",cancel);
+  visualNode.classList.remove("dragging");
+  if(dragging){suppressTextClickUntil=Date.now()+400;save();refreshGuide();if(ue)ue.preventDefault();}
+  else if(tap)onTap(ue);
+ };
+ const up=ue=>done(ue,true);
+ const cancel=ue=>done(ue,false);
+ document.addEventListener("pointermove",mv);
+ document.addEventListener("pointerup",up);
+ document.addEventListener("pointercancel",cancel);
+}
+function bindSlide(){
+ $$("#slide .inner[data-field]").forEach(inp=>{
+  const field=inp.dataset.field;
+  const ph=inp.closest(".ph");
+  inp.addEventListener("focus",()=>{selText=field;selEl=null;
+    $$("#slide .el.sel,#slide .txtel.sel").forEach(n=>n.classList.remove("sel"));
+    $$("#slide .ph.sel").forEach(n=>{if(n!==ph)n.classList.remove("sel");});refreshGuide();});
+  inp.addEventListener("input",()=>{
+    cur()[field]=inp.textContent.replace(/\n+$/,"");
+    inp.closest(".ph").classList.toggle("empty",!inp.textContent.trim());
+    save();renderThumbs();refreshGuide();
+  });
+  inp.addEventListener("click",e=>e.stopPropagation());
+  ph.addEventListener("pointerdown",ev=>{
+   const sl=cur();if(!sl.pos)sl.pos={};
+   selText=field;selEl=null;
+   $$("#slide .el.sel,#slide .txtel.sel").forEach(n=>n.classList.remove("sel"));
+   $$("#slide .ph.sel").forEach(n=>{if(n!==ph)n.classList.remove("sel");});
+   ph.classList.add("sel");
+   const g=phBox(sl,field);
+   startTextDrag(ev,inp,ph,g,(nx,ny)=>{
+    sl.pos[field]={x:nx,y:ny,w:g.w,h:g.h};
+    ph.style.right=nx+"px";ph.style.left="auto";ph.style.top=ny+"px";
+    ph.style.width=g.w+"px";ph.style.height=g.h+"px";
+   },ue=>focusTextAt(inp,ue.clientX,ue.clientY));
+  });
+ });
+ $$("#slide [data-cicon]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+  const k=b.dataset.cicon;
+  if(k==="pic")dlgPicture();else if(k==="clip")openClipPane();else if(k==="movie")dlgMovie();
+  else if(k==="table")addEl({type:"table",label:"جدول",w:340,h:170});
+  else if(k==="chart")addEl({type:"chart",label:"مخطط",w:300,h:225});
+  else if(k==="smart")addEl({type:"smart",label:"SmartArt",w:300,h:225});
+ });
+ $$("#slide [data-el]").forEach(node=>{
+  const id=+node.dataset.el;
+  node.addEventListener("pointerdown",ev=>{
+   selEl=id;selText=null;
+   $$("#slide .el.sel,#slide .txtel.sel").forEach(n=>n.classList.remove("sel"));
+   node.classList.add("sel");refreshGuide();
+   const e=cur().elements.find(x=>x.id===id);
+   if(!e)return;
+   if(e.type==="text"){
+    startTextDrag(ev,node,node,{x:e.x,y:e.y,w:e.w,h:e.h},(nx,ny)=>{
+     e.x=nx;e.y=ny;node.style.right=nx+"px";node.style.top=ny+"px";
+    },ue=>focusTextAt(node,ue.clientX,ue.clientY));
+    return;
+   }
+   const sx=ev.clientX,sy=ev.clientY,ox=e.x,oy=e.y;let moved=false;
+   const mv=me=>{const dx=(me.clientX-sx)/fitScale,dy=(me.clientY-sy)/fitScale;
+     if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+     if(moved){e.x=Math.round(Math.max(0,Math.min(800-e.w,ox-dx)));e.y=Math.round(Math.max(0,Math.min(600-e.h,oy+dy)));
+       node.style.right=e.x+"px";node.style.top=e.y+"px";}};
+   const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);
+     if(moved)save();
+     else if(e.type==="sound")playSoundEl(e);};
+   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);
+  });
+  if(node.classList.contains("txtel")){
+   node.addEventListener("input",()=>{const e=cur().elements.find(x=>x.id===id);if(e){e.label=node.textContent;save();}});
+   node.addEventListener("focus",()=>{selEl=id;});
+  }
+ });
+ $$("#slide [data-play]").forEach(b=>b.onclick=e=>{e.stopPropagation();startMovieCanvas(+b.dataset.play);});
+ $("#slide").onclick=e=>{if(e.target.id==="slide"){selEl=null;
+   $$("#slide .el.sel,#slide .txtel.sel").forEach(n=>n.classList.remove("sel"));}};
+}
+$("#notesText").addEventListener("focus",e=>{
+ if(!cur().notes)e.target.textContent="";e.target.classList.remove("ph-empty");});
+$("#notesText").addEventListener("input",e=>{cur().notes=e.target.textContent;save();});
+$("#notesText").addEventListener("blur",()=>renderSlide());
+
+/* ===== شريط التعليمات والتمارين ===== */
+function refreshGuide(){
+ const g=$("#stepTxt"),next=$("#btnNext");
+ $("#stEx").textContent=S.free?"تدريب حر":"تمرين "+(S.exercise+1)+" من "+EXERCISES.length;
+ if(S.free){g.innerHTML='<span class="n">تدريب حر:</span>نفّذ بيدك على الشرائح';
+   next.textContent="التمارين";next.disabled=false;
+   if(window.requestAnimationFrame)requestAnimationFrame(fitSlide);return;}
+ const ex=EXERCISES[S.exercise];const done=ex.chk();
+ if(done&&!S.doneEx[S.exercise]){S.doneEx[S.exercise]=true;save();if($("#exPane").classList.contains("open"))renderExercises();}
+ g.innerHTML='<span class="n">تمرين '+(S.exercise+1)+' من '+EXERCISES.length+' — '+esc(ex.name)+':</span>'
+  +(done?'✓ أتممت التمرين':esc(ex.text()));
+ next.textContent=S.exercise<EXERCISES.length-1?"التمرين التالي ◀":"قائمة التمارين ✓";
+ next.disabled=!done;
+ if(window.requestAnimationFrame)requestAnimationFrame(fitSlide);
+}
+$("#btnNext").onclick=()=>{
+ if(S.free){openExercises();return;}
+ if(!EXERCISES[S.exercise].chk())return;
+ if(S.exercise<EXERCISES.length-1)enterExercise(S.exercise+1);
+ else openExercises();
+};
+$("#btnExercises").onclick=openExercises;
+$("#exClose").onclick=closeExercises;
+$("#btnFree").onclick=()=>{
+ S.free=!S.free;save();$("#btnFree").textContent=S.free?"التمارين":"تدريب حر";refreshGuide();
+ if(S.free)toast("وضع التدريب الحر: كل الأدوات تعمل على الشرائح.");
+ else openExercises();
+};
+function restartAll(){
+ const doneEx=S.doneEx;S=freshState();S.doneEx=doneEx;selEl=null;selText=null;undoStack=[];clipboardEl=null;
+ save();enterExercise(0);
+ toast("عرض جديد: الشريحة الأولى جاهزة بالعنوان والعنوان الفرعي.");
+}
+
+/* ===== تشغيل البرنامج وسطح المكتب ===== */
+let startLevel=0;
+function openDesktop(){startLevel=0;$("#desktop").classList.add("open");$("#startMenu").classList.remove("open");}
+function closeDesktop(ran){
+ $("#desktop").classList.remove("open");$("#startMenu").classList.remove("open");
+ if(ran){flag("ran");toast("فتح برنامج Microsoft PowerPoint 2007، والشريحة الأولى جاهزة أمامك.");}
+}
+$("#deskPpt").onclick=()=>closeDesktop(true);
+$$("[data-desk]").forEach(b=>b.onclick=()=>toast("هذا تدريب على PowerPoint؛ اضغط أيقونة PowerPoint 2007 أو زر ابدأ."));
+$("#startBtn").onclick=()=>{startLevel=1;renderStartMenu();};
+function renderStartMenu(){
+ const m=$("#startMenu");m.classList.add("open");
+ if(startLevel===1){
+  m.innerHTML='<div class="hd">قائمة ابدأ</div>'
+   +'<button id="smAll"><span>📂</span>كافة البرامج</button>'
+   +'<button id="smDocs"><span>📁</span>المستندات</button>'
+   +'<button id="smBack"><span>✕</span>إغلاق القائمة</button>';
+  $("#smAll").onclick=()=>{startLevel=2;renderStartMenu();};
+  $("#smDocs").onclick=()=>toast("اختر «كافة البرامج» لتصل إلى Microsoft Office.");
+  $("#smBack").onclick=()=>m.classList.remove("open");
+ }else if(startLevel===2){
+  m.innerHTML='<div class="hd">كافة البرامج</div>'
+   +'<button id="smOffice"><span>📂</span>Microsoft Office</button>'
+   +'<button id="smGames"><span>🎮</span>الألعاب</button>';
+  $("#smOffice").onclick=()=>{startLevel=3;renderStartMenu();};
+  $("#smGames").onclick=()=>toast("اختر مجلد Microsoft Office.");
+ }else{
+  m.innerHTML='<div class="hd">Microsoft Office</div>'
+   +'<button id="smPpt"><span>📙</span>Microsoft Office PowerPoint 2007</button>'
+   +'<button id="smWord"><span>📘</span>Microsoft Office Word 2007</button>'
+   +'<button id="smExcel"><span>📗</span>Microsoft Office Excel 2007</button>';
+  $("#smPpt").onclick=()=>closeDesktop(true);
+  $("#smWord").onclick=()=>toast("هذا درس PowerPoint؛ اختر PowerPoint 2007.");
+  $("#smExcel").onclick=()=>toast("هذا درس PowerPoint؛ اختر PowerPoint 2007.");
+ }
+}
+
+/* ===== زر Office ===== */
+$("#officeBtn").onclick=e=>{
+ openMenu(e.currentTarget,[
+  ["🗔","جديد",()=>restartAll()],
+  ["💾","حفظ",()=>{save();toast("حُفظ العرض في هذا الجهاز، وسيبقى عند فتح الملف من جديد.");}],
+  ["💾","حفظ باسم…",()=>dlgSaveAs()],
+  ["▶️","تشغيل البرنامج من سطح المكتب",()=>openDesktop()],
+  ["✕","إغلاق البرنامج",()=>openDesktop()]]);
+};
+function dlgSaveAs(){
+ openDlg('<h2>حفظ باسم</h2><label style="font-size:16px;font-weight:900">اسم الملف</label>'
+  +'<input class="fin" id="saveName" type="text" value="الحياة البرية">'
+  +'<div class="row"><button class="dbtn primary" id="saveOk">حفظ</button><button class="dbtn" onclick="closeDlg()">إلغاء الأمر</button></div>');
+ $("#saveOk").onclick=()=>{
+   const name=($("#saveName").value||"عرض تقديمي").trim();
+   $("#titleText").textContent=name+" - Microsoft PowerPoint";save();closeDlg();
+   toast("حُفظ العرض باسم «"+name+"» في هذا الجهاز.");
+ };
+}
+
+/* ===== عرض الشرائح ===== */
+let showIdx=0,showStage=0,showQueue=[];
+function startShow(from){
+ showIdx=from;$("#show").classList.add("open");
+ if(S.exercise===9&&from===0){S.exRun.started=true;save();}
+ flag("showed");renderShow(true);
+}
+function showAnimQueue(s){
+ const q=[];
+ const ta=textAnimOf(s);
+ if(ta.enter)q.push({id:"__text",kind:"enter",name:ta.enter});
+ if(ta.emph)q.push({id:"__text",kind:"emph",name:ta.emph});
+ if(ta.path)q.push({id:"__text",kind:"path",name:ta.path});
+ if(ta.exit)q.push({id:"__text",kind:"exit",name:ta.exit});
+ s.elements.forEach(e=>{if(e.anim&&e.anim.enter)q.push({id:e.id,kind:"enter",name:e.anim.enter});
+   if(e.anim&&e.anim.emph)q.push({id:e.id,kind:"emph",name:e.anim.emph});
+   if(e.anim&&e.anim.path)q.push({id:e.id,kind:"path",name:e.anim.path});
+   if(e.anim&&e.anim.exit)q.push({id:e.id,kind:"exit",name:e.anim.exit});});
+ return q;
+}
+function renderShow(withTransition){
+ const s=S.slides[showIdx];const box=$("#showSlide");
+ box.innerHTML=slideHTML(s,true);
+ const stage=$("#show");const w=stage.clientWidth,h=stage.clientHeight-90;
+ const sc=Math.min(w/800,h/600);
+ const scaler=$("#showScaler");scaler.style.width=(800*sc)+"px";scaler.style.height=(600*sc)+"px";
+ box.style.transform="scale("+sc+")";
+ showQueue=showAnimQueue(s);showStage=0;
+ if(S.exercise===9&&showIdx===S.slides.length-1&&showIdx>=1){S.exRun.showedLast=true;S.exRun.showed2=true;save();}
+ showQueue.filter(q=>q.kind==="enter").forEach(q=>{
+   const n=q.id==="__text"?textNode(box,s.layout==="content"?"content":"title"):box.querySelector('[data-el="'+q.id+'"]');
+   if(n)n.style.opacity="0";});
+ s.elements.forEach(e=>{
+   if(e.type==="sound"&&e.auto)setTimeout(()=>playSoundEl(e),500);
+   if(e.type==="movie"&&e.auto&&!e.src)setTimeout(()=>startMovieCanvas(e.id),500);});
+ if(withTransition){
+   const map={wipe:"kWipe",fade:"kFade",push:"kPush"};
+   if(map[s.trans.type]){box.style.animation="none";void box.offsetWidth;
+     box.style.animation=map[s.trans.type]+" "+(s.trans.speed==="بطيء"?1600:s.trans.speed==="سريع"?500:1000)+"ms ease both";}
+ }
+}
+function showAdvance(){
+ const box=$("#showSlide");
+ if(showStage<showQueue.length){
+   const q=showQueue[showStage++];
+   const n=q.id==="__text"?textNode(box,S.slides[showIdx].layout==="content"?"content":"title"):box.querySelector('[data-el="'+q.id+'"]');
+   if(n){
+     if(q.kind==="enter"){n.style.opacity="1";n.style.animation=enterAnim(q.name).name+" 900ms ease both";}
+     else if(q.kind==="emph"){n.style.animation=(q.name==="spin"?"kSpin":"kGrow")+" 1100ms ease both";}
+     else if(q.kind==="path"){n.style.animation=(q.name==="curve"?"kPathCurve":"kPathLine")+" 1500ms ease both";}
+     else{n.style.animation=(q.name==="fade"?"kFade":"kChecker")+" 1000ms ease both";}
+   }
+   return;
+ }
+ if(showIdx<S.slides.length-1){showIdx++;renderShow(true);}
+ else toast("انتهى العرض. اضغط «خروج» للعودة إلى البرنامج.");
+}
+$("#showNext").onclick=showAdvance;
+$("#showPrev").onclick=()=>{if(showIdx>0){showIdx--;renderShow(true);}};
+$("#showExit").onclick=()=>{$("#show").classList.remove("open");
+ if(S.exercise===9&&S.exRun.showedLast){S.exRun.exited=true;save();}
+ renderSlide();refreshGuide();};
+$("#showSlide").addEventListener("click",showAdvance);
+document.addEventListener("keydown",e=>{
+ const editing=e.target&&(e.target.isContentEditable||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA");
+ if(!editing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="c"){e.preventDefault();copySelected();}
+ if(!editing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="v"){e.preventDefault();pasteClipboard();}
+ if(e.key==="Escape"){$("#show").classList.remove("open");$("#clipPane").classList.remove("open");$("#ch4").classList.remove("open");closeExercises();closeDlg();}
+ if($("#show").classList.contains("open")&&(e.key===" "||e.key==="ArrowLeft"))showAdvance();
+});
+
+/* ===== التكبير ولوحة المفاتيح والتهيئة ===== */
+$("#zIn").onclick=()=>{zoom=Math.min(2.2,zoom*1.25);fitSlide();};
+$("#zOut").onclick=()=>{zoom=Math.max(0.5,zoom/1.25);fitSlide();};
+$("#zFit").onclick=()=>{zoom=1;panX=0;panY=0;fitSlide();};
+(function(){const st=$("#stage");let drag=null;
+ st.addEventListener("pointerdown",e=>{if(e.target!==st)return;drag={x:e.clientX,y:e.clientY,px:panX,py:panY};});
+ st.addEventListener("pointermove",e=>{if(!drag)return;panX=drag.px+(e.clientX-drag.x);panY=drag.py+(e.clientY-drag.y);fitSlide();});
+ ["pointerup","pointercancel"].forEach(ev=>st.addEventListener(ev,()=>drag=null));
+ if(window.ResizeObserver)new ResizeObserver(()=>fitSlide()).observe(st);
+})();
+/* ===== وضع الكتابة فوق لوحة مفاتيح الهاتف (كحل محاكي Visual Basic) =====
+   عند تركيز مربع نص وفتح اللوحة تُخفى الأشرطة والمصغرات والتعليمات
+   مؤقتاً، وتأخذ الشريحة كل ما فوق اللوحة فيُرى مربع النص ومؤشر
+   الكتابة، وعند إغلاق اللوحة أو فقدان التركيز تعود الشاشة كاملة. */
+let typingEl=null,typingKeyboardSeen=false,baseViewportH=0,baseViewportW=0;
+function isTextTarget(el){
+ return !!(el&&el.classList&&(el.classList.contains("inner")||el.classList.contains("txtel")||el.id==="notesText"));
+}
+function viewportH(){return window.visualViewport?window.visualViewport.height:window.innerHeight;}
+function keyboardOpen(){
+ const h=viewportH();
+ return baseViewportH>0&&h<baseViewportH*0.82;
+}
+function shouldType(){
+ if(keyboardOpen())return true;
+ if(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)return true;
+ return window.innerWidth<=900;
+}
+function syncViewport(){
+ const vv=window.visualViewport,app=$("#app");
+ if(vv){
+   app.style.height=vv.height+"px";
+   app.style.transform=vv.offsetTop?"translateY("+vv.offsetTop+"px)":"";
+ }else{
+   app.style.height=window.innerHeight+"px";app.style.transform="";
+ }
+}
+function enterTyping(el){
+ if(!isTextTarget(el))return;
+ typingEl=el;
+ const app=$("#app");
+ app.classList.add("typing");
+ app.classList.toggle("typing-notes",el.id==="notesText");
+ syncViewport();fitSlide();
+ if(window.requestAnimationFrame)requestAnimationFrame(fitSlide);
+ setTimeout(fitSlide,80);setTimeout(fitSlide,320);
+}
+function exitTyping(){
+ const app=$("#app");
+ if(!app.classList.contains("typing"))return;
+ app.classList.remove("typing");app.classList.remove("typing-notes");
+ typingEl=null;typingKeyboardSeen=false;
+ syncViewport();fitSlide();
+ if(window.requestAnimationFrame)requestAnimationFrame(fitSlide);
+ setTimeout(fitSlide,80);setTimeout(fitSlide,320);
+}
+document.addEventListener("focusin",e=>{
+ if(isTextTarget(e.target)&&shouldType())enterTyping(e.target);
+});
+document.addEventListener("click",e=>{
+ if(Date.now()<suppressTextClickUntil&&e.target.closest&&e.target.closest(".inner,.txtel")){
+  e.preventDefault();e.stopPropagation();return;}
+ const t=e.target.closest?e.target.closest(".inner,.txtel,#notesText"):null;
+ if(t&&shouldType())enterTyping(t);
+},true);
+document.addEventListener("focusout",()=>{
+ setTimeout(()=>{
+   if(!isTextTarget(document.activeElement))exitTyping();
+   else if(shouldType())enterTyping(document.activeElement);
+ },0);
+});
+function onViewport(){
+ const vv=window.visualViewport,w=vv?vv.width:window.innerWidth,h=viewportH();
+ if(Math.abs(w-baseViewportW)>40){baseViewportW=w;
+   /* تدوير أثناء الكتابة: لا نخرج من وضع الكتابة، وننسى الارتفاع المرجعي */
+   baseViewportH=$("#app").classList.contains("typing")?0:h;}
+ else if(!$("#app").classList.contains("typing")&&h>baseViewportH)baseViewportH=h;
+ if($("#app").classList.contains("typing")&&keyboardOpen())typingKeyboardSeen=true;
+ /* أُغلقت اللوحة والتركيز باقٍ: تعود الشاشة كاملة */
+ if($("#app").classList.contains("typing")&&typingKeyboardSeen&&baseViewportH>0&&h>=baseViewportH*0.92){
+   exitTyping();return;
+ }
+ /* فتحت اللوحة على مربع نص مركّز أصلاً */
+ if(isTextTarget(document.activeElement)&&keyboardOpen()&&!$("#app").classList.contains("typing")){
+   enterTyping(document.activeElement);return;
+ }
+ syncViewport();fitSlide();
+}
+window.addEventListener("resize",onViewport);
+if(window.visualViewport){
+ window.visualViewport.addEventListener("resize",onViewport);
+ window.visualViewport.addEventListener("scroll",syncViewport);
+}
+renderTabs();renderRibbon();renderSlide();
+$("#btnFree").textContent=S.free?"التمارين":"تدريب حر";
+refreshGuide();
+onViewport();
+</script>
+</body>
+</html>
