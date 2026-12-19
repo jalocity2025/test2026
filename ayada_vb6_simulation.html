@@ -113,7 +113,8 @@ input,select,textarea{font-family:inherit;touch-action:manipulation}
 .tb-tool.pressed{border-style:inset;background:#d4d0c8}
 #centerArea{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;background:#808080}
 .right-col{width:250px;flex:0 0 250px;display:flex;flex-direction:column;margin:2px;gap:2px;min-height:0}
-#projectPanel{flex:0 0 auto;max-height:38%}
+/* اللوحة تكبر بقدر النماذج حتى لا يُقصّ أي نموذج أسفل تمرير صغير */
+#projectPanel{flex:0 0 auto;max-height:55%}
 #propsPanel{flex:1;min-height:0}
 .status-bar{display:flex;gap:6px;background:#c0c0c0;border-top:1px solid #dfdfdf;padding:3px 6px;font-size:13px;direction:ltr}
 .status-bar .cell{border:1px inset #dfdfdf;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -165,9 +166,19 @@ input,select,textarea{font-family:inherit;touch-action:manipulation}
 .prop-cat{background:#0b5c3a;color:#fff;font-weight:bold;padding:4px 8px;font-size:14px}
 
 /* مستكشف المشروع */
-.proj-tree{padding:6px;font-size:14px;overflow-y:auto;background:#fff;border:2px inset #dfdfdf;margin:4px;flex:1;min-height:50px}
-.proj-tree .node{padding:2px 4px;white-space:nowrap;cursor:pointer}
+.proj-tree{padding:6px;font-size:14px;overflow-y:auto;overflow-x:hidden;background:#fff;border:2px inset #dfdfdf;margin:4px;flex:0 1 auto;min-height:50px}
+.proj-tree .node{padding:2px 4px;white-space:nowrap;cursor:pointer;color:#000}
 .proj-tree .node.sel{background:#000080;color:#fff}
+/* صف كل نموذج: كبير واضح يُلمس بالإصبع، والاسم داكن عريض */
+.proj-tree .node.form-node{display:flex;align-items:center;gap:4px;min-height:44px;
+  padding:4px 6px 4px 20px;font-size:16px;font-weight:bold;border:1px solid #d8d0c0;margin:2px 0;background:#fdfcf7}
+.proj-tree .node.form-node.sel{background:#000080;color:#fff;border-color:#000080}
+.proj-tree .form-node .form-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-tree .form-node .frm-suffix{font-weight:normal;font-size:12px;opacity:.75}
+.proj-tree .form-node .startup-mark{color:#0b5c3a;font-size:15px}
+.proj-tree .form-node.sel .startup-mark{color:#ffd23f}
+.proj-tree .del-form-btn{min-width:34px;min-height:36px;padding:0 4px;font-size:15px;line-height:1;flex:0 0 auto}
+.proj-tree .proj-add{width:100%;min-height:42px;font-size:15px;font-weight:bold}
 .proj-btns{display:flex;gap:4px;padding:0 4px 4px}
 .proj-btns button{flex:1;font-size:13px;padding:5px 2px}
 
@@ -242,7 +253,8 @@ body.field-typing #runZoomBar,body.code-typing #runZoomBar{display:none!importan
   font-size:24px!important;font-weight:700!important;line-height:1.35!important;text-shadow:none!important}
 .run-ctl{z-index:1}
 .run-ctl{position:absolute;font-size:14px;color:#000}
-.run-ctl input[type=text]{width:100%;height:100%;border:2px inset #dfdfdf;padding:2px 4px;font-size:15px}
+.run-ctl input[type=text],.run-ctl input[type=password],.run-ctl textarea{width:100%;height:100%;border:2px inset #dfdfdf;padding:2px 4px;font-size:15px;box-sizing:border-box}
+.run-ctl textarea{resize:none}
 .run-ctl button{width:100%;height:100%;background:#c0c0c0;border:2px outset #dfdfdf;font-size:15px;color:#000;padding:2px}
 .run-ctl button:active{border-style:inset}
 .run-ctl select{width:100%;height:100%;font-size:15px}
@@ -298,7 +310,8 @@ body.field-typing #runZoomBar,body.code-typing #runZoomBar{display:none!importan
   .tb-tool{height:46px;min-width:0;padding:2px 0}
   .tb-tool small{font-size:9px;line-height:1.05;max-width:100%;overflow-wrap:anywhere}
   .right-col{position:relative;inset:auto;z-index:auto;width:142px;flex:0 0 142px;display:flex;margin:2px 2px 2px 0;box-shadow:none}
-  #projectPanel{flex:0 1 132px;max-height:34%;min-height:86px}
+  /* اللوحة بطول محتواها: Form1 وForm2 ظاهران دائماً دون تمرير للبحث */
+  #projectPanel{flex:0 0 auto;max-height:48%;min-height:0}
   #propsPanel{flex:1 1 auto;min-height:0}
   .panel-head{font-size:11px;padding:3px 4px}
   .panel-head .t{text-overflow:ellipsis}
@@ -311,7 +324,9 @@ body.field-typing #runZoomBar,body.code-typing #runZoomBar{display:none!importan
   .prop-name{flex-basis:40%;font-size:12px;padding:4px}
   .prop-val input[type=text],.prop-val input[type=number],.prop-val select{font-size:13px;padding:3px 4px}
   .prop-val .dots{flex-basis:24px}
-  .proj-tree{font-size:12px;margin:3px;padding:4px;min-height:0}
+  .proj-tree{font-size:13px;margin:3px;padding:4px;min-height:0}
+  .proj-tree .node.form-node{min-height:44px;padding-left:12px;font-size:16px}
+  .proj-tree .form-node .frm-suffix{display:none}
   .proj-btns{padding:0 3px 3px}
   .proj-btns button{font-size:11px;padding:4px 1px}
   /* نافذة الكود داخل منطقة العمل كاملة، فوق اللوحات، دون إزاحات سالبة تُقصّ */
@@ -392,7 +407,10 @@ body.field-typing #runZoomBar,body.code-typing #runZoomBar{display:none!importan
   .tb-tool{height:44px;min-width:0;padding:2px 0}
   .tb-tool small{font-size:9px;line-height:1.05;max-width:100%;overflow-wrap:anywhere}
   .right-col{position:relative;inset:auto;z-index:auto;width:170px;flex:0 0 170px;display:flex;margin:2px 2px 2px 0;box-shadow:none}
-  #projectPanel{flex:0 1 82px;max-height:44%;min-height:62px}
+  /* أفقياً الارتفاع ضيّق: اللوحة بطول محتواها حتى يظهر النموذجان،
+     وProperties تأخذ الباقي وتمرّر داخلياً؛ إغلاق Explorer يعيد لها الطول كله */
+  #projectPanel{flex:0 0 auto;max-height:86%;min-height:0}
+  .proj-btns{display:none}
   #propsPanel{flex:1 1 auto;min-height:0}
   .panel-head{font-size:11px;padding:3px 4px}
   .panel-head .t{text-overflow:ellipsis}
@@ -405,7 +423,12 @@ body.field-typing #runZoomBar,body.code-typing #runZoomBar{display:none!importan
   .prop-name{flex-basis:40%;font-size:12px;padding:4px}
   .prop-val input[type=text],.prop-val input[type=number],.prop-val select{font-size:13px;padding:3px 4px}
   .prop-val .dots{flex-basis:24px}
-  .proj-tree{font-size:12px;margin:3px;padding:4px;min-height:0}
+  .proj-tree{font-size:12px;margin:2px;padding:3px;min-height:0}
+  .proj-tree .node{padding:0 4px;line-height:15px}
+  .proj-tree .node.form-node{min-height:40px;padding:2px 4px 2px 10px;font-size:15px;margin:1px 0}
+  .proj-tree .form-node .frm-suffix{display:none}
+  .proj-tree .del-form-btn{min-width:30px;min-height:32px}
+  .proj-tree .proj-add{min-height:34px;font-size:13px}
   .proj-btns{padding:0 3px 3px}
   .proj-btns button{font-size:11px;padding:4px 1px}
   .code-win{left:4px;right:4px;top:4px;bottom:4px;z-index:80}
@@ -660,7 +683,7 @@ const S={
   savedOnce:false
 };
 function defaultForm(){return {Name:"Form1",Caption:"Form1",BackColor:"#c0c0c0",ForeColor:"#000000",
-  FontName:"MS Sans Serif",FontSize:10,Bold:false,Italic:false,Picture:"",Width:480,Height:340,Enabled:true,Visible:true};}
+  FontName:"MS Sans Serif",FontSize:10,Bold:false,Italic:false,Picture:"",Width:480,Height:340,Enabled:true,Visible:true,RightToLeft:false};}
 S.form=defaultForm();
 /* ---------- النماذج المتعددة ----------
    S.form / S.controls / S.codeText تبقى كما هي في كل الكود القديم،
@@ -718,6 +741,9 @@ function addForm(){
   const entry={id:"f"+(++formSeq),form:f,controls:[],codeText:""};
   S.forms.push(entry);
   S.currentFormId=entry.id; S.selectedId="form"; S.multiSel=[]; S.view="design";
+  /* أظهر Project Explorer فوراً حتى يرى الطالب النموذجين ويبدّل بينهما */
+  const pp=$("#projectPanel"); if(pp)pp.classList.remove("collapsed");
+  if(typeof syncRightCol==="function")syncRightCol();
   snapshot(); renderAll(); fitDesigner();
   setStatus("أُضيف نموذج جديد: "+name);
   emit("form-added",{name:name});
@@ -797,10 +823,10 @@ const TOOLS=[
 const toolDef=t=>TOOLS.find(x=>x.type===t);
 /* خصائص كل نوع أداة: [الاسم، نوع التحرير] */
 const PROP_DEFS={
-  Form:[["Name","name"],["Caption","text"],["BackColor","color"],["ForeColor","color"],["Font","font"],["Picture","picture"],["Width","num"],["Height","num"],["Enabled","bool"],["Visible","bool"]],
-  Label:[["Name","name"],["Alignment","align"],["BackColor","color"],["BorderStyle","border"],["Caption","text"],["Enabled","bool"],["Font","font"],["ForeColor","color"],["Height","num"],["Left","num"],["Top","num"],["Visible","bool"],["Width","num"]],
-  TextBox:[["Name","name"],["Alignment","align"],["BackColor","color"],["BorderStyle","border"],["Enabled","bool"],["Font","font"],["ForeColor","color"],["Height","num"],["Left","num"],["Text","text"],["Top","num"],["Visible","bool"],["Width","num"]],
-  CommandButton:[["Name","name"],["BackColor","color"],["Caption","text"],["Enabled","bool"],["Font","font"],["Height","num"],["Left","num"],["Top","num"],["Visible","bool"],["Width","num"]],
+  Form:[["Name","name"],["Caption","text"],["BackColor","color"],["ForeColor","color"],["Font","font"],["Picture","picture"],["RightToLeft","bool"],["Width","num"],["Height","num"],["Enabled","bool"],["Visible","bool"]],
+  Label:[["Name","name"],["Alignment","align"],["AutoSize","bool"],["BackColor","color"],["BackStyle","backstyle"],["BorderStyle","border"],["Caption","text"],["Enabled","bool"],["Font","font"],["ForeColor","color"],["Height","num"],["Left","num"],["Top","num"],["Visible","bool"],["Width","num"],["WordWrap","bool"]],
+  TextBox:[["Name","name"],["Alignment","align"],["BackColor","color"],["BorderStyle","border"],["Enabled","bool"],["Font","font"],["ForeColor","color"],["Height","num"],["Left","num"],["Locked","bool"],["MaxLength","num"],["MultiLine","bool"],["PasswordChar","text"],["ScrollBars","scrollbars"],["Text","text"],["Top","num"],["Visible","bool"],["Width","num"]],
+  CommandButton:[["Name","name"],["BackColor","color"],["Caption","text"],["Enabled","bool"],["Font","font"],["Height","num"],["Left","num"],["Picture","picture"],["Style","btnstyle"],["Top","num"],["Visible","bool"],["Width","num"]],
   PictureBox:[["Name","name"],["BackColor","color"],["BorderStyle","border"],["Enabled","bool"],["Height","num"],["Left","num"],["Picture","picture"],["Top","num"],["Visible","bool"],["Width","num"]],
   Image:[["Name","name"],["BorderStyle","border"],["Enabled","bool"],["Height","num"],["Left","num"],["Picture","picture"],["Stretch","bool"],["Top","num"],["Visible","bool"],["Width","num"]],
   CheckBox:[["Name","name"],["Alignment","align"],["BackColor","color"],["Caption","text"],["Enabled","bool"],["Font","font"],["ForeColor","color"],["Height","num"],["Left","num"],["Top","num"],["Value","checkval"],["Visible","bool"],["Width","num"]],
@@ -821,6 +847,8 @@ const PROP_DEFS={
 };
 const PROP_CATS={Name:"Misc",Caption:"Appearance",Text:"Appearance",BackColor:"Appearance",ForeColor:"Appearance",
  Font:"Appearance",Picture:"Appearance",BorderStyle:"Appearance",Alignment:"Appearance",Stretch:"Appearance",
+ AutoSize:"Appearance",BackStyle:"Appearance",WordWrap:"Appearance",Style:"Appearance",RightToLeft:"Appearance",
+ Locked:"Behavior",MaxLength:"Behavior",MultiLine:"Behavior",PasswordChar:"Behavior",ScrollBars:"Appearance",
  Shape:"Appearance",FillColor:"Appearance",BorderColor:"Appearance",Left:"Position",Top:"Position",Width:"Position",
  Height:"Position",Enabled:"Behavior",Visible:"Behavior",Value:"Behavior",List:"Data",Interval:"Behavior",Min:"Behavior",Max:"Behavior"};
 function defaultProps(type,name){
@@ -828,9 +856,10 @@ function defaultProps(type,name){
     FontName:"MS Sans Serif",FontSize:18,Bold:false,Italic:false,
     ForeColor:"#000000",BackColor:"#c0c0c0",BorderStyle:0,Alignment:0,Picture:""};
   switch(type){
-    case "Label": p.Caption=name; p.Width=190; p.Height=42; p.FontSize=20; break;
-    case "TextBox": p.Text="Text1"; p.BackColor="#ffffff"; p.BorderStyle=1; p.Width=230; p.Height=46; break;
-    case "CommandButton": p.Caption=name; p.Width=190; p.Height=54; p.FontSize=19; break;
+    case "Label": p.Caption=name; p.Width=190; p.Height=42; p.FontSize=20; p.BackStyle=1; p.AutoSize=false; p.WordWrap=false; break;
+    case "TextBox": p.Text="Text1"; p.BackColor="#ffffff"; p.BorderStyle=1; p.Width=230; p.Height=46;
+      p.MultiLine=false; p.Locked=false; p.ScrollBars=0; p.MaxLength=0; p.PasswordChar=""; break;
+    case "CommandButton": p.Caption=name; p.Width=190; p.Height=54; p.FontSize=19; p.Style=0; break;
     case "PictureBox": p.Width=210; p.Height=160; p.BorderStyle=1; break;
     case "Image": p.Width=210; p.Height=160; p.Stretch=false; break;
     case "CheckBox": p.Caption=name; p.Value=0; p.Width=190; p.Height=42; break;
@@ -950,8 +979,10 @@ function showScreen(name){
 
 /* ---------- شاشة البداية ---------- */
 const LESSON_GROUPS=["الباب الرابع: تطبيقات برمجية باستخدام لغة البيسك المرئي",
+ "تمارين الخصائص — الباب الرابع",
  "الباب الخامس: المصفوفات",
- "الباب السادس: البرامج الفرعية والدوال"];
+ "الباب السادس: البرامج الفرعية والدوال",
+ "تمارين الدوال الجاهزة — الباب السادس"];
 function lessonIds(){return Object.keys(LESSONS).map(Number).sort((a,b)=>a-b);}
 function lessonRec(n){
   if(S.progress.lessons["L"+n])return S.progress.lessons["L"+n];
@@ -971,7 +1002,7 @@ function renderStart(){
       if(rec&&rec.done)doneCount++;
       const li=document.createElement("li");
       li.innerHTML='<button type="button" class="lesson-btn" data-lesson="'+n+'"><span class="num">'+n+'</span><span>'+
-        esc(LESSONS[n].title)+'</span>'+(rec&&rec.done?'<span class="score">الاختبار: '+rec.score+'/'+(LESSONS[n].quiz?LESSONS[n].quiz.length:3)+'</span><span class="done">تم ✓</span>':'')+'</button>';
+        esc(LESSONS[n].title)+'</span>'+(rec&&rec.done?(LESSONS[n].quiz?'<span class="score">الاختبار: '+rec.score+'/'+LESSONS[n].quiz.length+'</span>':'')+'<span class="done">تم ✓</span>':'')+'</button>';
       list.appendChild(li);
     });
   });
@@ -1406,6 +1437,14 @@ function fontFamilyCss(n){return n==="MS Sans Serif"?"Tahoma, 'MS Sans Serif', s
 function fontCss(p){return "font-family:"+fontFamilyCss(p.FontName||"MS Sans Serif")+";font-size:"+(p.FontSize||12)+"px;"+
   "font-weight:"+(p.Bold?"bold":"normal")+";font-style:"+(p.Italic?"italic":"normal")+";color:"+(p.ForeColor||"#000")+";";}
 function alignCss(a){return a===1?"right":a===2?"center":"left";}
+function labelBg(p){return Number(p.BackStyle)===0?"transparent":(p.BackColor||"#c0c0c0");}
+function labelWrapCss(p){
+  if(p.WordWrap)return "white-space:normal;word-break:break-word;overflow:hidden;";
+  if(p.AutoSize)return "white-space:nowrap;overflow:visible;width:max-content;min-width:100%;";
+  return "white-space:nowrap;overflow:hidden;";
+}
+function btnBg(p){return Number(p.Style)===1?(p.BackColor||"#c0c0c0"):"#c0c0c0";}
+function maskedText(p){const ch=String(p.PasswordChar||"");return ch?ch[0].repeat(String(p.Text||"").length):String(p.Text||"");}
 function setStatus(msg){$("#statusState").textContent=msg;}
 function renderStatus(){
   const c=getSel();
@@ -1424,10 +1463,12 @@ function controlInner(c){
   const p=c.props, fs=fontCss(p);
   const pic=p.Picture?picByName(p.Picture):null;
   switch(c.type){
-    case "Label":return '<div class="inner" style="'+fs+'background:'+p.BackColor+';text-align:'+alignCss(p.Alignment)+
+    case "Label":return '<div class="inner" style="'+fs+'background:'+labelBg(p)+';text-align:'+alignCss(p.Alignment)+';'+labelWrapCss(p)+
       (p.BorderStyle?';border:2px inset #dfdfdf':'')+'">'+esc(p.Caption)+'</div>';
-    case "TextBox":return '<div class="inner" style="'+fs+'background:'+p.BackColor+';text-align:'+alignCss(p.Alignment)+'">'+esc(p.Text)+'</div>';
-    case "CommandButton":return '<div class="inner" style="'+fs+'background:'+p.BackColor+'">'+esc(p.Caption)+'</div>';
+    case "TextBox":return '<div class="inner" style="'+fs+'background:'+p.BackColor+';text-align:'+alignCss(p.Alignment)+
+      (p.MultiLine?';white-space:pre-wrap;overflow:'+(Number(p.ScrollBars)?'auto':'hidden'):';white-space:nowrap;overflow:hidden')+'">'+esc(maskedText(p))+'</div>';
+    case "CommandButton":{const bp=Number(p.Style)===1&&pic?pic:null;
+      return '<div class="inner" style="'+fs+'background:'+btnBg(p)+'">'+(bp?'<img src="'+bp.src+'" style="max-width:60%;max-height:70%;vertical-align:middle"> ':'')+esc(p.Caption)+'</div>';}
     case "Frame":return '<div class="inner" style="background:'+p.BackColor+'"><span class="cap" style="'+fs+'background:'+p.BackColor+'">'+esc(p.Caption)+'</span></div>';
     case "CheckBox":return '<div class="inner" style="'+fs+'background:'+p.BackColor+'"><span style="width:16px;height:16px;flex:0 0 16px;background:#fff;border:2px inset #dfdfdf;display:flex;align-items:center;justify-content:center;font-weight:bold">'+(p.Value?"✓":"")+'</span><span>'+esc(p.Caption)+'</span></div>';
     case "OptionButton":return '<div class="inner" style="'+fs+'background:'+p.BackColor+'"><span style="width:16px;height:16px;flex:0 0 16px;background:#fff;border:2px inset #dfdfdf;border-radius:50%;display:flex;align-items:center;justify-content:center">'+(p.Value?'<span style="width:8px;height:8px;background:#000;border-radius:50%"></span>':"")+'</span><span>'+esc(p.Caption)+'</span></div>';
@@ -1472,7 +1513,7 @@ function renderCenter(){
     '<div class="win-title"><span>'+TB_ICONS.vb+'</span><span class="t">'+esc(f.Caption)+'</span>'+
     '<button class="win-btn" data-winbtn="min">_</button><button class="win-btn" data-winbtn="max">▢</button>'+
     '<button class="win-btn" data-winbtn="close">✕</button></div>'+
-    '<div class="form-surface'+(S.showGrid?" grid":"")+'" id="formSurface" style="width:'+f.Width+'px;height:'+f.Height+'px;background-color:'+f.BackColor+';'+fontCss(f)+
+    '<div class="form-surface'+(S.showGrid?" grid":"")+'" id="formSurface" style="width:'+f.Width+'px;height:'+f.Height+'px;background-color:'+f.BackColor+';'+fontCss(f)+(f.RightToLeft?';direction:rtl':'')+
     (pic?';background-image:url('+pic.src+');background-size:cover':'')+'">';
   S.controls.forEach(c=>{
     const p=c.props;
@@ -2131,6 +2172,9 @@ function propRow(obj,name,kind){
   else if(kind==="align")editor='<select data-kind="align">'+["0 - Left Justify","1 - Right Justify","2 - Center"].map((t,i)=>'<option value="'+i+'"'+(p[name]===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
   else if(kind==="border")editor='<select data-kind="border">'+["0 - None","1 - Fixed Single"].map((t,i)=>'<option value="'+i+'"'+(p[name]===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
   else if(kind==="checkval")editor='<select data-kind="checkval">'+["0 - Unchecked","1 - Checked"].map((t,i)=>'<option value="'+i+'"'+(p[name]===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
+  else if(kind==="backstyle")editor='<select data-kind="backstyle">'+["0 - Transparent","1 - Opaque"].map((t,i)=>'<option value="'+i+'"'+(Number(p[name]||0)===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
+  else if(kind==="scrollbars")editor='<select data-kind="scrollbars">'+["0 - None","1 - Horizontal","2 - Vertical","3 - Both"].map((t,i)=>'<option value="'+i+'"'+(Number(p[name]||0)===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
+  else if(kind==="btnstyle")editor='<select data-kind="btnstyle">'+["0 - Standard","1 - Graphical"].map((t,i)=>'<option value="'+i+'"'+(Number(p[name]||0)===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
   else if(kind==="shapetype")editor='<select data-kind="shapetype">'+["0 - Rectangle","1 - Square","2 - Oval","3 - Circle","4 - Rounded Rectangle","5 - Rounded Square"].map((t,i)=>'<option value="'+i+'"'+(p[name]===i?" selected":"")+'>'+t+'</option>').join("")+'</select>';
   else if(kind==="num")editor='<input type="number" data-kind="num" value="'+Math.round(p[name]||0)+'">';
   else if(kind==="color")editor='<input type="text" data-kind="color" value="'+esc(p[name]||"#000000")+'" style="background:'+esc(p[name]||"#fff")+'"><button class="dots" data-open="color" title="اختر لوناً">...</button>';
@@ -2169,7 +2213,7 @@ function attachPropEditors(obj){
       let val=input.value;
       if(kind==="num")val=parseFloat(val)||0;
       if(kind==="bool")val=(val==="True");
-      if(["align","border","checkval","shapetype"].includes(kind))val=parseInt(val,10);
+      if(["align","border","checkval","shapetype","backstyle","scrollbars","btnstyle"].includes(kind))val=parseInt(val,10);
       setProp(objId,name,val);
       if(commit)snapshot();
     };
@@ -2323,12 +2367,13 @@ function renderProject(){
    '<div class="node" style="padding-left:18px">Forms</div>';
   S.forms.forEach(f=>{
     const cur=f.id===S.currentFormId, start=f.id===S.startupFormId;
-    html+='<div class="node'+(cur?" sel":"")+'" data-form-node="'+f.id+'" style="padding-left:36px;display:flex;align-items:center;gap:4px;cursor:pointer">'+
-      '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.form.Name)+' ('+esc(f.form.Name)+'.frm)'+(start?' <b title="Startup Object">▶</b>':"")+'</span>'+
-      (S.forms.length>1?'<button type="button" data-del-form="'+f.id+'" title="حذف هذا النموذج" style="min-width:26px;min-height:26px;padding:0 4px;font-size:14px;line-height:1">✕</button>':"")+
+    html+='<div class="node form-node'+(cur?" sel":"")+'" data-form-node="'+f.id+'" role="button" title="اضغط للتصميم على '+esc(f.form.Name)+'">'+
+      '<span class="form-name">'+esc(f.form.Name)+'<span class="frm-suffix"> ('+esc(f.form.Name)+'.frm)</span>'+
+      (start?' <b class="startup-mark" title="Startup Object — يبدأ به البرنامج">▶</b>':"")+'</span>'+
+      (S.forms.length>1?'<button type="button" class="del-form-btn" data-del-form="'+f.id+'" title="حذف هذا النموذج">✕</button>':"")+
       '</div>';
   });
-  html+='<div style="padding:6px 4px"><button type="button" id="projAddForm" style="width:100%;min-height:38px;font-size:15px;font-weight:bold">＋ Add Form — إضافة نموذج</button></div>';
+  html+='<div style="padding:6px 2px 2px"><button type="button" id="projAddForm" class="proj-add">＋ Add Form — إضافة نموذج</button></div>';
   tree.innerHTML=html;
   tree.querySelectorAll("[data-form-node]").forEach(n=>{
     n.onclick=e=>{
@@ -2342,6 +2387,14 @@ function renderProject(){
     b.onclick=e=>{e.stopPropagation();deleteForm(b.dataset.delForm);};
   });
   const add=$("#projAddForm"); if(add)add.onclick=()=>addForm();
+  /* إن كثرت النماذج ومرّرت الشجرة، أبقِ صف النموذج الحالي ظاهراً دون تحريك الصفحة */
+  const curNode=tree.querySelector(".form-node.sel");
+  if(curNode){
+    const top=curNode.offsetTop-tree.offsetTop;
+    if(top<tree.scrollTop)tree.scrollTop=top;
+    else if(top+curNode.offsetHeight>tree.scrollTop+tree.clientHeight)
+      tree.scrollTop=top+curNode.offsetHeight-tree.clientHeight;
+  }
 }
 function renderAll(){
   renderToolbar(); renderToolbox(); renderCenter(); renderProps(); renderProject(); renderStatus();
@@ -2404,7 +2457,7 @@ function openCodeFor(objName,ev){
   applyHighlight();
 }
 function highlightVB(text){
-  const KW=/\b(Private|Public|Sub|Function|Call|Exit|Const|End|Dim|As|String|Integer|Long|Boolean|If|Then|Else|ElseIf|For|Next|To|Step|Do|Loop|While|Wend|MsgBox|InputBox|True|False|And|Or|Not|Set|New|Unload|Me|ByVal|ByRef|UBound|LBound|Circle|Line|Cls|Print|Hide|Show|AddItem|Clear|RemoveItem|SetFocus|Move|Val|Str|Trim|UCase|LCase|Len|Int|Abs|Sqr|Round|RGB|Rnd|Mod|CInt|CLng|CStr|Mid|Left|Right|LTrim|RTrim)\b/g;
+  const KW=/\b(Private|Public|Sub|Function|Call|Exit|Const|End|Dim|As|String|Integer|Long|Boolean|If|Then|Else|ElseIf|For|Next|To|Step|Do|Loop|While|Wend|MsgBox|InputBox|True|False|And|Or|Not|Set|New|Unload|Me|ByVal|ByRef|UBound|LBound|Circle|Line|Cls|Print|Hide|Show|AddItem|Clear|RemoveItem|SetFocus|Move|Val|Str|Trim|UCase|LCase|Len|Int|Abs|Sqr|Round|RGB|Rnd|Mod|CInt|CLng|CStr|Mid|Left|Right|LTrim|RTrim|Log|Sin|Cos|Tan|Chr|Asc|Now|Date|Time|DateValue|TimeValue|Weekday|Format|Year)\b/g;
   return text.split("\n").map(line=>{
     let out="",i=0;
     while(i<line.length){
@@ -2686,7 +2739,7 @@ function parseParams(src){
 function parseModule(code){
   /* علامة الاستمرار _ في نهاية السطر تصل السطر البرمجي بالسطر التالي */
   const lines=String(code||"").replace(/ _[ \t]*\r?\n/g," ").split("\n");
-  const mod={subs:{},procs:{},general:[],errors:[]};
+  const mod={subs:{},procs:{},general:[],errors:[],optionExplicit:/^\s*option\s+explicit\b/im.test(String(code||""))};
   let cur=null;
   lines.forEach(raw=>{
     const line=stripComment(raw).trim();
@@ -2760,7 +2813,52 @@ function setVar(env,name,val){
   if(env.globals&&(low in env.globals)){env.globals[low]=val;return true;}
   return false;
 }
-const VB_CONSTS={vbokonly:0,vbokcancel:1,vbyesnocancel:3,vbyesno:4,vbcritical:16,vbquestion:32,vbexclamation:48,vbinformation:64};
+const VB_CONSTS={vbokonly:0,vbokcancel:1,vbyesnocancel:3,vbyesno:4,vbcritical:16,vbquestion:32,vbexclamation:48,vbinformation:64,vbnullstring:"",vbcrlf:"\r\n",vbnewline:"\r\n",vbtab:"\t"};
+
+/* ---------- دوال الوقت والتاريخ (الباب السادس ص107-108) ---------- */
+function vbPad2(n){return String(n).padStart(2,"0");}
+function vbFmtDate(d){return vbPad2(d.getDate())+"/"+vbPad2(d.getMonth()+1)+"/"+d.getFullYear();}
+function vbFmtTime(d){return vbPad2(d.getHours())+":"+vbPad2(d.getMinutes())+":"+vbPad2(d.getSeconds());}
+/* يقرأ تاريخاً مكتوباً يوم/شهر/سنة كما في الكتاب #18/6/2012#، أو مع وقت، أو ISO */
+function vbParseDate(v){
+  if(v instanceof Date)return isNaN(v)?null:v;
+  const t=String(v??"").trim(); if(!t)return null;
+  let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?$/i);
+  if(m){let h=Number(m[4]||0); if(/pm/i.test(m[7]||"")&&h<12)h+=12; if(/am/i.test(m[7]||"")&&h===12)h=0;
+    return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),h,Number(m[5]||0),Number(m[6]||0));}
+  m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?$/i);
+  if(m){let y=Number(m[3]); if(y<100)y+=2000;
+    let h=Number(m[4]||0); if(/pm/i.test(m[7]||"")&&h<12)h+=12; if(/am/i.test(m[7]||"")&&h===12)h=0;
+    const d=new Date(y,Number(m[2])-1,Number(m[1]),h,Number(m[5]||0),Number(m[6]||0));
+    return (d.getDate()===Number(m[1])&&d.getMonth()===Number(m[2])-1)?d:null;}
+  m=t.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  if(m){let h=Number(m[1]); if(/pm/i.test(m[4]||"")&&h<12)h+=12; if(/am/i.test(m[4]||"")&&h===12)h=0;
+    const d=new Date(); d.setHours(h,Number(m[2]),Number(m[3]||0),0); return d;}
+  return null;
+}
+function vbNeedDate(v,fn){
+  const d=vbParseDate(v);
+  if(!d)throw new Error(fn+" تحتاج تاريخاً صحيحاً مثل #18/6/2012# أو Now");
+  return d;
+}
+/* Format: تشكيل التاريخ DD/MM/YY كما في الكتاب، وأشكال رقمية بسيطة مثل 0.00 */
+function vbFormat(v,pattern){
+  const pat=String(pattern??"");
+  if(/^[0#][0#.,%]*$/.test(pat.trim())){
+    const dec=(pat.split(".")[1]||"").replace(/[^0#]/g,"").length;
+    let out=Number(v).toFixed(dec);
+    if(pat.includes("%"))out=(Number(v)*100).toFixed(dec)+"%";
+    return out;
+  }
+  const d=vbNeedDate(v,"Format");
+  const map={yyyy:String(d.getFullYear()),yy:vbPad2(d.getFullYear()%100),
+    dd:vbPad2(d.getDate()),d:String(d.getDate()),
+    mm:vbPad2(d.getMonth()+1),m:String(d.getMonth()+1),
+    hh:vbPad2(d.getHours()),h:String(d.getHours()),
+    nn:vbPad2(d.getMinutes()),n:String(d.getMinutes()),
+    ss:vbPad2(d.getSeconds()),s:String(d.getSeconds())};
+  return pat.replace(/yyyy|yy|dd|d|mm|m|hh|h|nn|n|ss|s/gi,tok=>map[tok.toLowerCase()]);
+}
 /* محلل تعبيرات: نصوص، أرقام، خصائص، متغيرات، مصفوفات، & + - * / مقارنات، دوال جاهزة ودوال الطالب */
 async function evalExpr(src,env){
   const toks=[]; let i=0;
@@ -2773,6 +2871,13 @@ async function evalExpr(src,env){
     if(/[0-9]/.test(ch)||(ch==="."&&/[0-9]/.test(src[i+1]||""))){
       let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;
       toks.push({t:"num",v:parseFloat(src.slice(i,j))});i=j;continue;}
+    if(ch==="#"){const j=src.indexOf("#",i+1);
+      if(j<0)throw new Error("تاريخ ناقص: ضع التاريخ بين علامتي # مثل #18/6/2012#");
+      const inner=src.slice(i+1,j).trim(); const d=vbParseDate(inner);
+      if(!d)throw new Error("تاريخ غير صحيح بين علامتي #: "+inner+" — مثال: #18/6/2012#");
+      const hasDate=inner.includes("/"), hasTime=inner.includes(":");
+      toks.push({t:"str",v:hasDate&&hasTime?vbFmtDate(d)+", "+vbFmtTime(d):hasTime?vbFmtTime(d):vbFmtDate(d)});
+      i=j+1;continue;}
     if(ch==="&"&&src[i+1]==="H"){let j=i+2;while(j<src.length&&/[0-9A-Fa-f]/.test(src[j]))j++;
       const hex=src.slice(i+2,j).padStart(6,"0");
       /* VB يخزن اللون BGR */
@@ -2866,14 +2971,14 @@ async function evalExpr(src,env){
           return await showInputBox(String(args[0]??""),String(args[1]??envFormCaption(env)),String(args[2]??""));
         }
         if(low==="val")return parseFloat(arg)||0;
-        if(low==="str")return String(arg);
+        if(low==="str")return (Number(arg)>=0?" ":"")+String(arg); /* VB يضع فراغاً قبل العدد الموجب مكان الإشارة */
         if(low==="trim")return String(arg).trim();
         if(low==="ucase")return String(arg).toUpperCase();
         if(low==="lcase")return String(arg).toLowerCase();
         if(low==="len")return String(arg).length;
         if(low==="int")return Math.floor(Number(arg));
         if(low==="abs")return Math.abs(Number(arg));
-        if(low==="sqr")return Math.sqrt(Number(arg));
+        if(low==="sqr"){if(Number(arg)<0)throw new Error("Sqr لا تقبل عدداً سالباً");return Math.sqrt(Number(arg));}
         if(low==="round"){const dec=args.length>1?Number(args[1]):0;const f=Math.pow(10,dec);return Math.round(Number(arg)*f)/f;}
         if(low==="cint"||low==="clng")return Math.round(Number(arg)||0);
         if(low==="cstr")return String(arg);
@@ -2886,20 +2991,22 @@ async function evalExpr(src,env){
         if(low==="ltrim")return String(arg).replace(/^\s+/,"");
         if(low==="rtrim")return String(arg).replace(/\s+$/,"");
         if(low==="space")return " ".repeat(Math.max(0,Number(arg)||0));
-        if(low==="chr")return String.fromCharCode(Number(arg)||0);
+        if(low==="chr"){const c=Math.round(Number(arg));if(!(c>=0&&c<=255))throw new Error("Chr تقبل شفرة ASCII من 0 إلى 255");return String.fromCharCode(c);}
         if(low==="asc")return String(arg).charCodeAt(0)||0;
-        if(low==="log")return Math.log(Number(arg));
+        if(low==="log"){if(!(Number(arg)>0))throw new Error("Log تقبل عدداً موجباً أكبر من صفر");return Math.log(Number(arg));}
         if(low==="sin")return Math.sin(Number(arg));
         if(low==="cos")return Math.cos(Number(arg));
         if(low==="tan")return Math.tan(Number(arg));
-        if(low==="date")return new Date().toLocaleDateString("en-GB");
-        if(low==="time")return new Date().toLocaleTimeString("en-GB");
-        if(low==="now")return new Date().toLocaleString("en-GB");
+        if(low==="date")return vbFmtDate(new Date());
+        if(low==="time")return vbFmtTime(new Date());
+        if(low==="now"){const d=new Date();return vbFmtDate(d)+", "+vbFmtTime(d);}
+        if(low==="datevalue")return vbFmtDate(vbNeedDate(arg,"DateValue"));
+        if(low==="timevalue")return vbFmtTime(vbNeedDate(arg,"TimeValue"));
         if(low==="day")return new Date().getDate();
         if(low==="month")return new Date().getMonth()+1;
-        if(low==="year")return new Date().getFullYear();
-        if(low==="weekday")return new Date().getDay()+1;
-        if(low==="format")return String(arg);
+        if(low==="year")return vbNeedDate(arg,"Year").getFullYear();
+        if(low==="weekday")return vbNeedDate(arg,"Weekday").getDay()+1; /* 1 الأحد ... 7 السبت */
+        if(low==="format")return vbFormat(arg,args[1]);
         if(low==="rgb"){
           const c=n=>Math.max(0,Math.min(255,Math.round(Number(n)||0))).toString(16).padStart(2,"0");
           return "#"+c(args[0])+c(args[1])+c(args[2]);
@@ -2948,6 +3055,9 @@ async function evalExpr(src,env){
         if(val&&val.__arr)throw new Error("المصفوفة "+name+" تحتاج فهرساً مثل "+name+"(1)");
         return val;
       }
+      if(low==="now"){const d=new Date();return vbFmtDate(d)+", "+vbFmtTime(d);}
+      if(low==="date")return vbFmtDate(new Date());
+      if(low==="time")return vbFmtTime(new Date());
       if(low==="me")throw new Error("استخدم Me مع خاصية مثل Me.Caption");
       const rtDef=S.rt?rtFind(name,env):null;
       if(rtDef){syncRtFromDom(rtDef);
@@ -3173,7 +3283,11 @@ async function execLines(lines,env){
           if(["caption","backcolor","forecolor","visible","enabled","fontsize","fontbold","fontitalic","fontname"].includes(m[1].toLowerCase())){
             await rtSet(envFormName(env),m[1],val,env);continue;
           }
-          throw new Error("لا أعرف أين أضع القيمة: "+m[1]+" — عرّف المتغير أولاً بـ Dim أو اكتب اسم الأداة وخاصيتها");
+          /* VB6 بلا Option Explicit: الإسناد لاسم جديد ينشئ متغيراً ضمنياً
+             (مثل v = InputBox(...) في برامج الكتاب) */
+          if(env.module&&env.module.optionExplicit)
+            throw new Error("المتغير "+m[1]+" غير معرّف — عرّفه أولاً بـ Dim لأن Option Explicit مفعّلة");
+          env.vars[m[1].toLowerCase()]=val;continue;
         }
       }
       m=line.match(/^([A-Za-z]\w*)\.([A-Za-z]\w*)\.([A-Za-z]\w*)\s*(.*)$/);
@@ -3260,20 +3374,52 @@ function fireChange(rt){
         st.timer=setTimeout(()=>{st.chain=0;st.timer=null;},150);}
     });
 }
-/* التركيز: LostFocus للسابق ثم GotFocus للجديد، بالترتيب دائماً */
+/* التركيز: LostFocus للسابق ثم GotFocus للجديد، بالترتيب دائماً.
+   نموذج «التركيز المطلوب»: SetFocus داخل LostFocus (مثل التحقق من فراغ
+   Text1 وإرجاع الطالب إليه) يغيّر الهدف المطلوب فقط ولا ينتظر انتهاء
+   الحدث الجاري — الانتظار هنا كان يجمّد بقية أسطر الإجراء بلا خطأ ظاهر.
+   الحلقة تلتقط الهدف الجديد بعد انتهاء الحدث، فلا يصل GotFocus للأداة
+   التي مُنع الانتقال إليها، ولا حلقة لا نهائية (حارس عدّاد). */
+function syncDomFocus(){
+  if(!S.rt||!S.rt.focused)return;
+  const f=S.rt.focused;
+  const frt=S.rt.forms[f.formId]; if(!frt)return;
+  const rt=frt.controls[f.name.toLowerCase()];
+  const target=rt&&rt.el?rt.el.querySelector("input,button,select"):null;
+  const ae=document.activeElement;
+  if(target&&ae!==target&&ae&&ae.closest&&ae.closest(".run-ctl")){
+    try{target.focus({preventScroll:true});}catch(e){target.focus();}
+  }
+}
 function setRtFocus(rt){
   if(!S.rt)return Promise.resolve();
-  const cur=S.rt.focused||null;
-  if(cur&&rt&&cur.formId===rt.formId&&cur.name===rt.name)return S.rt.focusQueue||Promise.resolve();
-  if(!cur&&!rt)return Promise.resolve();
-  S.rt.focused=rt?{formId:rt.formId,name:rt.name}:null;
+  S.rt.focusDesired=rt?{formId:rt.formId,name:rt.name,rt:rt}:null;
   S.rt.lastFocus=rt?rt.name:null;
-  const run=async()=>{
-    if(cur)await runEvent(cur.name,"LostFocus",cur.formId);
-    if(rt)await runEvent(rt.name,"GotFocus",rt.formId);
-  };
-  S.rt.focusQueue=(S.rt.focusQueue||Promise.resolve()).then(run,run);
-  return S.rt.focusQueue;
+  if(S.rt.focusBusy)return Promise.resolve();
+  S.rt.focusBusy=true;
+  const loop=(async()=>{
+    let guard=0;
+    try{
+      while(S.rt){
+        const desired=S.rt.focusDesired, cur=S.rt.focused||null;
+        const same=(!desired&&!cur)||(desired&&cur&&desired.formId===cur.formId&&desired.name===cur.name);
+        if(same)break;
+        if(++guard>20){
+          S.rt.focusDesired=cur;
+          if(!S.rt.focusWarned){S.rt.focusWarned=true;
+            arDialog("أحداث التركيز",'<p>أحداث <b>GotFocus</b> و<b>LostFocus</b> تنقل التركيز بين الأدوات بلا نهاية. أوقفناها حتى لا يتجمد البرنامج. راجع الكود داخل الحدثين.</p>');}
+          break;
+        }
+        if(cur){S.rt.focused=null;await runEvent(cur.name,"LostFocus",cur.formId);continue;}
+        S.rt.focused=desired;
+        await runEvent(desired.name,"GotFocus",desired.formId);
+      }
+    }finally{
+      if(S.rt){S.rt.focusBusy=false;syncDomFocus();}
+    }
+  })();
+  S.rt.focusQueue=loop;
+  return loop;
 }
 /* ---------- طرق الأدوات Methods ---------- */
 function ensureRtItems(rt){
@@ -3374,7 +3520,7 @@ async function rtMethod(objName,method,argSrc,env){
     if(rt.isForm)throw new Error("SetFocus يستخدم مع أداة مثل Text1.SetFocus");
     const frt=S.rt.forms[rt.formId];
     if(frt&&!frt.visible)await showRtForm(rt.formId);
-    const target=rt.el?rt.el.querySelector("input,button,select"):null;
+    const target=rt.el?rt.el.querySelector("input,textarea,button,select"):null;
     if(target&&target.focus){try{target.focus({preventScroll:true});}catch(e){target.focus();}}
     await setRtFocus(rt);
     return;
@@ -3496,6 +3642,14 @@ function readTuple(src,pos){
   if(close<0)throw new Error("قوس غير مغلق في أمر الرسم");
   return {parts:splitTopLevel(src.slice(pos+1,close)),end:close+1};
 }
+function vbColorCss(color){
+  if(typeof color==="number"||/^\d+$/.test(String(color).trim())){
+    const n=Math.round(Number(color))||0;
+    const hex=v=>(v&255).toString(16).padStart(2,"0");
+    return "#"+hex(n)+hex(n>>8)+hex(n>>16); /* VB يخزن اللون BGR */
+  }
+  return String(color);
+}
 function parseCircleArgs(src){
   let s=String(src||"").trim(),step=false;
   if(/^step\b/i.test(s)){step=true;s=s.replace(/^step\b/i,"").trim();}
@@ -3507,7 +3661,8 @@ function parseCircleArgs(src){
   if(!rest.startsWith(","))throw new Error("Circle تحتاج نصف قطر بعد المركز مثل Circle (100, 100), 50");
   const segs=splitTopLevel(rest.slice(1));
   return {step:step,x:t.parts[0],y:t.parts[1],r:segs[0],
-          color:(segs[1]&&segs[1].trim())?segs[1]:null};
+          color:(segs[1]&&segs[1].trim())?segs[1]:null,
+          fill:segs.some(x=>/^bf$/i.test(String(x).trim()))};
 }
 function parseLineArgs(src){
   let s=String(src||"").trim(),step=false,step2=false;
@@ -3552,13 +3707,21 @@ async function rtGraphics(objName,meth,argSrc,env){
     const p=parseCircleArgs(argSrc);
     const x=Number(await evalExpr(p.x,env))+(p.step?(rt.lastX||0):0);
     const y=Number(await evalExpr(p.y,env))+(p.step?(rt.lastY||0):0);
-    const r=Math.abs(Number(await evalExpr(p.r,env)));
-    const color=p.color?String(await evalExpr(p.color,env)):defColor;
+    let r=Math.abs(Number(await evalExpr(p.r,env)));
+    const color=vbColorCss(p.color?await evalExpr(p.color,env):defColor);
+    /* إحداثيات كبيرة بمقياس twips من الكتاب: إن كانت الدائرة خارج النموذج
+       كلياً نصغّرها تناسبياً حتى يراها الطالب، دون تغيير أمثلة البكسل */
+    let cx=x,cy=y;
+    if(canvas&&(cx-r>canvas.width||cy-r>canvas.height||cx+r<0||cy+r<0)){
+      const f=Math.min(canvas.width/Math.max(1,cx+r),canvas.height/Math.max(1,cy+r),1);
+      if(f>0&&f<1){cx*=f;cy*=f;r*=f;}
+    }
     rt.lastX=x; rt.lastY=y;
-    rt.drawOps.push({op:"circle",x:x,y:y,r:r,color:color});
+    rt.drawOps.push({op:"circle",x:cx,y:cy,r:r,color:color,fill:!!p.fill});
     if(rt.ctx){
       rt.ctx.beginPath();
-      rt.ctx.arc(x,y,r,0,Math.PI*2);
+      rt.ctx.arc(cx,cy,r,0,Math.PI*2);
+      if(p.fill){rt.ctx.fillStyle=color;rt.ctx.fill();}
       rt.ctx.strokeStyle=color; rt.ctx.lineWidth=2; rt.ctx.stroke();
     }
     return;
@@ -3569,19 +3732,26 @@ async function rtGraphics(objName,meth,argSrc,env){
     const y1=Number(await evalExpr(p.y1,env))+(p.step?(rt.lastY||0):0);
     const x2=Number(await evalExpr(p.x2,env))+(p.step2?x1:0);
     const y2=Number(await evalExpr(p.y2,env))+(p.step2?y1:0);
-    const color=p.color?String(await evalExpr(p.color,env)):defColor;
+    const color=vbColorCss(p.color?await evalExpr(p.color,env):defColor);
     rt.lastX=x2; rt.lastY=y2;
-    rt.drawOps.push({op:"line",x1:x1,y1:y1,x2:x2,y2:y2,color:color,flag:p.flag});
+    /* إحداثيات twips الكبيرة خارج النموذج كلياً: تصغير تناسبي للعرض فقط */
+    let dx1=x1,dy1=y1,dx2=x2,dy2=y2;
+    if(canvas&&Math.min(dx1,dx2)>canvas.width||canvas&&Math.min(dy1,dy2)>canvas.height){
+      const f=Math.min(canvas.width/Math.max(1,dx1,dx2),canvas.height/Math.max(1,dy1,dy2),1);
+      if(f>0&&f<1){dx1*=f;dy1*=f;dx2*=f;dy2*=f;}
+    }
+    rt.drawOps.push({op:"line",x1:dx1,y1:dy1,x2:dx2,y2:dy2,color:color,flag:p.flag});
     if(rt.ctx){
       const ctx=rt.ctx;
       if(p.flag==="BF"){
         ctx.fillStyle=color;
-        ctx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));
+        ctx.fillRect(Math.min(dx1,dx2),Math.min(dy1,dy2),
+          Math.max(2,Math.abs(dx2-dx1)),Math.max(2,Math.abs(dy2-dy1)));
       }else if(p.flag==="B"){
         ctx.strokeStyle=color; ctx.lineWidth=2;
-        ctx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));
+        ctx.strokeRect(Math.min(dx1,dx2),Math.min(dy1,dy2),Math.abs(dx2-dx1),Math.abs(dy2-dy1));
       }else{
-        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+        ctx.beginPath(); ctx.moveTo(dx1,dy1); ctx.lineTo(dx2,dy2);
         ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
       }
     }
@@ -3652,7 +3822,7 @@ function rtFind(name,env){
 function syncRtFromDom(rt){
   if(!rt||!rt.el)return;
   const p=rt.props;
-  if(rt.type==="TextBox"){const inp=rt.el.querySelector("input");if(inp)p.Text=inp.value;}
+  if(rt.type==="TextBox"){const inp=rt.el.querySelector("input,textarea");if(inp)p.Text=inp.value;}
   if(rt.type==="ComboBox"){const sel=rt.el.querySelector("select");if(sel)p.Text=sel.value;}
   if(rt.type==="CheckBox"){const inp=rt.el.querySelector("input");if(inp)p.Value=inp.checked?1:0;}
   if(rt.type==="OptionButton"){const inp=rt.el.querySelector("input");if(inp)p.Value=inp.checked;}
@@ -3664,7 +3834,7 @@ const FONT_ALIAS={fontsize:"FontSize",fontbold:"Bold",bold:"Bold",fontitalic:"It
 function applyRtFont(rt){
   const p=rt.props, el=rt.el; if(!el)return;
   /* للنموذج: السطح نفسه فقط — لا نعيد تلوين كل الأدوات بداخله */
-  const targets=rt.isForm?[el]:[el,...el.querySelectorAll("input[type=text],button,select,label,[data-cap],.listbox,.inner")];
+  const targets=rt.isForm?[el]:[el,...el.querySelectorAll("input,textarea,button,select,label,[data-cap],.listbox,.inner")];
   targets.forEach(t=>{
     t.style.fontFamily=fontFamilyCss(p.FontName||"MS Sans Serif");
     t.style.fontSize=(p.FontSize||12)+"px";
@@ -3682,6 +3852,14 @@ function applyRtFont(rt){
     }
   }
 }
+/* تسامح تعليمي: Text2.Caption على TextBox تعني Text، وLabel1.Text تعني
+   Caption — بدل أن يموت الإجراء كله بصمت بسبب اسم خاصية الأداة الأخرى */
+function propAliasKey(rt,prop){
+  const low=String(prop).toLowerCase();
+  if(low==="caption"&&rt.type==="TextBox")return "Text";
+  if(low==="text"&&(rt.isForm||["Label","CommandButton","Frame","CheckBox","OptionButton","Data"].includes(rt.type)))return "Caption";
+  return null;
+}
 function rtGet(objName,prop,env){
   const rt=rtFind(objName,env);
   if(!rt)throw new Error("لا توجد أداة اسمها "+objName+" — تأكد من الاسم في نافذة الخصائص");
@@ -3695,6 +3873,7 @@ function rtGet(objName,prop,env){
   }
   if(lowProp==="visible"&&rt.isForm)return rt.props.Visible!==false;
   if(FONT_ALIAS[lowProp])return rt.props[FONT_ALIAS[lowProp]];
+  const alias=propAliasKey(rt,prop); if(alias)prop=alias;
   syncRtFromDom(rt);
   const key=Object.keys(rt.props).find(k=>k.toLowerCase()===prop.toLowerCase());
   if(!key)throw new Error("الأداة "+objName+" ليس لها خاصية اسمها "+prop);
@@ -3717,16 +3896,19 @@ function rtSet(objName,prop,value,env){
     return;
   }
   const p=rt.props;
-  const key=FONT_ALIAS[lowProp]||Object.keys(p).find(k=>k.toLowerCase()===prop.toLowerCase())||prop;
+  const key=FONT_ALIAS[lowProp]||propAliasKey(rt,prop)||Object.keys(p).find(k=>k.toLowerCase()===prop.toLowerCase())||prop;
   if(key==="FontSize")value=clamp(Math.round(Number(value))||12,6,96);
-  if(key==="Bold"||key==="Italic")value=!!value&&value!==0&&String(value).toLowerCase()!=="false";
+  if(["Bold","Italic","Visible","Enabled","AutoSize","WordWrap","MultiLine","Locked","RightToLeft"].includes(key))
+    value=!!value&&value!==0&&String(value).toLowerCase()!=="false";
+  if(["Alignment","BackStyle","ScrollBars","Style","MaxLength"].includes(key))value=Math.max(0,Math.round(Number(value))||0);
+  if(key==="PasswordChar")value=String(value==null?"":value).slice(0,1);
   if(key==="FontName")value=String(value);
   const oldVal=p[key];
   p[key]=value;
   const el=rt.el;
   let changePromise=null;
   if(rt.type==="TextBox"&&key==="Text"&&String(oldVal??"")!==String(value??"")&&S.running){
-    if(el){const inp0=el.querySelector("input[type=text]");if(inp0)inp0.value=value;}
+    if(el){const inp0=el.querySelector("input,textarea");if(inp0)inp0.value=value;}
     /* أحداث VB6 متتابعة: الإسناد ينتظر انتهاء Change قبل السطر التالي */
     changePromise=fireChange(rt);
   }
@@ -3735,20 +3917,34 @@ function rtSet(objName,prop,value,env){
   if(["fontsize","bold","italic","fontname"].includes(low))applyRtFont(rt);
   if(low==="caption"){
     if(rt.isForm){const t=rt.win?rt.win.querySelector(".win-title .t"):null;if(t)t.textContent=value;}
+    else if(rt.type==="CommandButton")refreshRtButton(rt);
     else{const s=el.querySelector("[data-cap]");if(s)s.textContent=value;
       const b=el.querySelector("button");if(b)b.textContent=value;}
   }
   if(low==="text"){
-    const inp=el.querySelector("input[type=text]");if(inp)inp.value=value;
+    const inp=el.querySelector("input,textarea");if(inp)inp.value=value;
     const sel=el.querySelector("select");if(sel)sel.value=value;
   }
   if(low==="visible")el.style.display=value?"":"none";
   if(low==="enabled"){el.style.opacity=value?"1":".55";
-    el.querySelectorAll("input,button,select").forEach(x=>x.disabled=!value);}
-  if(low==="backcolor"){el.style.background=value;
-    const inner=el.querySelector("[data-bg]");if(inner)inner.style.background=value;}
+    el.querySelectorAll("input,textarea,button,select").forEach(x=>x.disabled=!value);}
+  if(low==="backcolor"){
+    if(rt.type==="CommandButton")refreshRtButton(rt);
+    else if(rt.type==="Label")refreshRtLabel(rt);
+    else{el.style.background=value;
+      const inner=el.querySelector("[data-bg]");if(inner)inner.style.background=value;
+      const inp=el.querySelector("input,textarea,select");if(inp)inp.style.background=value;}
+  }
   if(low==="forecolor"){el.style.color=value;
-    if(!rt.isForm)el.querySelectorAll("input[type=text],button,select,label,[data-cap],.listbox,.inner").forEach(t=>t.style.color=value);}
+    if(!rt.isForm)el.querySelectorAll("input,textarea,button,select,label,[data-cap],.listbox,.inner").forEach(t=>t.style.color=value);}
+  if(low==="alignment"){
+    const t=el.querySelector("[data-cap],input,textarea")||el;
+    t.style.textAlign=alignCss(value);
+  }
+  if(["backstyle","autosize","wordwrap"].includes(low)&&rt.type==="Label")refreshRtLabel(rt);
+  if(["style","picture"].includes(low)&&rt.type==="CommandButton")refreshRtButton(rt);
+  if(["multiline","locked","scrollbars","passwordchar","maxlength"].includes(low)&&rt.type==="TextBox")refreshRtTextBox(rt);
+  if(low==="righttoleft"&&rt.isForm)el.style.direction=value?"rtl":"ltr";
   if(low==="left")el.style.left=value+"px";
   if(low==="top")el.style.top=value+"px";
   if(low==="width")el.style.width=value+"px";
@@ -3760,6 +3956,75 @@ function rtSet(objName,prop,value,env){
   emit("rt-set",{obj:objName,prop:key,value:value});
   return changePromise;
 }
+function refreshRtLabel(rt){
+  const el=rt.el,p=rt.props; if(!el)return;
+  const inner=el.querySelector("[data-bg]"); if(!inner)return;
+  inner.style.background=labelBg(p);
+  inner.style.textAlign=alignCss(p.Alignment);
+  inner.style.whiteSpace=p.WordWrap?"normal":"nowrap";
+  inner.style.wordBreak=p.WordWrap?"break-word":"normal";
+  inner.style.overflow=(p.AutoSize&&!p.WordWrap)?"visible":"hidden";
+  inner.style.width=(p.AutoSize&&!p.WordWrap)?"max-content":"100%";
+  inner.style.minWidth=(p.AutoSize&&!p.WordWrap)?"100%":"";
+  if(p.AutoSize&&p.WordWrap)el.style.height="auto";
+  else if(p.Height)el.style.height=p.Height+"px";
+}
+function refreshRtButton(rt){
+  const el=rt.el,p=rt.props; if(!el)return;
+  const b=el.querySelector("button"); if(!b)return;
+  b.style.background=btnBg(p);
+  const pic=Number(p.Style)===1&&p.Picture?picByName(p.Picture):null;
+  b.innerHTML=(pic?'<img src="'+pic.src+'" style="max-width:60%;max-height:70%;vertical-align:middle"> ':'')+esc(p.Caption);
+  if(p.Enabled===false)b.disabled=true;
+}
+function textBoxFieldHTML(p){
+  const style=fontCss(p)+'background:'+p.BackColor+';text-align:'+alignCss(p.Alignment);
+  const max=Number(p.MaxLength)>0?' maxlength="'+Number(p.MaxLength)+'"':"";
+  const ro=p.Locked?" readonly":"";
+  if(p.MultiLine){
+    const sb=Number(p.ScrollBars)||0;
+    const ov=sb===0?"overflow:hidden":sb===1?"overflow-x:auto;overflow-y:hidden":sb===2?"overflow-y:auto;overflow-x:hidden":"overflow:auto";
+    return '<textarea'+max+ro+' style="'+style+';'+ov+'">'+esc(p.Text)+'</textarea>';
+  }
+  const typ=p.PasswordChar?"password":"text";
+  return '<input type="'+typ+'" value="'+esc(p.Text)+'"'+max+ro+' style="'+style+'">';
+}
+function bindRtTextBox(wrap,p,formId){
+  const inp=wrap.querySelector("input,textarea"); if(!inp)return;
+  inp.addEventListener("input",e=>{
+    const max=Number(p.MaxLength)||0;
+    if(max>0&&e.target.value.length>max)e.target.value=e.target.value.slice(0,max);
+    emit("run-text-input",{name:p.Name,value:e.target.value});
+    const rt=S.rt&&S.rt.forms[formId]&&S.rt.forms[formId].controls[p.Name.toLowerCase()];
+    if(rt){rt.props.Text=e.target.value;fireChange(rt);}
+    else runEvent(p.Name,"Change",formId);
+  });
+  attachRtFocus(wrap,p,formId);
+}
+function refreshRtTextBox(rt){
+  const el=rt.el,p=rt.props; if(!el)return;
+  const old=el.querySelector("input,textarea");
+  if(old)p.Text=old.value;
+  el.innerHTML=textBoxFieldHTML(p);
+  bindRtTextBox(el,p,rt.formId);
+  if(p.Enabled===false)el.querySelectorAll("input,textarea").forEach(x=>x.disabled=true);
+}
+function attachRtFocus(wrap,p,formId){
+  wrap.querySelectorAll("input,textarea,button,select").forEach(inp=>{
+    inp.addEventListener("focus",()=>{
+      const rt=S.rt&&S.rt.forms[formId]&&S.rt.forms[formId].controls[p.Name.toLowerCase()];
+      if(rt)setRtFocus(rt);
+    });
+    inp.addEventListener("blur",()=>{
+      setTimeout(()=>{
+        if(!S.rt)return;
+        const ae=document.activeElement;
+        const inRun=ae&&ae.closest&&ae.closest(".run-ctl")&&/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(ae.tagName);
+        if(!inRun)setRtFocus(null);
+      },0);
+    });
+  });
+}
 function runControlEl(c,formId){
   const p=c.props;
   const wrap=document.createElement("div");
@@ -3769,21 +4034,17 @@ function runControlEl(c,formId){
   const pic=p.Picture?picByName(p.Picture):null;
   switch(c.type){
     case "Label":
-      wrap.innerHTML='<div data-bg style="width:100%;height:100%;background:'+p.BackColor+';text-align:'+alignCss(p.Alignment)+
-        (p.BorderStyle?';border:2px inset #dfdfdf':'')+';overflow:hidden" data-cap>'+esc(p.Caption)+'</div>';
+      wrap.innerHTML='<div data-bg style="width:100%;height:100%;background:'+labelBg(p)+';text-align:'+alignCss(p.Alignment)+';'+labelWrapCss(p)+
+        (p.BorderStyle?';border:2px inset #dfdfdf':'')+'" data-cap>'+esc(p.Caption)+'</div>';
       wrap.onclick=()=>runEvent(p.Name,"Click",formId);
       break;
     case "TextBox":
-      wrap.innerHTML='<input type="text" value="'+esc(p.Text)+'" style="'+fontCss(p)+'background:'+p.BackColor+';text-align:'+alignCss(p.Alignment)+'">';
-      wrap.querySelector("input").addEventListener("input",e=>{
-        emit("run-text-input",{name:p.Name,value:e.target.value});
-        const rt=S.rt&&S.rt.forms[formId]&&S.rt.forms[formId].controls[p.Name.toLowerCase()];
-        if(rt){rt.props.Text=e.target.value;fireChange(rt);}
-        else runEvent(p.Name,"Change",formId);
-      });
+      wrap.innerHTML=textBoxFieldHTML(p);
+      bindRtTextBox(wrap,p,formId);
       break;
     case "CommandButton":
-      wrap.innerHTML='<button style="'+fontCss(p)+'background:'+p.BackColor+'">'+esc(p.Caption)+'</button>';
+      wrap.innerHTML='<button style="'+fontCss(p)+'background:'+btnBg(p)+'">'+
+        (Number(p.Style)===1&&pic?'<img src="'+pic.src+'" style="max-width:60%;max-height:70%;vertical-align:middle"> ':'')+esc(p.Caption)+'</button>';
       wrap.querySelector("button").onclick=()=>{emit("run-button-click",{name:p.Name});runEvent(p.Name,"Click",formId);};
       break;
     case "CheckBox":
@@ -3838,22 +4099,9 @@ function runControlEl(c,formId){
       wrap.innerHTML=controlInner(c);
   }
   if(p.Enabled===false){wrap.style.opacity=".55";
-    wrap.querySelectorAll("input,button,select").forEach(x=>x.disabled=true);}
+    wrap.querySelectorAll("input,textarea,button,select").forEach(x=>x.disabled=true);}
   /* GotFocus / LostFocus باللمس والنقر داخل الأداة والخروج منها */
-  wrap.querySelectorAll("input,button,select").forEach(inp=>{
-    inp.addEventListener("focus",()=>{
-      const rt=S.rt&&S.rt.forms[formId]&&S.rt.forms[formId].controls[p.Name.toLowerCase()];
-      if(rt)setRtFocus(rt);
-    });
-    inp.addEventListener("blur",()=>{
-      setTimeout(()=>{
-        if(!S.rt)return;
-        const ae=document.activeElement;
-        const inRun=ae&&ae.closest&&ae.closest(".run-ctl")&&/^(INPUT|BUTTON|SELECT)$/.test(ae.tagName);
-        if(!inRun)setRtFocus(null);
-      },0);
-    });
-  });
+  if(c.type!=="TextBox")attachRtFocus(wrap,p,formId);
   return wrap;
 }
 function validateCode(){
@@ -3900,7 +4148,7 @@ function buildRtForm(frt){
     '<button class="win-btn run-save-print" title="حفظ نتائج Print كملف نصي">TXT</button>'+
     '<button class="win-btn run-min"'+(frt.id===S.rt.startupId?' id="runMin"':"")+'>_</button><button class="win-btn run-max"'+(frt.id===S.rt.startupId?' id="runMax"':"")+'>▢</button>'+
     '<button class="win-btn run-close"'+(frt.id===S.rt.startupId?' id="runClose"':"")+'>✕</button></div>'+
-    '<div class="run-surface"'+(frt.id===S.rt.startupId?' id="runSurface"':"")+' style="width:'+f.Width+'px;height:'+f.Height+'px;background-color:'+f.BackColor+';'+fontCss(f)+
+    '<div class="run-surface"'+(frt.id===S.rt.startupId?' id="runSurface"':"")+' style="width:'+f.Width+'px;height:'+f.Height+'px;background-color:'+f.BackColor+';'+fontCss(f)+(f.RightToLeft?';direction:rtl':'')+
     (pic?';background-image:url('+pic.src+');background-size:cover':'')+'"></div>';
   $("#runRoot").appendChild(win);
   frt.win=win; frt.surf=win.querySelector(".run-surface");
@@ -4322,13 +4570,13 @@ addLesson(3,G4,"تطبيق عملي: آلة حاسبة بسيطة",
 
 /* ---------- الباب الخامس: المصفوفات ---------- */
 addLesson(4,G5,"الدرس الأول: مقدمة المصفوفات",BTN,
- "Private Sub Command1_Click()\n    Dim A(4) As Integer\n    ' اكتب سطر تخزين قيمة في عنصر هنا\n    Print A(0)\nEnd Sub\n",[
- LInfo("الهدف: أن تعرّف المصفوفة وتوضح الفرق بين المتغير العادي والمصفوفة. المصفوفة مجموعة متجاورة من المواقع في الذاكرة تحتوي على عناصر من نفس النوع، ويتميز كل عنصر برقم فهرس Index فريد. المتغير العادي يحمل قيمة واحدة، أما المصفوفة فتحمل قيماً كثيرة باسم واحد."),
+ "Private Sub Command1_Click()\n    Dim A(4) As Integer\n    ' اكتب سطر إدخال العنصر الأول بـ InputBox هنا\n    Print A(0)\nEnd Sub\n",[
+ LInfo("الهدف: أن تعرّف المصفوفة وتوضح الفرق بين المتغير العادي والمصفوفة. المصفوفة مجموعة متجاورة من المواقع في الذاكرة تحتوي على عناصر من نفس النوع، ويتميز كل عنصر برقم فهرس Index فريد. المتغير العادي يحمل قيمة واحدة، أما المصفوفة فتحمل قيماً كثيرة باسم واحد، وندخل قيم عناصرها بدالة InputBox."),
  LOpenCode(),
- LWrite("خزّن القيمة 3 في العنصر الأول بكتابة: A(0) = 3",
-        /a\(0\)\s*=\s*3/i),
+ LWrite("أدخل قيمة العنصر الأول بـ InputBox بكتابة: A(0) = Val(InputBox(\"ادخل العنصر رقم 0\"))",
+        /a\(0\)\s*=\s*val\(inputbox\(/i),
  LRun(),
- LClick("اضغط الزر: سيطبع Print قيمة العنصر A(0) وهي 3 على النموذج.","Command1"),
+ LClick("اضغط الزر وأدخل رقماً في نافذة InputBox: سيطبع Print قيمة العنصر A(0) التي أدخلتها على النموذج.","Command1"),
  LStop()
 ],[
  LQuiz("المصفوفة هي:",["قيمة واحدة فقط","مجموعة مواقع متجاورة في الذاكرة لعناصر من نفس النوع","أداة على النموذج"],1,"عناصرها من نفس النوع وتتميز بالفهرس."),
@@ -4336,29 +4584,29 @@ addLesson(4,G5,"الدرس الأول: مقدمة المصفوفات",BTN,
  LQuiz("عناصر المصفوفة الواحدة تكون:",["من أنواع مختلفة دائماً","من نفس النوع البياني","بدون نوع"],1,"كل العناصر من نوع واحد محدد.")
 ]);
 addLesson(5,G5,"الدرس الثاني: المصفوفة ذات البعد الواحد",BTN,
- "Private Sub Command1_Click()\n    ' اكتب سطر إعلان المصفوفة هنا\n    myArray(0) = 3\n    myArray(1) = 9\n    myArray(2) = 2\n    myArray(3) = 6\n    myArray(4) = 4\n    Dim I As Integer\n    For I = 0 To 4\n        Print myArray(I)\n    Next I\nEnd Sub\n",[
- LInfo("الهدف: أن تكتب صيغة الإعلان عن مصفوفة أحادية البعد وتميز بين الإسناد المباشر وحلقة الدوران. صيغة الإعلان: Dim الاسم(الحد الأعلى) As النوع، وتبدأ العناصر من صفر. فإعلان Dim myArray(4) As Integer يعطي خمسة عناصر من 0 إلى 4، ويمكن تحديد المدى: Dim myArray(1 To 5) As Integer."),
+ "Private Sub Command1_Click()\n    ' اكتب سطر إعلان المصفوفة هنا\n    Dim I As Integer\n    For I = 0 To 4\n        myArray(I) = Val(InputBox(\"ادخل العنصر رقم \" & I & \" (\" & (I + 1) & \" من 5)\"))\n    Next I\n    For I = 0 To 4\n        Print myArray(I)\n    Next I\nEnd Sub\n",[
+ LInfo("الهدف: أن تكتب صيغة الإعلان عن مصفوفة أحادية البعد وتدخل عناصرها بدالة InputBox داخل حلقة دوران. صيغة الإعلان: Dim الاسم(الحد الأعلى) As النوع، وتبدأ العناصر من صفر. فإعلان Dim myArray(4) As Integer يعطي خمسة عناصر من 0 إلى 4، ويمكن تحديد المدى: Dim myArray(1 To 5) As Integer."),
  LOpenCode(),
  LWrite("أعلن عن المصفوفة بكتابة: Dim myArray(4) As Integer",
         /dim\s+myarray\(4\)\s+as\s+integer/i),
  LRun(),
- LClick("اضغط الزر: ستُطبع العناصر 3 و9 و2 و6 و4، كل عنصر في سطر، بحلقة For.","Command1"),
+ LClick("اضغط الزر وأدخل خمسة أرقام في نوافذ InputBox: ستُطبع العناصر التي أدخلتها، كل عنصر في سطر، بحلقة For.","Command1"),
  LStop()
 ],[
  LQuiz("Dim myArray(4) As Integer تعطي عناصر عددها:",["4","5","9"],1,"من 0 إلى 4 أي خمسة عناصر."),
  LQuiz("لإعلان مصفوفة من 1 إلى 5 نكتب:",["Dim A(5)","Dim A(1 To 5)","Dim A(0 To 5)"],1,"نكتب الحدين الأدنى والأعلى."),
- LQuiz("طريقتا التعامل مع عناصر المصفوفة:",["الإسناد المباشر وحلقة For","الحذف والنسخ","اللون والحجم"],0,"إسناد مباشر أو حلقة دوران بالفهرس.")
+ LQuiz("ندخل عناصر المصفوفة في أمثلتنا بـ:",["InputBox داخل حلقة For","الحذف والنسخ","اللون والحجم"],0,"InputBox داخل حلقة دوران بالفهرس.")
 ]);
 addLesson(6,G5,"الدرس الثالث: المصفوفة ذات البعدين",BTN,
  "Dim myArray(3, 3) As Integer\n\n"+
- "Private Sub Form_Load()\n    Dim I As Integer\n    Dim J As Integer\n    For I = 0 To 3\n        For J = 0 To 3\n            ' اكتب سطر تخزين مجموع الفهرسين هنا\n        Next J\n    Next I\nEnd Sub\n\n"+
+ "Private Sub Form_Load()\n    Dim I As Integer\n    Dim J As Integer\n    For I = 0 To 3\n        For J = 0 To 3\n            ' اكتب سطر إدخال العنصر بـ InputBox هنا\n        Next J\n    Next I\nEnd Sub\n\n"+
  "Private Sub Command1_Click()\n    Dim I As Integer\n    For I = 0 To 3\n        Print myArray(I, I)\n    Next I\nEnd Sub\n",[
- LInfo("الهدف: أن تشرح تركيب المصفوفة ذات البعدين وتكتب إعلانها وتحدد مفهوم القطر. تتكون من صفوف وأعمدة، وتقاطع الصف مع العمود هو الخلية. الإعلان: Dim myArray(3, 3) As Integer، وللتعامل معها نستخدم حلقتي دوران: الأولى للصفوف والثانية للأعمدة. القطر هو الخلايا التي يتساوى فيها رقم الصف مع رقم العمود."),
+ LInfo("الهدف: أن تشرح تركيب المصفوفة ذات البعدين وتكتب إعلانها وتحدد مفهوم القطر. تتكون من صفوف وأعمدة، وتقاطع الصف مع العمود هو الخلية. الإعلان: Dim myArray(3, 3) As Integer، ولإدخال عناصرها نستخدم حلقتي دوران: الأولى للصفوف والثانية للأعمدة، وكل عنصر يُدخل بدالة InputBox. القطر هو الخلايا التي يتساوى فيها رقم الصف مع رقم العمود."),
  LOpenCode(),
- LWrite("خزّن مجموع الفهرسين في كل خلية بكتابة: myArray(I, J) = I + J",
-        /myarray\(i,\s*j\)\s*=\s*i\s*\+\s*j/i),
- LRun("شغّل البرنامج: سيُملأ الجدول في حدث Form_Load تلقائياً."),
- LClick("اضغط الزر لطباعة قطر المصفوفة: 0 ثم 2 ثم 4 ثم 6.","Command1"),
+ LWrite("أدخل كل خلية بـ InputBox بكتابة: myArray(I, J) = Val(InputBox(\"ادخل العنصر (\" & I & \" , \" & J & \")\"))",
+        /myarray\(i,\s*j\)\s*=\s*val\(inputbox\(/i),
+ LRun("شغّل البرنامج وأدخل أرقام الجدول في نوافذ InputBox، من العنصر (0 , 0) إلى العنصر (3 , 3)."),
+ LClick("اضغط الزر لطباعة قطر المصفوفة: العناصر التي أدخلتها في (0 , 0) ثم (1 , 1) ثم (2 , 2) ثم (3 , 3).","Command1"),
  LStop()
 ],[
  LQuiz("المصفوفة ذات البعدين تتكون من:",["صفوف فقط","صفوف وأعمدة","ألوان"],1,"تقاطع الصف والعمود هو الخلية."),
@@ -4370,9 +4618,9 @@ addLesson(7,G5,"الدرس الرابع: تطبيقات على المصفوفا�
   LC("CommandButton",30,118,280,58,{Caption:"طباعة العناصر"}),
   LC("CommandButton",30,196,280,58,{Caption:"البحث عن عنصر"})],
  "Dim A(4) As Integer\n\n"+
- "Private Sub Command1_Click()\n    Dim I As Integer\n    For I = 0 To 4\n        A(I) = InputBox(\"ادخل عناصر المصفوفة\")\n    Next I\nEnd Sub\n\n"+
+ "Private Sub Command1_Click()\n    Dim I As Integer\n    For I = 0 To 4\n        A(I) = Val(InputBox(\"ادخل العنصر رقم \" & I & \" (\" & (I + 1) & \" من 5)\"))\n    Next I\nEnd Sub\n\n"+
  "Private Sub Command2_Click()\n    Dim I As Integer\n    For I = 0 To 4\n        Print A(I)\n    Next I\nEnd Sub\n\n"+
- "Private Sub Command3_Click()\n    Dim X As Integer\n    Dim Check As Boolean\n    Check = False\n    X = InputBox(\"أدخل عنصر\")\n    Dim I As Integer\n    For I = 0 To 4\n        ' اكتب سطر المقارنة هنا\n    Next I\n    If Check = True Then\n        Print \"الرقم موجود\"\n    Else\n        Print \"الرقم غير موجود\"\n    End If\nEnd Sub\n",[
+ "Private Sub Command3_Click()\n    Dim X As Integer\n    Dim Check As Boolean\n    Check = False\n    X = Val(InputBox(\"ادخل الرقم المطلوب البحث عنه\"))\n    Dim I As Integer\n    For I = 0 To 4\n        ' اكتب سطر المقارنة هنا\n    Next I\n    If Check = True Then\n        Print \"الرقم موجود\"\n    Else\n        Print \"الرقم غير موجود\"\n    End If\nEnd Sub\n",[
  LInfo("تطبيق من دفتر التحضير: تخزين 5 عناصر في مصفوفة أحادية، وطباعة جميع العناصر، والبحث عن عنصر معين داخلها. أنشأنا ثلاثة أزرار: إدخال العناصر، طباعة العناصر، البحث عن عنصر، والمصفوفة معرّفة في الجزء العام (General) حتى تشترك فيها الأزرار كلها."),
  LOpenCode(),
  LWrite("اكتب سطر المقارنة داخل حلقة البحث: If A(I) = X Then Check = True",
@@ -4393,7 +4641,7 @@ addLesson(8,G5,"مجموع الصفوف والأعمدة وقطر المصفوف
   LC("CommandButton",30,174,300,56,{Caption:"مجموع الأعمدة"}),
   LC("CommandButton",30,246,300,56,{Caption:"طباعة القطر"})],
  "Dim A(2, 2) As Integer\n\n"+
- "Private Sub Command1_Click()\n    Dim I As Integer\n    Dim J As Integer\n    For I = 0 To 2\n        For J = 0 To 2\n            A(I, J) = InputBox(\"ادخل عنصر المصفوفة\")\n        Next J\n    Next I\nEnd Sub\n\n"+
+ "Private Sub Command1_Click()\n    Dim I As Integer\n    Dim J As Integer\n    For I = 0 To 2\n        For J = 0 To 2\n            A(I, J) = Val(InputBox(\"ادخل العنصر (\" & I & \" , \" & J & \") — \" & (I * 3 + J + 1) & \" من 9\"))\n        Next J\n    Next I\nEnd Sub\n\n"+
  "Private Sub Command2_Click()\n    Dim I As Integer\n    Dim J As Integer\n    Dim Sum As Integer\n    For I = 0 To 2\n        Sum = 0\n        For J = 0 To 2\n            ' اكتب سطر جمع عناصر الصف هنا\n        Next J\n        Print \"مجموع الصف \" & Str(I) & \" = \" & Str(Sum)\n    Next I\nEnd Sub\n\n"+
  "Private Sub Command3_Click()\n    Dim I As Integer\n    Dim J As Integer\n    Dim Sum As Integer\n    For I = 0 To 2\n        Sum = 0\n        For J = 0 To 2\n            Sum = Sum + A(J, I)\n        Next J\n        Print \"مجموع العمود \" & Str(I) & \" = \" & Str(Sum)\n    Next I\nEnd Sub\n\n"+
  "Private Sub Command4_Click()\n    Dim I As Integer\n    For I = 0 To 2\n        Print A(I, I)\n    Next I\nEnd Sub\n",[
@@ -4492,6 +4740,808 @@ addLesson(13,G6,"الدوال الجاهزة: الرياضية والحرفية"
  LQuiz("دالة Trim وظيفتها:",["إزالة الفراغات من بداية النص ونهايته","قلب النص","حذف النص"],0,"تزيل الفراغات الزائدة.")
 ]);
 
+
+/* ============================================================
+   تمارين برامج المعلمة — أضيفت 2026-12-19 بطلبها، بنفس أكوادها
+   كل تمرين جاهز: الأدوات في مكانها والكود مكتوب، والطالب
+   يشغّل وينفّذ بنفسه. بلا اختبار في نهاية هذه التمارين.
+   ============================================================ */
+function addExercise(n,group,title,controls,code,steps){
+  addLesson(n,group,title,controls,code,steps,null);
+}
+function LType(text){
+  return {text:text,hint:"انقر مربع النص واكتب.",target:"#runSurface input, #runSurface textarea",
+   on:"run-text-input",match:d=>String(d.value||"").trim().length>=1,success:"كتبت القيمة."};
+}
+
+/* ---------- تمارين الباب الرابع ---------- */
+addExercise(14,G4,"تمرين: حدث LostFocus — التحقق من الاسم",
+ [LC("Label",30,24,380,44,{Caption:"الاسم:",FontSize:20}),
+  LC("TextBox",30,80,320,54,{Text:""}),
+  LC("TextBox",30,152,320,54,{Text:""})],
+`Private Sub Text1_LostFocus()
+    If Text1.Text = "" Then
+        Text1.SetFocus
+        Text2.Text = "enter name"
+    End If
+End Sub
+`,
+ [LRun("شغّل البرنامج، انقر Text1 واتركه فارغاً ثم انقر Text2: سيرجع التركيز إلى Text1 ويظهر enter name."),
+  LStop()]);
+
+addExercise(15,G4,"تمرين: حدث Change — العنوان يتغير مع الكتابة",
+ [LC("TextBox",30,40,340,56,{Text:""}),
+  LC("Label",30,124,400,56,{Caption:"",FontSize:22})],
+`Private Sub Text1_Change()
+    Label1.Caption = Text1.Text
+End Sub
+`,
+ [LRun("شغّل البرنامج واكتب في مربع النص، ولاحظ العنوان يتغير مع كل حرف."),
+  LType("اكتب اسمك في مربع النص ولاحظ العنوان."),
+  LStop()]);
+
+addExercise(16,G4,"تمرين: الرسم والمسح — Cls وLine وCircle",
+ [LC("CommandButton",30,24,220,56,{Caption:"Cls — امسح"}),
+  LC("CommandButton",30,96,220,56,{Caption:"Line — ارسم"}),
+  LC("CommandButton",30,168,220,56,{Caption:"Circle — ارسم"})],
+`Private Sub Command1_Click()
+    Me.Cls
+End Sub
+
+Private Sub Command2_Click()
+    Me.Line (1000, 1000)-(5000, 1000), 255, BF
+End Sub
+
+Private Sub Command3_Click()
+    Me.Circle (3000, 2000), 1500, 25, bf
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط أزرار الرسم والمسح واحداً واحداً."),
+  LClick("اضغط زر Line ولاحظ الرسم على النموذج.","Command2"),
+  LClick("اضغط زر Circle ثم زر Cls للمسح.","Command3"),
+  LStop()]);
+
+addExercise(17,G4,"تمرين: مرحباً بالاسم — ربط النصوص",
+ [LC("TextBox",30,30,320,54,{Text:""}),
+  LC("Label",30,104,400,54,{Name:"Label2",Caption:"",FontSize:22}),
+  LC("CommandButton",30,180,240,58,{Caption:"اعرض الترحيب"})],
+`Private Sub Command1_Click()
+    Label2.Caption = "مرحبا" + Text1.Text
+End Sub
+`,
+ [LRun("شغّل البرنامج واكتب اسماً في مربع النص."),
+  LType("اكتب اسماً في مربع النص."),
+  LClick("اضغط الزر ولاحظ الترحيب بالاسم.","Command1"),
+  LStop()]);
+
+addExercise(18,G4,"تمرين: مرحباً بالاسم — أدوات مسماة",
+ [LC("TextBox",30,30,320,54,{Name:"txtname",Text:""}),
+  LC("Label",30,104,400,54,{Name:"Lblwelcome",Caption:"",FontSize:22}),
+  LC("CommandButton",30,180,240,58,{Name:"CmdFinish",Caption:"إنهاء"})],
+`Private Sub CmdFinish_Click()
+    Lblwelcome.Caption = " مرحبا" + txtname.Text
+End Sub
+`,
+ [LRun("شغّل البرنامج واكتب اسماً في txtname."),
+  LType("اكتب اسماً في مربع النص."),
+  LClick("اضغط زر إنهاء ولاحظ الترحيب.","CmdFinish"),
+  LStop()]);
+
+addExercise(19,G4,"تمرين: آلة حاسبة — العمليات الأربع",
+ [LC("TextBox",30,24,175,54,{Text:"6"}),LC("TextBox",225,24,175,54,{Text:"3"}),
+  LC("TextBox",30,96,370,54,{Text:""}),
+  LC("CommandButton",30,172,82,58,{Caption:"+"}),LC("CommandButton",122,172,82,58,{Caption:"-"}),
+  LC("CommandButton",214,172,82,58,{Caption:"*"}),LC("CommandButton",306,172,82,58,{Caption:"/"})],
+`Private Sub Command1_Click()
+    ' اكتب سطر الجمع هنا
+    Text3.Text = Val(Text1.Text) + Val(Text2.Text)
+End Sub
+
+Private Sub Command2_Click()
+    Text3.Text = Val(Text1.Text) - Val(Text2.Text)
+End Sub
+
+Private Sub Command3_Click()
+    Text3.Text = Val(Text1.Text) * Val(Text2.Text)
+End Sub
+
+Private Sub Command4_Click()
+    Text3.Text = Val(Text1.Text) / Val(Text2.Text)
+End Sub
+`,
+ [LRun("شغّل الآلة الحاسبة واضغط أزرار الجمع والطرح والضرب والقسمة."),
+  LClick("اضغط زر + ولاحظ الناتج في الصندوق الثالث، وجرّب بقية الأزرار.","Command1"),
+  LStop()]);
+
+addExercise(20,G4,"تمرين: الرسم في Form_Load — ScaleMode",
+ [LC("Label",30,262,400,44,{Caption:"الأشكال تُرسم عند بدء التشغيل",FontSize:18})],
+`Private Sub Form_Load()
+    Me.ScaleMode = 3
+    Me.Line (30, 30)-(100, 100), vbBlue, BF
+    Me.Line (110, 110)-(300, 300), vbRed, BF
+    Me.Circle (100, 100), 40, vbRed
+    Me.Circle (100, 100), 70, vbBlue
+End Sub
+`,
+ [LRun("شغّل البرنامج ولاحظ المربعات والدوائر تُرسم في Form_Load."),
+  LStop()]);
+
+addExercise(21,G4,"تمرين: رسم دائرة ومربع ومسح",
+ [LC("CommandButton",30,24,220,56,{Caption:"Circle — دائرة"}),
+  LC("CommandButton",30,96,220,56,{Caption:"Line — مربع"}),
+  LC("CommandButton",30,168,220,56,{Caption:"Cls — امسح"})],
+`Private Sub Command1_Click()
+    Me.Circle (300, 200), 150, 25, bf
+End Sub
+
+Private Sub Command2_Click()
+    Me.Line (30, 30)-(200, 200), 255, BF
+End Sub
+
+Private Sub Command3_Click()
+    Me.Cls
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط أزرار الدائرة والمربع والمسح."),
+  LClick("اضغط زر Circle ولاحظ الدائرة.","Command1"),
+  LClick("اضغط زر Line ثم زر Cls للمسح.","Command2"),
+  LStop()]);
+
+addExercise(22,G4,"تمرين: أحداث Load وClick — تغيير Caption",
+ [LC("CommandButton",30,80,300,64,{Caption:"Command1",FontSize:20})],
+`Private Sub Command1_Click()
+    Command1.Caption = "همة حتى القمة"
+End Sub
+
+Private Sub Form_Click()
+    Command1.Caption = "مرحبا"
+End Sub
+
+Private Sub Form_Load()
+    Command1.Caption = "السلام عليکم"
+End Sub
+`,
+ [LRun("شغّل البرنامج ولاحظ Caption الزر، ثم اضغط الزر وانقر النموذج."),
+  LClick("اضغط الزر ولاحظ تغير Caption إلى همة حتى القمة.","Command1"),
+  LStop()]);
+
+/* ---------- تمارين الباب الخامس: المصفوفات ---------- */
+addExercise(23,G5,"تمرين: مصفوفة myArray من 0 إلى 9",
+ [LC("CommandButton",30,40,260,60,{Name:"cmdPrint",Caption:"اطبع"})],
+`Dim myArray(9) As Integer
+
+Private Sub Form_Load()
+    For i = 0 To 9
+        myArray(i) = Val(InputBox("ادخل العنصر رقم " & i & " (" & (i + 1) & " من 10)"))
+    Next i
+End Sub
+
+Private Sub cmdPrint_Click()
+    For i = 0 To 9
+        Print myArray(i)
+    Next i
+End Sub
+`,
+ [LRun("شغّل البرنامج وأدخل العناصر العشرة في نوافذ InputBox."),
+  LClick("اضغط زر اطبع ولاحظ العناصر التي أدخلتها.","cmdPrint"),
+  LStop()]);
+
+addExercise(24,G5,"تمرين: مصفوفة x من 1 إلى 10",
+ [LC("CommandButton",30,40,260,60,{Caption:"اطبع"})],
+`Dim x(1 To 10) As Integer
+
+Private Sub Command1_Click()
+    For i = 1 To 10
+        Print x(i)
+    Next i
+End Sub
+
+Private Sub Form_Load()
+    Dim i As Integer
+    For i = 1 To 10
+        x(i) = Val(InputBox("ادخل العنصر رقم " & i & " (" & i & " من 10)"))
+    Next i
+End Sub
+`,
+ [LRun("شغّل البرنامج وأدخل العناصر العشرة في نوافذ InputBox."),
+  LClick("اضغط زر اطبع ولاحظ العناصر التي أدخلتها.","Command1"),
+  LStop()]);
+
+/* ---------- تمارين الباب السادس: البرامج الفرعية والدوال ---------- */
+addExercise(25,G6,"تمرين: جمع النصوص — ما الخطأ؟",
+ [LC("Label",30,16,150,44,{Caption:"الرقم الاول",FontSize:19}),
+  LC("TextBox",190,16,180,50,{Text:"6"}),
+  LC("Label",30,80,150,44,{Caption:"الرقم الثاني",FontSize:19}),
+  LC("TextBox",190,80,180,50,{Text:"3"}),
+  LC("Label",30,144,150,44,{Caption:"المجموع",FontSize:19}),
+  LC("TextBox",190,144,180,50,{Text:""}),
+  LC("CommandButton",30,212,220,56,{Caption:"اجمع"})],
+`Private Sub Command1_Click()
+    Dim v1, v2, v3 As String
+    Dim sum As Integer
+    v1 = Text1.Text
+    v2 = Text2.Text
+    sum = v1 + v2   'ما الخطا
+    'sum = CInt(v1) + CInt(v2)
+    v3 = CStr(sum)
+    Text3.Text = v3
+End Sub
+
+Private Sub Form_Load()
+    Text1.Text = ""
+    Text2.Text = ""
+    Text3.Text = ""
+    Label1.Caption = "الرقم الاول"
+    Label2.Caption = "الرقم الثاني"
+    Label3.Caption = "المجموع"
+    Command1.Caption = "اجمع"
+End Sub
+`,
+ [LRun("شغّل البرنامج واكتب رقمين مثل 6 و3 في الصندوقين."),
+  LType("اكتب الرقم الأول ثم الثاني."),
+  LClick("اضغط زر اجمع ولاحظ الناتج: هل هو 9 أم 63؟ جرّب سطر CInt المعلّق.","Command1"),
+  LStop()]);
+
+addExercise(26,G6,"تمرين: برنامج فرعي بمعامل إدخال",
+ [LC("Label",30,40,400,54,{Caption:"سيطلب البرنامج قيمة عند بدء التشغيل",FontSize:19})],
+`Private Sub constructmessage(v As Integer)
+    MsgBox "value of v is =" & v
+End Sub
+
+Private Sub Form_Load()
+    v = InputBox("ادخل قيمة (v)")
+    constructmessage (v)
+End Sub
+`,
+ [LRun("شغّل البرنامج وأدخل قيمة في نافذة InputBox ولاحظ الرسالة."),
+  LStop()]);
+
+addExercise(27,G6,"تمرين: برنامج فرعي Calc — إدخال وإخراج",
+ [LC("TextBox",30,24,175,54,{Text:"20"}),LC("TextBox",225,24,175,54,{Text:"4"}),
+  LC("CommandButton",30,100,260,58,{Caption:"احسب"})],
+`Public Sub Calc(X, Y, S1, S2, S3, S4)
+    S1 = X + Y
+    S2 = X - Y
+    S3 = X * Y
+    ' اكتب سطر حساب القسمة هنا
+    S4 = X / Y
+End Sub
+
+Private Sub Command1_Click()
+    Dim V1 As Integer
+    Dim V2 As Integer
+    Dim S1 As Integer
+    Dim S2 As Integer
+    Dim S3 As Integer
+    Dim S4 As Single
+    V1 = Val(Text1.Text)
+    V2 = Val(Text2.Text)
+    Call Calc(V1, V2, S1, S2, S3, S4)
+    Print S1, S2, S3, S4
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط زر احسب."),
+  LClick("اضغط زر احسب ولاحظ القيم الأربع مطبوعة.","Command1"),
+  LStop()]);
+
+addExercise(28,G6,"تمرين: دالة Divide — القسمة على الصفر",
+ [LC("Label",30,16,400,50,{Caption:"النتيجة",FontSize:20}),
+  LC("TextBox",30,82,175,54,{Text:"10"}),LC("TextBox",225,82,175,54,{Text:"2"}),
+  LC("CommandButton",30,158,260,58,{Caption:"اقسم"})],
+`Private Sub Command1_Click()
+    Dim Num As Integer
+    Dim Den As Integer
+    Dim Res As String
+    Num = Val(Text1.Text)
+    Den = Val(Text2.Text)
+    Res = Divide(Num, Den)
+    If Res = "" Then
+        Label1.Caption = "القسمة على الصفر"
+    Else
+        Label1.Caption = Res
+    End If
+End Sub
+
+Private Function Divide(N As Integer, M As Integer) As String
+    If M = 0 Then
+        Exit Function
+    Else
+        ' اكتب سطر إرجاع ناتج القسمة هنا
+        Divide = " Division is " & N / M
+    End If
+End Function
+`,
+ [LRun("شغّل البرنامج واضغط زر اقسم، وجرّب أن تجعل العدد الثاني صفراً."),
+  LClick("اضغط زر اقسم ولاحظ النتيجة في العنوان.","Command1"),
+  LStop()]);
+
+addExercise(29,G6,"تمرين: دالة AddMessage — طباعة الرسالة",
+ [LC("CommandButton",30,40,260,60,{Caption:"نفّذ"})],
+`Private Function AddMessage(Val As Integer) As String
+    ' اكتب سطر إرجاع الرسالة هنا
+    AddMessage = "my age is =" & Val
+End Function
+
+Private Sub Command1_Click()
+    Dim M1 As String
+    M1 = AddMessage(25)
+    Print M1
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط الزر."),
+  LClick("اضغط الزر ولاحظ الرسالة مطبوعة على النموذج.","Command1"),
+  LStop()]);
+
+addExercise(30,G6,"تمرين: دالة AddMessage — الرسالة في عنوان",
+ [LC("Label",30,24,400,54,{Caption:"النتيجة",FontSize:20}),
+  LC("CommandButton",30,100,260,60,{Caption:"نفّذ"})],
+`Private Function AddMessage(Val As Integer) As String
+    AddMessage = "my age is =" & Val
+End Function
+
+Private Sub Command1_Click()
+    Dim M1 As String
+    M1 = AddMessage(25)
+    'Print M1
+    Label1.Caption = M1
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط الزر."),
+  LClick("اضغط الزر ولاحظ الرسالة في العنوان.","Command1"),
+  LStop()]);
+
+/* ============================================================
+   تمارين الخصائص — الباب الرابع (جداول الكتاب ص56-68)
+   أضيفت 2026-12-19 بطلب المعلمة من كتابها: كل تمرين فكرة
+   خاصية واحدة، الأدوات جاهزة والكود مكتوب، والطالب يشغّل
+   ويضغط ويرى أثر الخاصية بنفسه. بلا اختبار في النهاية.
+   ============================================================ */
+const GP="تمارين الخصائص — الباب الرابع";
+
+addExercise(31,GP,"خاصية: ForeColor وBackColor — لون النص والخلفية",
+ [LC("Label",30,24,400,56,{Caption:"تقنية المعلومات",FontSize:24}),
+  LC("TextBox",30,96,340,54,{Text:"اكتب هنا",FontSize:20}),
+  LC("CommandButton",30,172,180,58,{Caption:"لوّن"}),
+  LC("CommandButton",230,172,180,58,{Caption:"ارجع كما كان"})],
+`Private Sub Command1_Click()
+    Label1.ForeColor = vbRed
+    Label1.BackColor = vbYellow
+    Text1.ForeColor = vbBlue
+    Text1.BackColor = RGB(200, 255, 200)
+End Sub
+
+Private Sub Command2_Click()
+    Label1.ForeColor = vbBlack
+    Label1.BackColor = RGB(192, 192, 192)
+    Text1.ForeColor = vbBlack
+    Text1.BackColor = vbWhite
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط زر لوّن: ForeColor لون النص وBackColor لون الخلفية."),
+  LClick("اضغط زر لوّن ولاحظ لون النص والخلفية.","Command1"),
+  LClick("اضغط زر ارجع كما كان ولاحظ عودة الألوان.","Command2"),
+  LStop()]);
+
+addExercise(32,GP,"خاصية: Caption وText — نص العنوان والصندوق",
+ [LC("Label",30,24,400,54,{Caption:"العنوان قبل الضغط",FontSize:22}),
+  LC("TextBox",30,94,340,54,{Text:"نص قبل الضغط",FontSize:20}),
+  LC("CommandButton",30,172,240,58,{Caption:"غيّر النصوص"})],
+`Private Sub Command1_Click()
+    Label1.Caption = "مرحباً بالطالب"
+    Text1.Text = "تقنية المعلومات"
+    Form1.Caption = "welcome"
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط الزر: Caption نص العنوان وText نص الصندوق وعنوان النموذج."),
+  LClick("اضغط زر غيّر النصوص ولاحظ العنوان والصندوق وشريط عنوان النموذج.","Command1"),
+  LStop()]);
+
+addExercise(33,GP,"خاصية: Font — حجم الخط وعريض",
+ [LC("Label",30,24,420,70,{Caption:"خط العنوان",FontSize:20}),
+  LC("CommandButton",30,120,200,58,{Caption:"كبّر الخط"}),
+  LC("CommandButton",250,120,200,58,{Caption:"عريض / عادي"})],
+`Private Sub Command1_Click()
+    If Label1.Font.Size < 36 Then
+        Label1.Font.Size = Label1.Font.Size + 4
+    End If
+End Sub
+
+Private Sub Command2_Click()
+    If Label1.Font.Bold = True Then
+        Label1.Font.Bold = False
+    Else
+        Label1.Font.Bold = True
+    End If
+End Sub
+`,
+ [LRun("شغّل البرنامج: كبّر Font.Size بالزر الأول وبدّل Font.Bold بالثاني. في التصميم جرّب أيضاً Font من نافذة الخصائص."),
+  LClick("اضغط زر كبّر الخط أكثر من مرة ولاحظ حجم العنوان.","Command1"),
+  LClick("اضغط زر عريض / عادي ولاحظ شكل الخط.","Command2"),
+  LStop()]);
+
+addExercise(34,GP,"خاصية: Visible — إظهار وإخفاء",
+ [LC("Label",30,30,400,56,{Caption:"أنا ظاهر الآن",FontSize:24}),
+  LC("CommandButton",30,120,180,58,{Caption:"أخفِ العنوان"}),
+  LC("CommandButton",230,120,180,58,{Caption:"أظهر العنوان"})],
+`Private Sub Command1_Click()
+    Label1.Visible = False
+End Sub
+
+Private Sub Command2_Click()
+    Label1.Visible = True
+End Sub
+`,
+ [LRun("شغّل البرنامج: Visible تساوي False تخفي الأداة وTrue تظهرها."),
+  LClick("اضغط زر أخفِ العنوان ولاحظ اختفاءه.","Command1"),
+  LClick("اضغط زر أظهر العنوان ولاحظ عودته.","Command2"),
+  LStop()]);
+
+addExercise(35,GP,"خاصية: Enabled — تفعيل وتعطيل الزر",
+ [LC("Label",30,20,400,50,{Caption:"جرّب زر التجربة أولاً",FontSize:20}),
+  LC("CommandButton",30,86,240,58,{Caption:"زر التجربة"}),
+  LC("CommandButton",30,162,200,58,{Caption:"عطّل الزر"}),
+  LC("CommandButton",250,162,200,58,{Caption:"فعّل الزر"})],
+`Private Sub Command1_Click()
+    Label1.Caption = "اشتغل زر التجربة"
+End Sub
+
+Private Sub Command2_Click()
+    Command1.Enabled = False
+    Label1.Caption = "الزر معطّل: باهت ولا يقبل النقر"
+End Sub
+
+Private Sub Command3_Click()
+    Command1.Enabled = True
+    Label1.Caption = "عاد الزر مفعّلاً، جرّبه"
+End Sub
+`,
+ [LRun("شغّل البرنامج وجرّب زر التجربة، ثم عطّله بـEnabled وحاول ضغطه."),
+  LClick("اضغط زر عطّل الزر ولاحظ بهتان زر التجربة.","Command2"),
+  LClick("اضغط زر فعّل الزر ثم جرّب زر التجربة من جديد.","Command3"),
+  LStop()]);
+
+addExercise(36,GP,"خاصية: Left وTop وWidth وHeight — موضع وحجم",
+ [LC("Label",30,24,190,52,{Caption:"حرّكني وكبّرني",FontSize:20,BackColor:"#ffff00"}),
+  LC("CommandButton",30,110,140,56,{Caption:"يمين"}),
+  LC("CommandButton",190,110,140,56,{Caption:"أسفل"}),
+  LC("CommandButton",30,182,140,56,{Caption:"كبّر"}),
+  LC("CommandButton",190,182,140,56,{Caption:"ارجع"})],
+`Private Sub Command1_Click()
+    If Label1.Left < 240 Then
+        Label1.Left = Label1.Left + 30
+    End If
+End Sub
+
+Private Sub Command2_Click()
+    If Label1.Top < 210 Then
+        Label1.Top = Label1.Top + 30
+    End If
+End Sub
+
+Private Sub Command3_Click()
+    If Label1.Width < 400 Then
+        Label1.Width = Label1.Width + 40
+        Label1.Height = Label1.Height + 12
+    End If
+End Sub
+
+Private Sub Command4_Click()
+    Label1.Left = 30
+    Label1.Top = 24
+    Label1.Width = 190
+    Label1.Height = 52
+End Sub
+`,
+ [LRun("شغّل البرنامج: Left وTop للموضع وWidth وHeight للحجم، وكلها داخل النموذج."),
+  LClick("اضغط زر يمين أكثر من مرة ولاحظ تحرك العنوان.","Command1"),
+  LClick("اضغط زر كبّر ولاحظ عرض العنوان وارتفاعه، ثم زر ارجع.","Command3"),
+  LStop()]);
+
+addExercise(37,GP,"خصائص العنوان: Alignment وBackStyle وWordWrap",
+ [LC("Label",30,20,400,96,{Caption:"هذا عنوان طويل لملاحظة المحاذاة والالتفاف على عدة سطور داخل أداة العنوان",FontSize:20,BackColor:"#ffff00",Alignment:0,BackStyle:1,WordWrap:false,AutoSize:false}),
+  LC("CommandButton",30,140,150,56,{Caption:"المحاذاة"}),
+  LC("CommandButton",200,140,170,56,{Caption:"شفاف / معتم"}),
+  LC("CommandButton",30,212,230,56,{Caption:"التفاف النص"})],
+`Private Sub Command1_Click()
+    If Label1.Alignment = 0 Then
+        Label1.Alignment = 1
+    ElseIf Label1.Alignment = 1 Then
+        Label1.Alignment = 2
+    Else
+        Label1.Alignment = 0
+    End If
+End Sub
+
+Private Sub Command2_Click()
+    If Label1.BackStyle = 0 Then
+        Label1.BackStyle = 1
+    Else
+        Label1.BackStyle = 0
+    End If
+End Sub
+
+Private Sub Command3_Click()
+    If Label1.WordWrap = False Then
+        Label1.WordWrap = True
+        Label1.AutoSize = True
+    Else
+        Label1.WordWrap = False
+        Label1.AutoSize = False
+    End If
+End Sub
+`,
+ [LRun("شغّل البرنامج: Alignment محاذاة النص، وBackStyle شفاف أو معتم، وWordWrap يجعل النص عدة سطور."),
+  LClick("اضغط زر المحاذاة أكثر من مرة: يسار ثم يمين ثم وسط.","Command1"),
+  LClick("اضغط زر شفاف / معتم ولاحظ خلفية العنوان الصفراء تختفي وتعود.","Command2"),
+  LClick("اضغط زر التفاف النص ولاحظ النص الطويل على عدة سطور.","Command3"),
+  LStop()]);
+
+addExercise(38,GP,"خصائص صندوق النص: PasswordChar وMaxLength",
+ [LC("Label",30,24,420,50,{Caption:"كلمة السر: 5 حروف كحد أقصى",FontSize:20}),
+  LC("TextBox",30,92,320,56,{Text:"",FontSize:22,PasswordChar:"*",MaxLength:5})],
+`Private Sub Form_Load()
+    Text1.PasswordChar = "*"
+    Text1.MaxLength = 5
+End Sub
+`,
+ [LRun("شغّل البرنامج واكتب كلمة سر: الحروف تظهر نجمة، وMaxLength يوقف الإدخال عند 5."),
+  LType("اكتب كلمة سر طويلة ولاحظ النجوم وتوقف الإدخال عند خمسة حروف."),
+  LStop()]);
+
+addExercise(39,GP,"خصائص صندوق النص: MultiLine وLocked",
+ [LC("TextBox",30,20,400,120,{Text:"اكتب هنا عدة سطور",FontSize:20,MultiLine:true,ScrollBars:2}),
+  LC("TextBox",30,162,400,56,{Text:"نص للعرض فقط لا يتعدل",FontSize:20,Locked:true})],
+`Private Sub Form_Load()
+    Text1.MultiLine = True
+    Text1.ScrollBars = 2
+    Text2.Locked = True
+End Sub
+`,
+ [LRun("شغّل البرنامج: الصندوق العلوي MultiLine لعدة سطور، والسفلي Locked للعرض دون تعديل."),
+  LType("اكتب في الصندوق العلوي واضغط Enter لسطر جديد، ثم حاول تعديل السفلي."),
+  LStop()]);
+
+addExercise(40,GP,"خصائص النموذج: BackColor وCaption وRightToLeft",
+ [LC("Label",30,30,420,56,{Caption:"مرحباً بالطالب في المنصة",FontSize:24,BackStyle:0}),
+  LC("CommandButton",30,120,200,58,{Caption:"لوّن النموذج"}),
+  LC("CommandButton",250,120,200,58,{Caption:"العنوان والعربية"}),
+  LC("CommandButton",30,196,200,58,{Caption:"ارجع كما كان"})],
+`Private Sub Command1_Click()
+    Me.BackColor = vbBlue
+    Label1.ForeColor = vbWhite
+End Sub
+
+Private Sub Command2_Click()
+    Me.Caption = "منصة تقنية المعلومات"
+    Me.RightToLeft = True
+End Sub
+
+Private Sub Command3_Click()
+    Me.BackColor = RGB(192, 192, 192)
+    Me.Caption = "Form1"
+    Me.RightToLeft = False
+    Label1.ForeColor = vbBlack
+End Sub
+`,
+ [LRun("شغّل البرنامج: BackColor لون أرضية النموذج وCaption نص شريط العنوان وRightToLeft للكتابة بالعربية."),
+  LClick("اضغط زر لوّن النموذج ولاحظ أرضية النموذج.","Command1"),
+  LClick("اضغط زر العنوان والعربية ولاحظ شريط العنوان واتجاه النموذج.","Command2"),
+  LStop()]);
+
+addExercise(41,GP,"خصائص زر الأوامر: Style وBackColor وPicture",
+ [LC("CommandButton",30,30,260,64,{Caption:"زر ملون",FontSize:22,Style:0,BackColor:"#ffff00"}),
+  LC("CommandButton",30,120,220,58,{Caption:"فعّل Graphical"}),
+  LC("CommandButton",270,120,200,58,{Caption:"ارجع Standard"}),
+  LC("CommandButton",30,196,220,58,{Caption:"صورة على الزر"})],
+`Private Sub Command2_Click()
+    Command1.Style = 1
+    Command1.BackColor = vbYellow
+End Sub
+
+Private Sub Command3_Click()
+    Command1.Style = 0
+End Sub
+
+Private Sub Command4_Click()
+    Command1.Style = 1
+    Command1.Picture = "star.bmp"
+    Command1.Caption = "نجمة"
+End Sub
+`,
+ [LRun("شغّل البرنامج: Style تساوي 0 نص فقط فلا يظهر اللون، و1 Graphical فيظهر اللون أو الصورة."),
+  LClick("اضغط زر فعّل Graphical ولاحظ لون الزر الأصفر يظهر.","Command2"),
+  LClick("اضغط زر صورة على الزر ولاحظ النجمة، ثم ارجع Standard.","Command4"),
+  LStop()]);
+
+
+
+/* ============================================================
+   تمارين الدوال الجاهزة — الباب السادس (كتاب المعلمة ص103-108)
+   الدوال الرياضية والحرفية ودوال الوقت والتاريخ بأمثلة الكتاب
+   نفسها، والطالب يشغّل ويغيّر القيم ويرى النتيجة بنفسه.
+   بلا اختبار في نهاية هذه التمارين.
+   ============================================================ */
+const GF="تمارين الدوال الجاهزة — الباب السادس";
+
+addExercise(42,GF,"دوال رياضية: Sqr وAbs وInt",
+ [LC("Label",30,126,130,24,{Caption:"Sqr",FontSize:18}),
+  LC("Label",180,126,130,24,{Caption:"Abs",FontSize:18}),
+  LC("Label",330,126,130,24,{Caption:"Int",FontSize:18}),
+  LC("TextBox",30,154,130,54,{Text:"25",FontSize:20}),
+  LC("TextBox",180,154,130,54,{Text:"-45.6",FontSize:20}),
+  LC("TextBox",330,154,130,54,{Text:"332.54",FontSize:20}),
+  LC("CommandButton",30,228,260,58,{Caption:"احسب"})],
+`Private Sub Command1_Click()
+    Dim Number
+    Cls
+    Number = Sqr(Val(Text1.Text))
+    Print "Sqr = " & Number
+    Number = Abs(Val(Text2.Text))
+    Print "Abs = " & Number
+    Number = Int(Val(Text3.Text))
+    Print "Int = " & Number
+End Sub
+`,
+ [LRun("شغّل البرنامج: Sqr الجذر التربيعي، وAbs القيمة المطلقة، وInt الجزء الصحيح دون كسر."),
+  LType("غيّر رقماً في أحد الصناديق إن أردت، أو اترك أرقام الكتاب: 25 و-45.6 و332.54."),
+  LClick("اضغط زر احسب ولاحظ النتائج: 5 ثم 45.6 ثم 332.","Command1"),
+  LStop()]);
+
+addExercise(43,GF,"دوال رياضية: Log وSin وCos وTan",
+ [LC("Label",30,150,200,24,{Caption:"Log",FontSize:18}),
+  LC("Label",260,150,220,24,{Caption:"الزاوية بالراديان",FontSize:18}),
+  LC("TextBox",30,178,200,54,{Text:"20",FontSize:20}),
+  LC("TextBox",260,178,200,54,{Text:"1",FontSize:20}),
+  LC("CommandButton",30,248,260,58,{Caption:"احسب"})],
+`Private Sub Command1_Click()
+    Dim Number
+    Dim x
+    Cls
+    Number = Log(Val(Text1.Text))
+    Print "Log = " & Number
+    x = Val(Text2.Text)
+    Number = Sin(x)
+    Print "Sin = " & Number
+    Number = Cos(x)
+    Print "Cos = " & Number
+    Number = Tan(x)
+    Print "Tan = " & Number
+End Sub
+`,
+ [LRun("شغّل البرنامج: Log اللوغاريتم، وSin وCos وTan دوال الزاوية وتقاس الزاوية بالراديان."),
+  LType("غيّر رقماً إن أردت، أو اترك أرقام الكتاب: Log للعدد 20 وزاوية 1 راديان."),
+  LClick("اضغط زر احسب ولاحظ Log(20) تساوي 2.9957327 تقريباً كما في الكتاب.","Command1"),
+  LStop()]);
+
+addExercise(44,GF,"دوال حرفية: Len وTrim وLTrim وRTrim",
+ [LC("TextBox",30,170,420,56,{Text:"  تقنية المعلومات  ",FontSize:20}),
+  LC("CommandButton",30,244,260,58,{Caption:"نفّذ"})],
+`Private Sub Command1_Click()
+    Dim String1 As String
+    Dim Stl As Integer
+    Dim Result As String
+    Cls
+    String1 = Text1.Text
+    Stl = Len(String1)
+    Print "Len = " & Stl
+    Result = Trim(String1)
+    Print "Trim = [" & Result & "]"
+    Result = LTrim(String1)
+    Print "LTrim = [" & Result & "]"
+    Result = RTrim(String1)
+    Print "RTrim = [" & Result & "]"
+End Sub
+`,
+ [LRun("شغّل البرنامج: Len طول النص، وTrim تمحو الفراغات من البداية والنهاية، وLTrim من البداية، وRTrim من النهاية."),
+  LType("اكتب نصاً حوله فراغات في الصندوق، أو اترك النص الجاهز."),
+  LClick("اضغط زر نفّذ ولاحظ الفراغات داخل القوسين [ ] تختفي.","Command1"),
+  LStop()]);
+
+addExercise(45,GF,"دوال حرفية: Left وRight وMid",
+ [LC("CommandButton",30,240,260,58,{Caption:"نفّذ"})],
+`Private Sub Command1_Click()
+    Dim A As String
+    Dim B As String
+    Cls
+    A = Left("How – are – you", 9)
+    Print "Left = " & A
+    B = Right("Have – A – Nice – Day", 10)
+    Print "Right = " & B
+    B = Mid("Have – A – Nice – Day", 12, 4)
+    Print "Mid = " & B
+    Print "Mid = " & Mid("Have – A – Nice – Day", 12)
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط نفّذ: Left تأخذ حروفاً من بداية النص، وRight من نهايته، وMid من موقع معين."),
+  LClick("اضغط زر نفّذ ولاحظ: How – are ثم Nice – Day ثم Nice ثم Nice – Day.","Command1"),
+  LStop()]);
+
+addExercise(46,GF,"دوال حرفية: Chr وStr وVal",
+ [LC("Label",30,196,220,24,{Caption:"عدد لـ Val",FontSize:18}),
+  LC("TextBox",30,224,200,54,{Text:"25",FontSize:20}),
+  LC("CommandButton",260,224,200,58,{Caption:"نفّذ"})],
+`Private Sub Command1_Click()
+    Dim Result As String
+    Dim Number As Integer
+    Cls
+    Result = Chr(13)
+    Print "سطر أول" & Result & Chr(10) & "سطر ثان"
+    Result = Str(5)
+    Print "Str(5) = [" & Result & "]"
+    Number = Val(Text1.Text)
+    Print "Val + 5 = " & (Number + 5)
+End Sub
+`,
+ [LRun("شغّل البرنامج: Chr تعطي الحرف المقابل لشفرة ASCII، وStr تحوّل الرقم إلى نص، وVal تحوّل النص إلى رقم."),
+  LType("غيّر العدد في الصندوق إن أردت، أو اترك 25."),
+  LClick("اضغط زر نفّذ ولاحظ السطرين بـ Chr(13) كما في الكتاب، وناتج Val زائد 5.","Command1"),
+  LStop()]);
+
+addExercise(47,GF,"دوال الوقت والتاريخ: Now وDate وTime",
+ [LC("CommandButton",30,240,260,58,{Caption:"اعرض الوقت والتاريخ"})],
+`Private Sub Command1_Click()
+    Cls
+    Print "Now = " & Now
+    Print "Date = " & Date
+    Print "Time = " & Time
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط الزر: Now التاريخ والوقت الحالي، وDate التاريخ فقط، وTime الوقت فقط."),
+  LClick("اضغط الزر ولاحظ تاريخ جهازك ووقته الآن.","Command1"),
+  LStop()]);
+
+addExercise(48,GF,"دوال الوقت والتاريخ: DateValue وTimeValue وWeekday",
+ [LC("CommandButton",30,240,260,58,{Caption:"نفّذ"})],
+`Private Sub Command1_Click()
+    Dim dtmTest As Date
+    Dim dtmTime As Date
+    Dim intDOW As Integer
+    Dim DayName As String
+    Cls
+    dtmTest = DateValue(Now)
+    Print "DateValue = " & dtmTest
+    dtmTime = TimeValue(Now)
+    Print "TimeValue = " & dtmTime
+    intDOW = Weekday(Now)
+    If intDOW = 1 Then
+        DayName = "الأحد"
+    ElseIf intDOW = 2 Then
+        DayName = "الاثنين"
+    ElseIf intDOW = 3 Then
+        DayName = "الثلاثاء"
+    ElseIf intDOW = 4 Then
+        DayName = "الأربعاء"
+    ElseIf intDOW = 5 Then
+        DayName = "الخميس"
+    ElseIf intDOW = 6 Then
+        DayName = "الجمعة"
+    Else
+        DayName = "السبت"
+    End If
+    Print "Weekday = " & intDOW & " " & DayName
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط نفّذ: DateValue جزء التاريخ، وTimeValue جزء الوقت، وWeekday رقم اليوم من 1 الأحد إلى 7 السبت."),
+  LClick("اضغط زر نفّذ ولاحظ تاريخ اليوم ووقته ورقم يومه واسمه.","Command1"),
+  LStop()]);
+
+addExercise(49,GF,"دوال الوقت والتاريخ: Format وYear",
+ [LC("CommandButton",30,240,260,58,{Caption:"نفّذ"})],
+`Private Sub Command1_Click()
+    Dim dtmTest As Date
+    Dim A As Integer
+    Cls
+    dtmTest = Format(Now, "DD/MM/YY")
+    Print "Format = " & dtmTest
+    A = Year(#18/6/2012#)
+    Print "Year = " & A
+End Sub
+`,
+ [LRun("شغّل البرنامج واضغط نفّذ: Format تشكّل التاريخ DD/MM/YY، وYear تخرج السنة، والتاريخ المباشر يوضع بين علامتي ##."),
+  LClick("اضغط زر نفّذ ولاحظ تاريخ اليوم مشكّلاً، وسنة 2012 من التاريخ بين العلامتين.","Command1"),
+  LStop()]);
+
+
 /* ============================================================
    هنا تضيفين دروسك
    ============================================================
@@ -4501,7 +5551,7 @@ addLesson(13,G6,"الدوال الجاهزة: الرياضية والحرفية"
    مباشرة، واحذفي سطر نهاية التعليق الموجود بعد قوس الدرس
    مباشرة، ثم احفظي الملف وافتحيه من جديد. سيظهر الدرس
    في الصفحة الرئيسية داخل إطاره تلقائياً.
-   بعدها غيّري على مهل: رقم الدرس 14، والباب G4 أو G5
+   بعدها غيّري على مهل: رقم الدرس 50، والباب G4 أو G5
    أو G6، وعنوان الدرس بين علامتي التنصيص، والأدوات LC،
    والكود، وخطوات الشرح، وسؤال الاختبار.
    لنسخ درس آخر: انسخي كتلة addLesson كاملة من أولها إلى
@@ -4513,7 +5563,7 @@ addLesson(13,G6,"الدوال الجاهزة: الرياضية والحرفية"
    وجرّبي تعديلاً واحداً في كل مرة حتى لا يتأثر المحاكي كله.
    ============================================================ */
 /*
-addLesson(14,G4,"مثال: مربع العدد",
+addLesson(50,G4,"مثال: مربع العدد",
  [LC("Label",30,20,380,54,{Caption:"النتيجة",FontSize:20}),
   LC("TextBox",30,92,240,52,{Text:"6"}),
   LC("CommandButton",30,168,260,60,{Caption:"احسب المربع"})],
@@ -4772,6 +5822,7 @@ document.addEventListener("click",e=>{
 /* ---------- اختبار نهاية الدرس ---------- */
 function startQuiz(){
   const L=S.lesson; if(!L)return;
+  if(!L.def.quiz||!L.def.quiz.length){finishQuiz(0);return;}
   $("#teacherPanel").classList.add("hidden"); fitTeacherPanel();
   $$(".pulse").forEach(e=>e.classList.remove("pulse"));
   let qi=0,score=0;
@@ -4811,7 +5862,7 @@ function finishQuiz(score){
   openModal("أنهيت الدرس ✓",
    '<div class="ar-box" style="text-align:center">'+
    '<p style="font-size:24px;font-weight:bold">'+("أحسنت! أكملت: "+esc(LESSONS[n].title))+'</p>'+
-   '<p style="font-size:21px">نتيجتك في الاختبار: <b>'+score+' من '+(LESSONS[n].quiz?LESSONS[n].quiz.length:3)+'</b></p>'+
+   (LESSONS[n].quiz?'<p style="font-size:21px">نتيجتك في الاختبار: <b>'+score+' من '+LESSONS[n].quiz.length+'</b></p>':'<p style="font-size:21px">نفّذت التمرين بنفسك ✓</p>')+
    '<p>تقدمك الكلي: '+doneCount+' من '+ids.length+(allDone?" — أكملت كل الدروس، تقدمك 100%! 🎉":"")+'</p>'+
    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">'+
    (nextId?'<button class="big-btn" id="quizNextLesson">الدرس التالي ◀</button>':"")+
